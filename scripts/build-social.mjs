@@ -27,8 +27,8 @@ const SITE_COVERS = ['self-improving-agents', 'ai-agents-in-action-second-editio
 const cards = [
   { path: '/', name: 'site', kind: 'site', kicker: 'Author & AI practitioner · Calgary', title: 'Micheal Lanham, author of <em>AI Agents in Action</em>.', text: 'Books, playable concept games, and help for teams building AI agents.', alt: 'Micheal Lanham, author of AI Agents in Action, with two of his books' },
   ...BOOKS.map(book => ({ path: `/books/${book.slug}/`, name: `book-${book.slug}`, kind: 'book', kicker: `${book.publisher} · ${book.status === 'Published' ? book.year : book.status}`, title: escape(book.title), text: escape(book.subtitle), image: book.cover, alt: `${book.title} by Micheal Lanham${book.cover ? ', with its cover' : ''}` })),
-  // Courses share the book card's typeset panel: they have no cover, only a title.
-  ...COURSES.map(course => ({ path: `/courses/${course.slug}/`, name: `course-${course.slug}`, kind: 'book', kicker: 'Free video course · YouTube', title: escape(course.title), text: escape(course.tagline), alt: `${course.title}, a free video course by Micheal Lanham` })),
+  // Courses share the book card's layout, with the course's one-sheet poster as the cover.
+  ...COURSES.map(course => ({ path: `/courses/${course.slug}/`, name: `course-${course.slug}`, kind: 'book', kicker: 'Free video course · YouTube', title: escape(course.title), text: escape(course.tagline), image: `/courses/course-poster.jpg`, alt: `${course.title}, a free video course by Micheal Lanham, with its poster (key art made with AI)` })),
   ...DEMOS.map(demo => ({ path: `/demos/${demo.slug}/`, name: `demo-${demo.slug}`, kind: 'demo', kicker: demo.engine ? `Concept game · ${demo.engine.kicker}` : 'Neural-network teaching game', title: escape(demo.title), text: escape(demo.description), image: demo.poster, alt: `${demo.title}, an interactive demo by Micheal Lanham` })),
 ]
 

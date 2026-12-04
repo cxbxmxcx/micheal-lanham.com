@@ -1,3 +1,5 @@
+import DOWNLOADS from './course-downloads.json'
+
 export interface CourseLesson {
   /** The lesson's number in the course, e.g. "7.3". */
   code: string
@@ -5,6 +7,36 @@ export interface CourseLesson {
   /** Release day. December is 2026; January and February are 2027. */
   date: string
 }
+
+/** A released lesson's links: its public Google Drive folder (the video,
+ * captions and files) and, when it exists, the lesson on YouTube. */
+export interface LessonLinks {
+  drive?: string
+  youtube?: string
+}
+
+// src/data/course-downloads.json maps lesson code → the lesson's public Drive
+// folder URL, either directly ("0.1": "https://drive.google.com/drive/folders/…")
+// or as { "drive": …, "youtube": … }. It is filled in as lessons are released;
+// a lesson without an entry shows no links.
+const LESSON_LINKS: Record<string, string | LessonLinks> = DOWNLOADS
+export function lessonLinks(lesson: CourseLesson): LessonLinks {
+  const entry = LESSON_LINKS[lesson.code]
+  if (!entry) return {}
+  return typeof entry === 'string' ? { drive: entry } : entry
+}
+
+const MONTHS: Record<string, [year: number, month: number]> = { Dec: [2026, 11], Jan: [2027, 0], Feb: [2027, 1] }
+/** When a lesson goes out: its release day at 9:00 a.m. Mountain (16:00 UTC). */
+export function lessonReleaseTime(lesson: CourseLesson): number {
+  const [day, month] = lesson.date.split(' ')
+  const [year, monthIndex] = MONTHS[month]
+  return Date.UTC(year, monthIndex, Number(day), 16, 0, 0)
+}
+/** Decided against the build timestamp, not the visitor's clock, so the
+ * prerendered HTML and the hydrated page always agree. The site rebuilds
+ * daily just after release time (deploy.yml's schedule). */
+export const isReleased = (lesson: CourseLesson) => lessonReleaseTime(lesson) <= Date.parse(__BUILD_TIME__)
 
 export interface CourseModule {
   code: string
@@ -44,7 +76,7 @@ export interface Course {
 
 const MODULES: CourseModule[] = [
   {
-    code: 'M0', title: 'Start Here', dates: '6–7 Dec 2026', outcome: 'Your film goal',
+    code: 'M0', title: 'Start Here', dates: '6 Dec 2026 – 26 Feb 2027', outcome: 'Your film goal',
     note: 'Lesson 0.2 shows the finished example films, so it goes out last, at the end of the course, and then moves to second place in the playlist.',
     lessons: [
       { code: '0.1', title: 'Welcome to the course', date: '6 Dec' },

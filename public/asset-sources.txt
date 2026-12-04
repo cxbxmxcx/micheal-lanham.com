@@ -61,3 +61,20 @@ Responsive WebP versions of the covers and the author photograph (public/img/)
 are generated from the files above by scripts/build-images.mjs (npm run
 images). The originals stay in place for structured data. The Manning covers
 were renamed from .png to .jpg on 2026-10-31 because they are JPEG files.
+
+Learn AI Filmmaking course art (public/courses/), added 2026-12-04:
+
+All eight images are AI-generated and owned by Micheal Lanham, made for the
+Learn AI Filmmaking course. The seven films are original stories made with AI
+for the course.
+
+/courses/course-poster.jpg — the course's theatrical one-sheet (2:3), built on
+  The Traveler's pocket-watch portal key art; "key art made with AI" is
+  printed on the poster itself.
+/courses/film-no-quarter.jpg — No Quarter, approved key art
+/courses/film-point-last-seen.jpg — Point Last Seen, approved key art
+/courses/film-liability.jpg — Liability, approved key art
+/courses/film-show-and-tell.jpg — Show and Tell, approved key art
+/courses/film-burnout.jpg — Burnout, approved key art
+/courses/film-seventh-in-line.jpg — Seventh in Line, approved key art
+/courses/film-the-traveler.jpg — The Traveler, a frame from the finished film

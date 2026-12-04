@@ -314,5 +314,157 @@
         "width": 1600
       }
     ]
+  },
+  "/courses/course-poster.jpg": {
+    "sha1": "31dc2c30449b60d27e9243d273be42fa1ef8f0de",
+    "width": 1200,
+    "height": 1800,
+    "variants": [
+      {
+        "src": "/img/courses/course-poster-320.webp",
+        "width": 320
+      },
+      {
+        "src": "/img/courses/course-poster-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/img/courses/course-poster-960.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/courses/film-burnout.jpg": {
+    "sha1": "6a252e0ebf0de206b84002382f2adddb8e4ba9ca",
+    "width": 1600,
+    "height": 900,
+    "variants": [
+      {
+        "src": "/img/courses/film-burnout-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/img/courses/film-burnout-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/img/courses/film-burnout-1600.webp",
+        "width": 1600
+      }
+    ]
+  },
+  "/courses/film-liability.jpg": {
+    "sha1": "73b50ec577fc5274a4c2dbddf0a4d33132dc6e4b",
+    "width": 1600,
+    "height": 900,
+    "variants": [
+      {
+        "src": "/img/courses/film-liability-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/img/courses/film-liability-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/img/courses/film-liability-1600.webp",
+        "width": 1600
+      }
+    ]
+  },
+  "/courses/film-no-quarter.jpg": {
+    "sha1": "1fa9f31893f97078f1ef4248eaac87083c06897b",
+    "width": 1600,
+    "height": 900,
+    "variants": [
+      {
+        "src": "/img/courses/film-no-quarter-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/img/courses/film-no-quarter-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/img/courses/film-no-quarter-1600.webp",
+        "width": 1600
+      }
+    ]
+  },
+  "/courses/film-point-last-seen.jpg": {
+    "sha1": "06575c9b99dcb51c55e06515526c3bcab31efdcf",
+    "width": 1600,
+    "height": 900,
+    "variants": [
+      {
+        "src": "/img/courses/film-point-last-seen-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/img/courses/film-point-last-seen-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/img/courses/film-point-last-seen-1600.webp",
+        "width": 1600
+      }
+    ]
+  },
+  "/courses/film-seventh-in-line.jpg": {
+    "sha1": "c17886c74fe8abedc0defae3ecbbd9d4dd198f0f",
+    "width": 1600,
+    "height": 900,
+    "variants": [
+      {
+        "src": "/img/courses/film-seventh-in-line-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/img/courses/film-seventh-in-line-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/img/courses/film-seventh-in-line-1600.webp",
+        "width": 1600
+      }
+    ]
+  },
+  "/courses/film-show-and-tell.jpg": {
+    "sha1": "ccc7e86bf28c30a920da92d437f1b64831e324be",
+    "width": 1600,
+    "height": 900,
+    "variants": [
+      {
+        "src": "/img/courses/film-show-and-tell-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/img/courses/film-show-and-tell-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/img/courses/film-show-and-tell-1600.webp",
+        "width": 1600
+      }
+    ]
+  },
+  "/courses/film-the-traveler.jpg": {
+    "sha1": "12a92abf78c682cc0811610d3db7ea6c573951cc",
+    "width": 1600,
+    "height": 900,
+    "variants": [
+      {
+        "src": "/img/courses/film-the-traveler-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/img/courses/film-the-traveler-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/img/courses/film-the-traveler-1600.webp",
+        "width": 1600
+      }
+    ]
   }
 }

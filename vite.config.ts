@@ -12,6 +12,10 @@ export default defineConfig({
     // Fixed when the site is built, so the prerendered footer and the hydrated
     // page agree even after a visitor's clock reaches a new year.
     __BUILD_YEAR__: JSON.stringify(String(new Date().getFullYear())),
+    // Likewise fixed at build time: course lessons count as released once this
+    // timestamp passes 16:00 UTC on their release day, so the prerendered HTML
+    // and hydration agree. deploy.yml rebuilds daily just after that hour.
+    __BUILD_TIME__: JSON.stringify(new Date().toISOString()),
   },
   server: {
     port: 3000,

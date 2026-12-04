@@ -13,13 +13,17 @@ const MANIFEST = 'src/data/images.json'
 const COVER_WIDTHS = [240, 480, 720]
 const PORTRAIT_WIDTHS = [220, 440]
 const POSTER_WIDTHS = [480, 960, 1600]
+// The course one-sheet (2:3) renders at 320 px or less on every page.
+const ONESHEET_WIDTHS = [320, 640, 960]
 
 const covers = (await readdir('public/books')).filter(file => /\.(jpe?g|png)$/i.test(file)).sort()
 const posters = (await readdir('public')).filter(file => /^demo-[a-z-]+\.webp$/.test(file)).sort()
+const courseArt = (await readdir('public/courses')).filter(file => /\.(jpe?g|png)$/i.test(file)).sort()
 const sources = [
   ...covers.map(file => ({ source: `/books/${file}`, widths: COVER_WIDTHS })),
   { source: '/micheal-lanham.png', widths: PORTRAIT_WIDTHS },
   ...posters.map(file => ({ source: `/${file}`, widths: POSTER_WIDTHS })),
+  ...courseArt.map(file => ({ source: `/courses/${file}`, widths: file.startsWith('course-poster') ? ONESHEET_WIDTHS : POSTER_WIDTHS })),
 ]
 const sha1 = buffer => createHash('sha1').update(buffer).digest('hex')
 const variantPath = (source, width) => `/img${source.replace(/\.\w+$/, '')}-${width}.webp`
@@ -51,6 +55,7 @@ if (CHECK) {
   const { default: sharp } = await import('sharp')
   await rm('public/img', { recursive: true, force: true })
   await mkdir('public/img/books', { recursive: true })
+  await mkdir('public/img/courses', { recursive: true })
   const manifest = {}
   for (const { source, widths } of sources) {
     const buffer = await readFile(`public${source}`)
