@@ -37,6 +37,12 @@ export function lessonReleaseTime(lesson: CourseLesson): number {
  * prerendered HTML and the hydrated page always agree. The site rebuilds
  * daily just after release time (deploy.yml's schedule). */
 export const isReleased = (lesson: CourseLesson) => lessonReleaseTime(lesson) <= Date.parse(__BUILD_TIME__)
+/** A link that exists from a set time: null until a build made at or after it,
+ * the rule isReleased uses. Outside a Vite build there is no build time, so the clock decides. */
+function liveFrom(time: string, url: string): string | null {
+  const built = typeof __BUILD_TIME__ === 'string' ? Date.parse(__BUILD_TIME__) : Date.now()
+  return Date.parse(time) <= built ? url : null
+}
 
 export interface CourseModule {
   code: string
@@ -231,8 +237,10 @@ export const COURSES: Course[] = [
     schedule: 'One lesson a day at 9:00 a.m. Mountain, from Sunday 6 December 2026 to Friday 26 February 2027.',
     channelName: 'The Bearded AI Guy',
     channelUrl: 'https://www.youtube.com/@bearded-ai-guy',
-    playlistUrl: null,
-    trailerUrl: null,
+    // The trailer (The Traveler) goes public on Sat 5 Dec 2026 at 16:00 UTC and is the
+    // playlist's first video, so both links switch on with that day's 16:10 UTC rebuild.
+    playlistUrl: liveFrom('2026-12-05T16:00:00Z', 'https://www.youtube.com/playlist?list=PLaEojn8AVF1g'),
+    trailerUrl: liveFrom('2026-12-05T16:00:00Z', 'https://www.youtube.com/watch?v=6GJxndCxHZM'),
     resourcesUrl: 'https://github.com/cxbxmxcx/learn-ai-filmmaking-course',
     articlesUrl: 'https://cxbxmxcx.github.io/learn-ai-filmmaking/',
     articlesRepoUrl: 'https://github.com/cxbxmxcx/learn-ai-filmmaking',
