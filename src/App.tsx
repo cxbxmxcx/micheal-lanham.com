@@ -5,6 +5,8 @@ import BookLibrary from './pages/BookLibrary'
 import BookDetail from './pages/BookDetail'
 import CourseLibrary from './pages/CourseLibrary'
 import CourseDetail from './pages/CourseDetail'
+import ToolDesk from './pages/ToolDesk'
+import { TOOL_DESK } from './data/tool-desk'
 import WorkOverview from './pages/WorkOverview'
 import ServiceDetail from './pages/ServiceDetail'
 import DemoLibrary from './pages/DemoLibrary'
@@ -17,6 +19,7 @@ export default function App() {
     <Route path="/books/" element={<BookLibrary />} />
     <Route path="/books/:slug/" element={<BookDetail />} />
     <Route path="/courses/" element={<CourseLibrary />} />
+    <Route path={TOOL_DESK.path} element={<ToolDesk />} />
     <Route path="/courses/:slug/" element={<CourseDetail />} />
     <Route path="/work/" element={<WorkOverview />} />
     <Route path="/work/:slug/" element={<ServiceDetail />} />
