@@ -19,7 +19,7 @@ const sha1 = data => createHash('sha1').update(data).digest('hex')
 const escape = text => String(text ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
 
 const server = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'error' })
-const [{ BOOKS }, { DEMOS }] = await Promise.all([server.ssrLoadModule('/src/data/books.ts'), server.ssrLoadModule('/src/data/demos.ts')]).finally(() => server.close())
+const [{ BOOKS }, { COURSES }, { DEMOS }] = await Promise.all([server.ssrLoadModule('/src/data/books.ts'), server.ssrLoadModule('/src/data/courses.ts'), server.ssrLoadModule('/src/data/demos.ts')]).finally(() => server.close())
 
 const FONTS = { Fraunces: 'fraunces-latin-wght.woff2', Inter: 'inter-latin-wght.woff2', 'JetBrains Mono': 'jetbrains-mono-latin-wght.woff2' }
 const SITE_COVERS = ['self-improving-agents', 'ai-agents-in-action-second-edition'].map(slug => BOOKS.find(book => book.slug === slug).cover)
@@ -27,6 +27,8 @@ const SITE_COVERS = ['self-improving-agents', 'ai-agents-in-action-second-editio
 const cards = [
   { path: '/', name: 'site', kind: 'site', kicker: 'Author & AI practitioner · Calgary', title: 'Micheal Lanham, author of <em>AI Agents in Action</em>.', text: 'Books, playable concept games, and help for teams building AI agents.', alt: 'Micheal Lanham, author of AI Agents in Action, with two of his books' },
   ...BOOKS.map(book => ({ path: `/books/${book.slug}/`, name: `book-${book.slug}`, kind: 'book', kicker: `${book.publisher} · ${book.status === 'Published' ? book.year : book.status}`, title: escape(book.title), text: escape(book.subtitle), image: book.cover, alt: `${book.title} by Micheal Lanham${book.cover ? ', with its cover' : ''}` })),
+  // Courses share the book card's typeset panel: they have no cover, only a title.
+  ...COURSES.map(course => ({ path: `/courses/${course.slug}/`, name: `course-${course.slug}`, kind: 'book', kicker: 'Free video course · YouTube', title: escape(course.title), text: escape(course.tagline), alt: `${course.title}, a free video course by Micheal Lanham` })),
   ...DEMOS.map(demo => ({ path: `/demos/${demo.slug}/`, name: `demo-${demo.slug}`, kind: 'demo', kicker: demo.engine ? `Concept game · ${demo.engine.kicker}` : 'Neural-network teaching game', title: escape(demo.title), text: escape(demo.description), image: demo.poster, alt: `${demo.title}, an interactive demo by Micheal Lanham` })),
 ]
 

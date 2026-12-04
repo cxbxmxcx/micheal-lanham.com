@@ -115,7 +115,7 @@ test('standalone demo pages share the site header, landmarks and footer', async 
       if (COMPANIONS[demo]) await expect(page.getByRole('link', { name: COMPANIONS[demo][0] })).toHaveAttribute('href', COMPANIONS[demo][1])
       const nav = page.getByRole('navigation', { name: 'Main navigation' })
       if (width === 390) await nav.locator('summary').click()
-      for (const [name, href] of [['Books', '/books/'], ['Demos', '/demos/'], ['About', '/#about'], ['Contact', '/#contact'], ['Work with me', '/work/']]) await expect(nav.getByRole('link', { name, exact: true })).toHaveAttribute('href', href)
+      for (const [name, href] of [['Books', '/books/'], ['Courses', '/courses/'], ['Demos', '/demos/'], ['About', '/#about'], ['Contact', '/#contact'], ['Work with me', '/work/']]) await expect(nav.getByRole('link', { name, exact: true })).toHaveAttribute('href', href)
       expect(await page.evaluate(() => document.documentElement.scrollWidth), `${demo} at ${width}`).toBeLessThanOrEqual(width)
     }
   }

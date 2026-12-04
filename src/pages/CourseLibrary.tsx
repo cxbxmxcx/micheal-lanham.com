@@ -1,0 +1,19 @@
+import { Link } from 'react-router'
+import { COURSES, lessonCount } from '@/data/courses'
+import PageIntro from '@/components/PageIntro'
+
+export default function CourseLibrary() {
+  return <div className="container-x pb-20">
+    <PageIntro kicker="The courses" title="Learn by making."><p>Free video courses on YouTube that pair with the books. Each one ends with something you made yourself.</p></PageIntro>
+    <div className="course-grid">
+      {COURSES.map(course => <article key={course.slug} className="course-card">
+        <p className="kicker">Free video course · {lessonCount(course)} videos · 6 Dec 2026 – 26 Feb 2027</p>
+        <h2 className="font-display text-2xl font-semibold">{course.title}</h2>
+        <p className="mt-3 leading-relaxed text-muted">{course.tagline} One lesson a day on the YouTube channel {course.channelName}, and the free companion to the book of the same name.</p>
+        <p className="mt-3 text-sm leading-relaxed text-ink">{course.motto}</p>
+        <Link to={`/courses/${course.slug}/`} className="text-link mt-auto pt-6">Explore the course <span aria-hidden="true">→</span></Link>
+      </article>)}
+    </div>
+    <p className="mt-10 max-w-3xl text-sm leading-relaxed text-muted">Courses are free to watch. Some lessons use paid generation services; each course says what it needs and what the options cost before you spend anything.</p>
+  </div>
+}
