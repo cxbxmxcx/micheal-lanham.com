@@ -1,18 +1,24 @@
 import { Link, useParams } from 'react-router'
-import { COURSES, lessonCount, watchUrl } from '@/data/courses'
+import { COURSES, lessonCount, watchUrl, lessonLinks, isReleased } from '@/data/courses'
 import { BOOKS } from '@/data/books'
+import { responsiveImage, loadingProps } from '@/lib/images'
 import PageIntro from '@/components/PageIntro'
 import NotFound from './NotFound'
 
-const FILMS: [string, string][] = [
-  ['No Quarter', 'a survival drama at sea, with pirates'],
-  ['Point Last Seen', 'night-time horror'],
-  ['Liability', 'a sci-fi drama with an android narrator'],
-  ['Show and Tell', 'a clay-animation kids’ comedy'],
-  ['Burnout', 'a car chase and fights'],
-  ['Seventh in Line', 'a fantasy epic comedy'],
-  ['The Traveler', 'a short made in 2024 and remade for the course in 2026; it is also the course trailer'],
+// The seven example films: name, one line, the showcase image and what that
+// image honestly is — approved key art, or a frame from the finished film.
+const FILMS: { title: string; line: string; image: string; label: string; alt: string }[] = [
+  { title: 'No Quarter', line: 'a survival drama at sea, with pirates', image: '/courses/film-no-quarter.jpg', label: 'Key art', alt: 'Key art for No Quarter: sailors leap from a burning ship into a rough sea at dusk while a pirate ship under a skull flag fires its cannons through the smoke.' },
+  { title: 'Point Last Seen', line: 'night-time horror', image: '/courses/film-point-last-seen.jpg', label: 'Key art', alt: 'Key art for Point Last Seen: a long line of searchers in red jackets sweeps a dark rain-soaked birch forest with headlamps while a helicopter searchlight cuts through the trees.' },
+  { title: 'Liability', line: 'a sci-fi drama with an android narrator', image: '/courses/film-liability.jpg', label: 'Key art', alt: 'Key art for Liability: a weathered android watches astronauts run from a towering dust storm toward a tracked vehicle at a drilling rig, under a ringed planet.' },
+  { title: 'Show and Tell', line: 'a clay-animation kids’ comedy', image: '/courses/film-show-and-tell.jpg', label: 'Key art', alt: 'Key art for Show and Tell: in a clay-animation classroom, a grinning green dinosaur bites a globe on the teacher’s desk while delighted children cheer and the teacher flails against the blackboard.' },
+  { title: 'Burnout', line: 'a car chase and fights', image: '/courses/film-burnout.jpg', label: 'Key art', alt: 'Key art for Burnout: a battered orange hatchback leaps a broken parking-garage barrier in the rain, above a skidding motorcycle and police cars, against a neon city skyline.' },
+  { title: 'Seventh in Line', line: 'a fantasy epic comedy', image: '/courses/film-seventh-in-line.jpg', label: 'Key art', alt: 'Key art for Seventh in Line: a laughing princess in a crooked crown flings her arms wide on a castle wall as a torrent of bees routs an army of besieging knights below.' },
+  { title: 'The Traveler', line: 'a short made in 2024 and remade for the course in 2026; it is also the course trailer', image: '/courses/film-the-traveler.jpg', label: 'From the film', alt: 'A frame from The Traveler: a man with a leather satchel splashes through a jungle river, a tyrannosaur closing behind him through the ferns.' },
 ]
+
+// Everything the poster says on its face, so the alt text carries it too.
+const POSTER_ALT = 'The course one-sheet: a man runs out of a pocket watch whose face opens into a glowing blue portal, with a tyrannosaur in a jungle, a Roman arena and a desert caravan behind him. It reads “The Bearded AI Guy presents — Models make shots. You make the film. — Learn AI Filmmaking — Featuring The Traveler — a free video course, one lesson a day from 6 December 2026”, with a billing block noting the key art was made with AI.'
 
 export default function CourseDetail() {
   const { slug } = useParams()
@@ -23,26 +29,49 @@ export default function CourseDetail() {
     <PageIntro back={{ to: '/courses/', label: 'All courses' }} kicker="Free video course · YouTube" title={course.title}>
       <p>You make one short film of your own, 45–60 seconds, from logline to premiere, using AI at every stage: writing, boards, generation, editing, sound, effects, colour and release. You direct; AI does the work you direct.</p>
     </PageIntro>
-    <div className="reading-copy max-w-4xl">
-      <p className="course-motto">{course.motto}</p>
+    <div className="course-top max-w-6xl">
+      <div className="reading-copy">
+        <p className="course-motto">{course.motto}</p>
 
-      <h2>How it runs</h2>
-      <p>{lessonCount(course)} videos, {course.runtime}, in 12 modules. {course.schedule} It is free on the YouTube channel <a className="inline-link" href={course.channelUrl}>{course.channelName}</a>, and it is the companion to the book <Link className="inline-link" to={`/books/${course.bookSlug}/`}><em>Learn AI Filmmaking</em> (BPB)</Link>.</p>
-      <div className="my-7 flex flex-wrap gap-4">
-        <a className="btn-primary" href={watchUrl(course)}>Watch on YouTube <span aria-hidden="true">↗</span></a>
-        {course.trailerUrl && <a className="btn-secondary" href={course.trailerUrl}>Watch the trailer <span aria-hidden="true">↗</span></a>}
-        <a className="btn-secondary" href={course.resourcesUrl}>Get the course resources <span aria-hidden="true">↗</span></a>
+        <h2>How it runs</h2>
+        <p>{lessonCount(course)} videos, {course.runtime}, in 12 modules. {course.schedule} It is free on the YouTube channel <a className="inline-link" href={course.channelUrl}>{course.channelName}</a>, and it is the companion to the book <Link className="inline-link" to={`/books/${course.bookSlug}/`}><em>Learn AI Filmmaking</em> (BPB)</Link>.</p>
+        <div className="my-7 flex flex-wrap gap-4">
+          <a className="btn-primary" href={watchUrl(course)}>Watch on YouTube <span aria-hidden="true">↗</span></a>
+          {course.trailerUrl && <a className="btn-secondary" href={course.trailerUrl}>Watch the trailer <span aria-hidden="true">↗</span></a>}
+          <a className="btn-secondary" href={course.resourcesUrl}>Get the course resources <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
-
+      {/* The one-sheet links to the trailer once it is published, and to the channel until then. */}
+      <figure className="onesheet">
+        <a className="onesheet-link" href={course.trailerUrl ?? course.channelUrl}>
+          <img alt={POSTER_ALT} {...responsiveImage('/courses/course-poster.jpg', '(min-width: 900px) 272px, min(70vw, 272px)')} {...loadingProps('high')} />
+          <span className="onesheet-cta">{course.trailerUrl ? 'Watch the trailer' : 'Watch on YouTube'} <span aria-hidden="true">↗</span></span>
+        </a>
+        <figcaption>The course one-sheet, built on The Traveler’s key art. Made with AI, like the films.</figcaption>
+      </figure>
+    </div>
+    <div className="reading-copy max-w-4xl">
       <h2>The modules</h2>
       <p>Each module ends with something you post. Open a module for its lessons and their release dates; December dates are 2026, January and February 2027.</p>
+      <p>Each lesson’s files — the video, its captions and its templates — download here, from the lesson’s public Google Drive folder, once the lesson is out. The prompt templates are also in the <a className="inline-link" href={course.resourcesUrl}>course resources on GitHub</a>.</p>
       <div className="module-plan">
         {course.modules.map(module => <details key={module.code}>
           <summary><span className="module-code">{module.code}</span><strong>{module.title}</strong><span className="module-meta">{module.dates} · {module.lessons.length} lessons</span></summary>
           <div className="module-body">
             <p>You post: {module.outcome}.</p>
             {module.note && <p>{module.note}</p>}
-            <ul className="lesson-list">{module.lessons.map(lesson => <li key={lesson.code}><span className="lesson-date">{lesson.date}</span><span className="lesson-code">{lesson.code}</span><span>{lesson.title}</span></li>)}</ul>
+            <ul className="lesson-list">{module.lessons.map(lesson => {
+              const links = isReleased(lesson) ? lessonLinks(lesson) : {}
+              return <li key={lesson.code}>
+                <span className="lesson-date">{lesson.date}</span>
+                <span className="lesson-code">{lesson.code}</span>
+                <span>{lesson.title}</span>
+                {(links.youtube || links.drive) && <span className="lesson-links">
+                  {links.youtube && <a className="lesson-link" href={links.youtube} aria-label={`Watch lesson ${lesson.code} on YouTube`}>Watch <span aria-hidden="true">↗</span></a>}
+                  {links.drive && <a className="lesson-link" href={links.drive} aria-label={`Download lesson ${lesson.code} files from Google Drive`}>Download <span aria-hidden="true">↗</span></a>}
+                </span>}
+              </li>
+            })}</ul>
           </div>
         </details>)}
       </div>
@@ -67,8 +96,14 @@ export default function CourseDetail() {
       </ul>
 
       <h2>The example films</h2>
-      <p>Seven example films show each step done first. All are original stories, and all were made with AI.</p>
-      <ul>{FILMS.map(([title, line]) => <li key={title}><strong>{title}</strong> — {line}.</li>)}</ul>
+      <p>Seven example films show each step done first. All are original stories, and all were made with AI — the pictures below included: six films are shown by their key art, The Traveler by a frame from the finished film.</p>
+      <ul className="film-showcase">
+        {FILMS.map(film => <li key={film.title}>
+          <img alt={film.alt} {...responsiveImage(film.image, '(min-width: 768px) 420px, calc(100vw - 2 * clamp(20px, 5vw, 48px))')} {...loadingProps('lazy')} />
+          <p className="film-title"><strong>{film.title}</strong> — {film.line}.</p>
+          <p className="film-label">{film.label}</p>
+        </li>)}
+      </ul>
 
       <h2>The book</h2>
       <div className="notice">

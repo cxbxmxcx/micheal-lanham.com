@@ -8,6 +8,11 @@ name: Deploy site
 on:
   push:
     branches: [main]
+  # Rebuild daily, just after the 16:00 UTC lesson release (9:00 a.m.
+  # Mountain), so each new lesson's download links go live that morning:
+  # the course pages gate them on the build timestamp (__BUILD_TIME__).
+  schedule:
+    - cron: '10 16 * * *'
   workflow_dispatch:
 
 permissions:

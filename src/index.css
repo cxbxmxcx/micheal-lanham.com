@@ -332,10 +332,37 @@
   .inline-link:hover { color: var(--accent); }
   .course-motto, .reading-copy .course-motto { font: 600 1.3rem/1.45 Fraunces, Georgia, serif; font-style: italic; color: var(--accent); }
   .reading-copy .course-motto { margin-top: 1.25rem; }
-  .course-grid { display: grid; gap: 24px; max-width: 46rem; }
-  .course-card { @apply relative flex min-w-0 flex-col overflow-hidden rounded-card border border-line bg-surface p-6 md:p-8; border-radius: 12px; box-shadow: 0 8px 24px #2A211808; }
+  .course-grid { display: grid; gap: 24px; max-width: 52rem; }
+  .course-card { @apply relative flex min-w-0 overflow-hidden rounded-card border border-line bg-surface p-6 md:p-8; flex-direction: column; gap: 20px; border-radius: 12px; box-shadow: 0 8px 24px #2A211808; }
   .course-card::before { content: ''; position: absolute; inset: 0 0 auto; height: 3px; background: var(--accent); }
   .course-card h2 { margin-top: 1rem; }
+  .course-card-copy { display: flex; min-width: 0; flex: 1; flex-direction: column; }
+  /* The course's one-sheet, matted on iron like a small lobby frame. */
+  .course-card-poster, .course-home-poster img { display: block; width: 110px; height: auto; flex: none; padding: 6px; background: linear-gradient(180deg, var(--iron-2), var(--iron)); border: 1px solid var(--brass-deep); border-radius: 6px; box-shadow: 0 10px 22px #2A211826; }
+  @media (min-width: 640px) { .course-card { flex-direction: row; gap: 28px; } .course-card-poster { width: 150px; align-self: flex-start; } }
+  .course-home { display: grid; gap: 28px; align-items: center; }
+  .course-home-poster { display: block; width: fit-content; }
+  .course-home-poster img { width: 176px; transition: transform .2s ease, box-shadow .2s ease; }
+  .course-home-poster:hover img { transform: translateY(-4px); box-shadow: 0 16px 30px #2A211833; }
+  @media (min-width: 768px) { .course-home { grid-template-columns: minmax(0, 1fr) auto; column-gap: clamp(40px, 6vw, 96px); } }
+  /* The course page's opening: the running copy beside the one-sheet. */
+  .course-top { display: grid; gap: 16px 48px; align-items: start; }
+  @media (min-width: 900px) { .course-top { grid-template-columns: minmax(0, 1fr) 304px; } }
+  .onesheet { margin: 1rem 0 2rem; width: min(100%, 304px); }
+  .onesheet-link { display: block; padding: 15px 15px 9px; background: linear-gradient(180deg, var(--iron-2), var(--iron)) padding-box; border: 3px solid transparent; border-radius: 10px; box-shadow: 0 0 0 1px var(--brass-deep), 0 0 0 4px #5C4218, 0 14px 30px rgba(42, 33, 24, .3); }
+  .onesheet-link img { display: block; width: 100%; height: auto; border: 1px solid var(--iron-line); }
+  .onesheet-cta { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; font-size: .875rem; font-weight: 600; color: var(--brass); }
+  .onesheet-link:hover .onesheet-cta { color: #E3B964; text-decoration: underline; }
+  .onesheet figcaption { margin-top: 10px; font-size: .8125rem; line-height: 1.6; color: var(--muted); }
+  /* The film showcase: each film's image over its name and what the image is. */
+  .reading-copy > ul.film-showcase { max-width: none; margin-top: 1.25rem; padding-left: 0; list-style: none; }
+  .film-showcase { display: grid; gap: 28px 24px; }
+  @media (min-width: 768px) { .film-showcase { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .film-showcase li { display: flex; min-width: 0; flex-direction: column; }
+  .film-showcase img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 10px 24px #2A211814; }
+  .reading-copy .film-title { margin-top: .65rem; }
+  .film-label { font: 500 .72rem/1.6 'JetBrains Mono', monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--teal); }
+  .reading-copy .film-label { margin-top: .15rem; }
   .module-plan { margin-top: 1.25rem; display: grid; gap: 10px; }
   .module-plan details { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
   .module-plan details[open] { border-color: var(--brass-deep); }
@@ -349,10 +376,15 @@
   .module-body { padding: 0 16px 16px; }
   .module-body > p:first-child { margin-top: .25rem; }
   .reading-copy .lesson-list { margin: 1rem 0 0; padding-left: 0; list-style: none; }
-  .lesson-list li { display: grid; grid-template-columns: 4.2rem 2.9rem minmax(0, 1fr); column-gap: 10px; align-items: baseline; }
+  .lesson-list li { display: grid; grid-template-columns: 4.2rem 2.9rem minmax(0, 1fr) auto; column-gap: 10px; align-items: baseline; }
   .lesson-date, .lesson-code { font: 500 .75rem/1.7 'JetBrains Mono', monospace; white-space: nowrap; }
   .lesson-date { color: var(--muted); }
   .lesson-code { color: var(--teal); }
+  /* A released lesson's links: watch it on YouTube, download its files from Drive. */
+  .lesson-links { grid-column: 4; display: flex; gap: 14px; white-space: nowrap; }
+  .lesson-link { font-size: .8125rem; font-weight: 600; color: var(--teal); text-decoration: underline; text-decoration-color: var(--brass); text-underline-offset: 3px; }
+  .lesson-link:hover { color: var(--accent); }
+  @media (max-width: 479px) { .lesson-links { grid-column: 3; justify-self: start; } }
   .demo-preview > a > img { @apply aspect-[16/10] w-full rounded-card border border-line object-cover; }
   .demo-player { @apply overflow-hidden rounded-card border border-line bg-surface; box-shadow: 0 14px 34px #2A211812; }
   .demo-player iframe { display: block; width: 100%; height: min(78vh, 850px); min-height: 600px; border: 0; background: var(--canvas); }

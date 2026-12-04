@@ -378,6 +378,37 @@ test('narrow and reduced-motion pages keep content readable', async ({ page }) =
   }
 })
 
+test('the course page shows its one-sheet, honest film showcase and gated lesson downloads', async ({ page }) => {
+  await page.goto('/courses/learn-ai-filmmaking/')
+  // The one-sheet links to the trailer once it exists, and to the channel until then.
+  const poster = page.locator('.onesheet-link')
+  await expect(poster).toHaveAttribute('href', /youtube\.com|youtu\.be/)
+  await expect(poster).toContainText(/Watch the trailer|Watch on YouTube/)
+  const posterAlt = (await poster.locator('img').getAttribute('alt'))!
+  for (const words of ['Learn AI Filmmaking', 'Featuring The Traveler', 'free video course', 'one lesson a day from 6 December 2026', 'made with AI']) expect(posterAlt).toContain(words)
+  // Seven films, honestly labelled, with sized images so the layout never shifts.
+  const films = page.locator('.film-showcase li')
+  await expect(films).toHaveCount(7)
+  for (const image of await films.locator('img').all()) {
+    expect(Number(await image.getAttribute('width'))).toBeGreaterThan(0)
+    expect(Number(await image.getAttribute('height'))).toBeGreaterThan(0)
+    expect((await image.getAttribute('alt'))!.length).toBeGreaterThan(40)
+  }
+  await expect(films.filter({ has: page.getByText('Key art', { exact: true }) })).toHaveCount(6)
+  await expect(films.filter({ has: page.getByText('From the film', { exact: true }) })).toHaveCount(1)
+  // Module 0 spans the whole run: lesson 0.2 goes out last, on 26 February.
+  await expect(page.locator('.module-plan summary').first()).toContainText('6 Dec 2026 – 26 Feb 2027')
+  // Lesson links only ever point at Drive (downloads) or YouTube (watch);
+  // before a lesson's release, or without a folder URL, it has none.
+  await expect(page.getByText('download here, from the lesson’s public Google Drive folder')).toBeVisible()
+  for (const module of await page.locator('.module-plan details').all()) await module.locator('summary').click()
+  for (const link of await page.locator('.lesson-link').all()) {
+    const [href, text] = [await link.getAttribute('href'), await link.textContent()]
+    if (text!.includes('Download')) expect(href).toContain('https://drive.google.com/')
+    else expect(href).toMatch(/^https:\/\/(www\.)?(youtube\.com|youtu\.be)\//)
+  }
+})
+
 test('key pages have no automated WCAG A/AA violations', async ({ page }) => {
   for (const url of ['/', '/books/', '/work/architecture-reviews/', '/demos/selection-engine/']) {
     await page.goto(url)

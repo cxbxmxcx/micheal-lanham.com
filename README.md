@@ -16,11 +16,12 @@ Vite 7, React 19, TypeScript, Tailwind 3, and React Router. The homepage is a cu
 - **Book discovery, audiences, early access, covers:** `src/data/books.ts`.
 - **Services and inquiry prompts:** `src/data/services.ts`. Scope and schedule are agreed per engagement; do not add unconfirmed promises.
 - **Demos:** `src/data/demos.ts`, including `UNITY_GUIDES` (How to play and a text description for the Unity games, repeated in each game's `index.html`; a test keeps the two identical). Original standalone game URLs are preserved under `public/demos/`.
+- **Courses and lesson downloads:** `src/data/courses.ts` holds the modules, lessons and release dates; `src/data/course-downloads.json` maps a lesson code to its public Google Drive folder (a plain URL, or `{ "drive": …, "youtube": … }`), filled in as lessons go out. A lesson's links appear only once its release time (16:00 UTC on its release day) has passed at build time (`__BUILD_TIME__` in `vite.config.ts`), so the prerendered HTML and hydration agree; `deploy.yml` rebuilds the site daily at 16:10 UTC to publish each morning's links. The course art lives in `public/courses/`.
 - **Biography and homepage copy:** `src/sections/`.
 - **Email address:** `src/data/contact.ts`.
 - **Page metadata:** `src/lib/metadata.ts`; default social tags and font preloads: `index.html`.
 - **Fonts:** self-hosted subsets in `public/fonts/` (with their OFL licences), declared in `src/index.css` for the site and `public/fonts/fonts.css` for the demo pages. `scripts/subset-fonts.py` rebuilds them; it is needed only to change the character set or weights.
-- **Image sources:** `public/asset-sources.txt` documents the publisher-sourced author photograph and book covers. After adding or replacing a cover in `public/books/` or the portrait, run `npm run images` to rebuild the responsive WebP files in `public/img/` and `src/data/images.json`; `npm test` fails until you do.
+- **Image sources:** `public/asset-sources.txt` documents the publisher-sourced author photograph and book covers, and the AI-generated course art. After adding or replacing a cover in `public/books/`, course art in `public/courses/`, or the portrait, run `npm run images` to rebuild the responsive WebP files in `public/img/` and `src/data/images.json`; `npm test` fails until you do.
 - **Icons:** after changing `public/logo.svg`, run `npm run icons` to rebuild `apple-touch-icon.png` and `favicon.ico`.
 - **Social cards:** after changing a book, a demo, the portrait or the logo, run `npm run social` (needs Chrome) to rebuild `public/social/` and `src/data/social.json`; `npm test` fails until you do.
 
