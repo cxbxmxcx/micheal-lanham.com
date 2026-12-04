@@ -1,4 +1,5 @@
 import { BOOKS } from '@/data/books'
+import { COURSES, lessonCount } from '@/data/courses'
 import { SERVICES } from '@/data/services'
 import { DEMOS } from '@/data/demos'
 import SOCIAL from '@/data/social.json'
@@ -9,16 +10,18 @@ const SITE = 'Micheal Lanham'
 const fit = (...sentences: string[]) => sentences.reduce((text, sentence) => !text ? sentence : `${text} ${sentence}`.length <= 160 ? `${text} ${sentence}` : text, '')
 // Social cards, built by scripts/build-social.mjs: books and demos have their own; every other page shares the site's.
 const CARDS: Record<string, { image: string; alt: string }> = SOCIAL
-export const PAGE_PATHS = ['/', '/books/', '/work/', '/demos/', ...BOOKS.map(book => `/books/${book.slug}/`), ...SERVICES.map(service => `/work/${service.slug}/`), ...DEMOS.map(demo => `/demos/${demo.slug}/`)]
+export const PAGE_PATHS = ['/', '/books/', '/courses/', '/work/', '/demos/', ...BOOKS.map(book => `/books/${book.slug}/`), ...COURSES.map(course => `/courses/${course.slug}/`), ...SERVICES.map(service => `/work/${service.slug}/`), ...DEMOS.map(demo => `/demos/${demo.slug}/`)]
 
 export function getMetadata(path: string) {
   const normalized = path.endsWith('/') ? path : `${path}/`
   let title = 'Micheal Lanham — AI agents, books & training'
   let description = 'Books, interactive demos, architecture reviews, and team workshops on AI agents and learning systems by author Micheal Lanham.'
   if (normalized === '/books/') { title = 'Books on AI, machine learning & games'; description = 'Find your next book by topic: AI agents, machine learning, generative AI, games, and augmented reality.' }
+  else if (normalized === '/courses/') { title = 'Free video courses'; description = 'Free video courses on YouTube, starting with Learn AI Filmmaking: make one short film of your own with AI at every stage.' }
   else if (normalized === '/work/') { title = 'AI agent architecture reviews & workshops'; description = 'Work with Micheal Lanham on agent architecture reviews and practical team training, scoped around your system and learning goals.' }
   else if (normalized === '/demos/') { title = 'Interactive AI demos'; description = 'Learn by doing with The Selection Engine, The Instinct Engine, The Difference Engine, and three neural-network teaching games.' }
   else if (normalized.startsWith('/books/')) { const book = BOOKS.find(item => normalized === `/books/${item.slug}/`); if (book) { title = book.title.length > 48 ? book.title.split(' — ')[0] : book.title; description = fit(`${book.title} by Micheal Lanham.`, book.audience) } }
+  else if (normalized.startsWith('/courses/')) { const course = COURSES.find(item => normalized === `/courses/${item.slug}/`); if (course) { title = `${course.title} video course`; description = fit('A free video course on YouTube by Micheal Lanham.', course.tagline, `${lessonCount(course)} videos over 12 modules.`) } }
   else if (normalized.startsWith('/work/')) { const service = SERVICES.find(item => normalized === `/work/${item.slug}/`); if (service) { title = service.title; description = service.summary } }
   else if (normalized.startsWith('/demos/')) { const demo = DEMOS.find(item => normalized === `/demos/${item.slug}/`); if (demo) { title = demo.title; description = fit(demo.description, demo.outcome, 'An interactive demo by Micheal Lanham.') } }
   const noindex = !PAGE_PATHS.includes(normalized)
@@ -37,7 +40,7 @@ const PERSON = {
   knowsAbout: ['AI agents', 'Machine learning', 'Evolutionary deep learning', 'Generative AI', 'Game development'],
   sameAs: ['https://github.com/cxbxmxcx', 'https://www.manning.com/authors/micheal-lanham'],
 }
-const SECTIONS: Record<string, string> = { books: 'Books', work: 'Work with me', demos: 'Demos' }
+const SECTIONS: Record<string, string> = { books: 'Books', courses: 'Courses', work: 'Work with me', demos: 'Demos' }
 
 function breadcrumbs(normalized: string, title?: string) {
   const [, section, slug] = normalized.split('/')
@@ -49,6 +52,7 @@ export function getStructuredData(path: string) {
   const normalized = path.endsWith('/') ? path : `${path}/`
   const graph: object[] = []
   const book = BOOKS.find(item => normalized === `/books/${item.slug}/`)
+  const course = COURSES.find(item => normalized === `/courses/${item.slug}/`)
   const service = SERVICES.find(item => normalized === `/work/${item.slug}/`)
   const demo = DEMOS.find(item => normalized === `/demos/${item.slug}/`)
   if (normalized === '/') {
@@ -57,6 +61,9 @@ export function getStructuredData(path: string) {
   } else if (book) {
     graph.push({ '@type': 'Book', name: book.title, author: { '@id': PERSON_ID, '@type': 'Person', name: SITE }, isbn: book.isbn || undefined, datePublished: book.year || undefined, inLanguage: 'en', url: getMetadata(path).canonical, image: book.cover ? `${ORIGIN}${book.cover}` : undefined, publisher: { '@type': 'Organization', name: book.publisher } })
     graph.push(breadcrumbs(normalized, book.title))
+  } else if (course) {
+    graph.push({ '@type': 'Course', name: course.title, description: getMetadata(path).description, url: getMetadata(path).canonical, isAccessibleForFree: true, inLanguage: 'en', provider: { '@id': PERSON_ID, '@type': 'Person', name: SITE } })
+    graph.push(breadcrumbs(normalized, course.title))
   } else if (service) {
     graph.push({ '@type': 'Service', name: service.title, description: service.summary, url: getMetadata(path).canonical, provider: { '@id': PERSON_ID, '@type': 'Person', name: SITE } })
     graph.push(breadcrumbs(normalized, service.title))

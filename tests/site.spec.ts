@@ -371,7 +371,7 @@ test('desktop demo can start and close, with honest failure recovery', async ({ 
 test('narrow and reduced-motion pages keep content readable', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 740 })
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  for (const url of ['/', '/books/', '/work/', '/demos/', '/books/self-improving-agents/']) {
+  for (const url of ['/', '/books/', '/courses/', '/work/', '/demos/', '/books/self-improving-agents/', '/courses/learn-ai-filmmaking/']) {
     await page.goto(url)
     await expect(page.locator('h1')).toBeVisible()
     expect(await page.evaluate(() => document.documentElement.scrollWidth), url).toBeLessThanOrEqual(320)
@@ -390,7 +390,7 @@ test('key pages have no automated WCAG A/AA violations', async ({ page }) => {
 test('headings do not skip levels, and visible labels are part of accessible names', async ({ page }) => {
   // Neither rule runs under the WCAG tags above: heading-order is a best
   // practice and label-content-name-mismatch (WCAG 2.5.3) is experimental.
-  for (const url of ['/', '/books/', '/books/self-improving-agents/', '/work/', '/work/workshops/', '/demos/', '/demos/perceptron/', '/404.html']) {
+  for (const url of ['/', '/books/', '/books/self-improving-agents/', '/courses/', '/courses/learn-ai-filmmaking/', '/work/', '/work/workshops/', '/demos/', '/demos/perceptron/', '/404.html']) {
     await page.goto(url)
     await expect(page.locator('h1')).toBeVisible()
     const report = await new AxeBuilder({ page }).withRules(['heading-order', 'label-content-name-mismatch']).analyze()
@@ -525,8 +525,9 @@ test.describe('production build', () => {
 
   test('books and demos share their own social card, and every other page shares the site card', async ({ page }) => {
     const pages: [string, string, string][] = [
-      ['/', 'site', 'website'], ['/books/', 'site', 'website'], ['/work/architecture-reviews/', 'site', 'website'],
+      ['/', 'site', 'website'], ['/books/', 'site', 'website'], ['/courses/', 'site', 'website'], ['/work/architecture-reviews/', 'site', 'website'],
       ['/books/self-improving-agents/', 'book-self-improving-agents', 'book'], ['/books/instinctual-learning-agent-harness/', 'book-instinctual-learning-agent-harness', 'book'],
+      ['/courses/learn-ai-filmmaking/', 'course-learn-ai-filmmaking', 'website'],
       ['/demos/difference-engine/', 'demo-difference-engine', 'website'], ['/demos/perceptron/', 'demo-perceptron', 'website'],
     ]
     for (const [path, card, type] of pages) {

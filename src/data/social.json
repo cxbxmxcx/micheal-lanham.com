@@ -79,6 +79,11 @@
     "alt": "Learn Python Game Development with ChatGPT by Micheal Lanham, with its cover",
     "sha1": "a89d2e75088ac5fd4a1d13897d01a370810d8ef5"
   },
+  "/courses/learn-ai-filmmaking/": {
+    "image": "/social/course-learn-ai-filmmaking.jpg",
+    "alt": "Learn AI Filmmaking, a free video course by Micheal Lanham",
+    "sha1": "8b6bac83e38068939962bf3ae664c07e1acb750a"
+  },
   "/demos/selection-engine/": {
     "image": "/social/demo-selection-engine.jpg",
     "alt": "The Selection Engine, an interactive demo by Micheal Lanham",

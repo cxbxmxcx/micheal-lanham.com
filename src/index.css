@@ -327,6 +327,32 @@
   .book-details { @apply mt-8 grid grid-cols-2 gap-5 rounded-card border border-line bg-surface p-5 text-sm; }
   .book-details dt { @apply mb-1 text-muted; }
   .book-details dd { overflow-wrap: anywhere; font-weight: 500; }
+  /* Courses: links inside running text, the course's one line, its card, and the module schedule. */
+  .inline-link { color: var(--teal); font-weight: 600; text-decoration: underline; text-decoration-color: var(--brass); text-underline-offset: 3px; }
+  .inline-link:hover { color: var(--accent); }
+  .course-motto, .reading-copy .course-motto { font: 600 1.3rem/1.45 Fraunces, Georgia, serif; font-style: italic; color: var(--accent); }
+  .reading-copy .course-motto { margin-top: 1.25rem; }
+  .course-grid { display: grid; gap: 24px; max-width: 46rem; }
+  .course-card { @apply relative flex min-w-0 flex-col overflow-hidden rounded-card border border-line bg-surface p-6 md:p-8; border-radius: 12px; box-shadow: 0 8px 24px #2A211808; }
+  .course-card::before { content: ''; position: absolute; inset: 0 0 auto; height: 3px; background: var(--accent); }
+  .course-card h2 { margin-top: 1rem; }
+  .module-plan { margin-top: 1.25rem; display: grid; gap: 10px; }
+  .module-plan details { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+  .module-plan details[open] { border-color: var(--brass-deep); }
+  .module-plan summary { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 12px; row-gap: 2px; min-height: 44px; padding: 10px 16px; cursor: pointer; }
+  .module-plan summary:hover { color: var(--accent); }
+  .module-plan summary::after { content: '+'; margin-left: 4px; color: var(--accent); font-weight: 600; }
+  .module-plan details[open] summary::after { content: '−'; }
+  .module-plan summary strong { font: 600 1.05rem/1.4 Fraunces, Georgia, serif; }
+  .module-code { min-width: 2.8em; font: 500 .75rem/1.8 'JetBrains Mono', monospace; letter-spacing: .08em; color: var(--teal); }
+  .module-meta { margin-left: auto; font-size: .8125rem; color: var(--muted); }
+  .module-body { padding: 0 16px 16px; }
+  .module-body > p:first-child { margin-top: .25rem; }
+  .reading-copy .lesson-list { margin: 1rem 0 0; padding-left: 0; list-style: none; }
+  .lesson-list li { display: grid; grid-template-columns: 4.2rem 2.9rem minmax(0, 1fr); column-gap: 10px; align-items: baseline; }
+  .lesson-date, .lesson-code { font: 500 .75rem/1.7 'JetBrains Mono', monospace; white-space: nowrap; }
+  .lesson-date { color: var(--muted); }
+  .lesson-code { color: var(--teal); }
   .demo-preview > a > img { @apply aspect-[16/10] w-full rounded-card border border-line object-cover; }
   .demo-player { @apply overflow-hidden rounded-card border border-line bg-surface; box-shadow: 0 14px 34px #2A211812; }
   .demo-player iframe { display: block; width: 100%; height: min(78vh, 850px); min-height: 600px; border: 0; background: var(--canvas); }

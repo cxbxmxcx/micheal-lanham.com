@@ -3,6 +3,8 @@ import Layout from './components/Layout'
 import Home from './pages/Home'
 import BookLibrary from './pages/BookLibrary'
 import BookDetail from './pages/BookDetail'
+import CourseLibrary from './pages/CourseLibrary'
+import CourseDetail from './pages/CourseDetail'
 import WorkOverview from './pages/WorkOverview'
 import ServiceDetail from './pages/ServiceDetail'
 import DemoLibrary from './pages/DemoLibrary'
@@ -14,6 +16,8 @@ export default function App() {
     <Route path="/" element={<Home />} />
     <Route path="/books/" element={<BookLibrary />} />
     <Route path="/books/:slug/" element={<BookDetail />} />
+    <Route path="/courses/" element={<CourseLibrary />} />
+    <Route path="/courses/:slug/" element={<CourseDetail />} />
     <Route path="/work/" element={<WorkOverview />} />
     <Route path="/work/:slug/" element={<ServiceDetail />} />
     <Route path="/demos/" element={<DemoLibrary />} />
