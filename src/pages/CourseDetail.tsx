@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router'
 import { COURSES, lessonCount, watchUrl, lessonLinks, isReleased } from '@/data/courses'
+import { TOOL_DESK } from '@/data/tool-desk'
 import { BOOKS } from '@/data/books'
 import { responsiveImage, loadingProps } from '@/lib/images'
 import PageIntro from '@/components/PageIntro'
@@ -25,6 +26,8 @@ export default function CourseDetail() {
   const course = COURSES.find(item => item.slug === slug)
   if (!course) return <NotFound />
   const book = BOOKS.find(item => item.slug === course.bookSlug)
+  // The Tool Desk keeps this course's tool prices current; the lessons name November 2026 prices.
+  const toolDesk = TOOL_DESK.coursePath === `/courses/${course.slug}/`
   return <article className="container-x pb-20">
     <PageIntro back={{ to: '/courses/', label: 'All courses' }} kicker="Free video course · YouTube" title={course.title}>
       <p>You make one short film of your own, 45–60 seconds, from logline to premiere, using AI at every stage: writing, boards, generation, editing, sound, effects, colour and release. You direct; AI does the work you direct.</p>
@@ -39,6 +42,7 @@ export default function CourseDetail() {
           <a className="btn-primary" href={watchUrl(course)}>Watch on YouTube <span aria-hidden="true">↗</span></a>
           {course.trailerUrl && <a className="btn-secondary" href={course.trailerUrl}>Watch the trailer <span aria-hidden="true">↗</span></a>}
           <a className="btn-secondary" href={course.resourcesUrl}>Get the course resources <span aria-hidden="true">↗</span></a>
+          {toolDesk && <Link className="btn-secondary" to={TOOL_DESK.path}>Tool Desk: current tools and prices</Link>}
         </div>
       </div>
       {/* The one-sheet links to the trailer once it is published, and to the channel until then. */}
@@ -92,7 +96,7 @@ export default function CourseDetail() {
       <ul>
         <li>An AI assistant and the free version of DaVinci Resolve.</li>
         <li>Optional: DaVinci Resolve Studio ($295, one-time). Its MCP connection lets the assistant edit, composite and grade.</li>
-        <li>Generation credits: roughly $25–45 on a budget path, $100–170 on the standard path.</li>
+        <li>Generation credits: roughly $25–45 on a budget path, $100–170 on the standard path.{toolDesk && <> Current tool prices are on the <Link className="inline-link" to={TOOL_DESK.path}>Tool Desk</Link>.</>}</li>
       </ul>
 
       <h2>The example films</h2>
@@ -114,6 +118,7 @@ export default function CourseDetail() {
 
       <h2>Resources</h2>
       <ul>
+        {toolDesk && <li><Link className="inline-link" to={TOOL_DESK.path}>The Tool Desk</Link> — the course’s current tools and prices, checked and dated. The lessons name November 2026 prices; this page keeps them current.</li>}
         <li><a className="inline-link" href={course.resourcesUrl}>Course resources on GitHub</a> — prompt templates and files for every lesson, plus the captions.</li>
         <li><a className="inline-link" href={course.channelUrl}>{course.channelName} on YouTube</a> — where the lessons are released.</li>
         <li><a className="inline-link" href={course.articlesUrl}>The earlier article series</a> — seven single-prompt films that led to this course (<a className="inline-link" href={course.articlesRepoUrl}>its repository</a>).</li>
