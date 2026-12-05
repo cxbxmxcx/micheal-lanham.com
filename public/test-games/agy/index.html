@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>ONE TRIP ONLY — A Second Trip Is For Cowards</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cellipse cx='32' cy='34' rx='26' ry='20' fill='%2322A047' stroke='%23231B16' stroke-width='4'/%3E%3Cpath d='M18 17l-3 15 4 17M32 14l-2 20 2 20M46 17l3 15-4 17' fill='none' stroke='%2314532D' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <canvas id="game-canvas" aria-label="One Trip Only game canvas"></canvas>
+
+  <!-- Always-available Mute Toggle -->
+  <button id="btn-mute" class="icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
+    <span id="mute-icon">SFX ON</span>
+  </button>
+
+  <!-- TITLE OVERLAY -->
+  <div id="screen-title" class="overlay screen-title">
+    <div class="title-card">
+      <div class="title-stamp">A SECOND TRIP IS FOR COWARDS</div>
+      <h1 class="game-logo">ONE TRIP ONLY</h1>
+      <p class="title-sub">Pile groceries onto your arms, head &amp; teeth. Wobble to the door. Refuse help.</p>
+      <div class="title-actions">
+        <button id="btn-play" class="btn btn-primary btn-xl" type="button">LOAD UP!</button>
+      </div>
+      <div id="best-banner" class="best-banner hidden"></div>
+    </div>
+  </div>
+
+  <!-- TRUNK LOADING OVERLAY -->
+  <div id="screen-load" class="overlay screen-load hidden">
+    <div class="load-top-bar">
+      <div class="load-tip">TAP ITEMS TO STACK — MORE WEIGHT = MORE GLORY</div>
+      <div class="load-stats">
+        <span class="stat-pill"><strong id="load-count">0</strong>/12 ITEMS</span>
+        <span class="stat-pill"><strong id="load-weight">0.0</strong> LB</span>
+        <span class="stat-pill stat-money"><strong id="load-value">$0.00</strong></span>
+        <span class="stat-pill" id="load-balance-pill">BALANCED</span>
+      </div>
+    </div>
+
+    <div class="trunk-drawer">
+      <div class="trunk-header">
+        <div class="trunk-title">OPEN TRUNK — PICK YOUR HUBRIS</div>
+        <div class="trunk-btns">
+          <button id="btn-clear" class="btn btn-cream btn-sm" type="button">PUT BACK</button>
+          <button id="btn-take-all" class="btn btn-danger btn-sm" type="button">TAKE ALL 12!!</button>
+          <button id="btn-walk" class="btn btn-primary btn-md" type="button" disabled>I GOT THIS! &rarr;</button>
+        </div>
+      </div>
+      <div id="trunk-grid" class="trunk-grid" role="list"></div>
+    </div>
+  </div>
+
+  <!-- WALK & DOOR LOCK HUD -->
+  <div id="hud-walk" class="overlay hud-walk hidden">
+    <div class="walk-top">
+      <div class="progress-wrap">
+        <span class="prog-end">CAR</span>
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill"></div>
+          <div id="progress-dot" class="progress-dot"></div>
+        </div>
+        <span class="prog-end">DOOR</span>
+      </div>
+      <div class="walk-pills">
+        <span class="stat-pill"><strong id="walk-items">0</strong> LEFT</span>
+        <span class="stat-pill"><strong id="walk-weight">0.0</strong> LB</span>
+        <span class="stat-pill stat-money"><strong id="walk-value">$0.00</strong></span>
+      </div>
+    </div>
+
+    <div id="hazard-banner" class="hazard-banner hidden">WIND GUST!!</div>
+
+    <!-- Neighbor Gary Refusal Popup -->
+    <div id="gary-prompt" class="gary-prompt hidden">
+      <button id="btn-refuse-gary" class="btn btn-gary" type="button">
+        <span class="gary-btn-label" id="gary-btn-text">NOPE! I'M GOOD!</span>
+        <span class="gary-btn-hint">TAP OR SPACE TO REFUSE GARY</span>
+        <span class="gary-timer-track"><span id="gary-timer-bar" class="gary-timer-bar"></span></span>
+      </button>
+    </div>
+
+    <!-- Bottom Touch + Visual Keyboard Controls -->
+    <div class="walk-controls">
+      <button id="btn-lean-left" class="lean-btn" type="button" aria-label="Lean Left">
+        <span class="lean-arrow">&larr;</span>
+        <span class="lean-label">LEAN LEFT</span>
+        <span class="lean-key">A / &larr;</span>
+      </button>
+      <div class="walk-center-hint" id="walk-center-hint">BALANCE WITH A / D OR TAP SIDES</div>
+      <button id="btn-lean-right" class="lean-btn" type="button" aria-label="Lean Right">
+        <span class="lean-arrow">&rarr;</span>
+        <span class="lean-label">LEAN RIGHT</span>
+        <span class="lean-key">D / &rarr;</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- RECEIPT RESULT OVERLAY -->
+  <div id="screen-receipt" class="overlay screen-receipt hidden">
+    <div class="receipt-stage">
+      <div class="receipt-shell">
+        <div class="receipt-paper" id="receipt-paper">
+          <div class="receipt-head">
+            <div class="receipt-store">PRIDE MART #001</div>
+            <div class="receipt-sub">ONE TRIP ONLY &mdash; NEVER TWO TRIPS</div>
+            <div class="receipt-date" id="receipt-date"></div>
+          </div>
+          <div class="receipt-divider">------------------------------------</div>
+          <div class="receipt-items" id="receipt-items"></div>
+          <div class="receipt-divider">====================================</div>
+          <div class="receipt-totals" id="receipt-totals"></div>
+          <div class="receipt-diag-wrap">
+            <div class="receipt-diag-label">MEDICAL DIAGNOSIS:</div>
+            <div class="receipt-diag-val" id="receipt-diag"></div>
+          </div>
+          <div class="receipt-stamp-wrap">
+            <div id="receipt-stamp" class="receipt-stamp">ONE-TRIP WARRIOR</div>
+          </div>
+          <div class="receipt-barcode" id="receipt-barcode" aria-hidden="true"></div>
+          <div class="receipt-footer">THANK YOU FOR REFUSING A 2ND TRIP</div>
+        </div>
+      </div>
+
+      <div class="receipt-actions">
+        <button id="btn-again" class="btn btn-primary btn-md" type="button">PLAY AGAIN</button>
+        <button id="btn-copy" class="btn btn-cream btn-md" type="button">COPY RECEIPT</button>
+        <button id="btn-save-png" class="btn btn-amber btn-md" type="button">SAVE PNG</button>
+      </div>
+      <div id="copy-toast" class="copy-toast hidden">COPIED! PASTE TO A FRIEND!</div>
+    </div>
+  </div>
+
+  <script src="./items.js"></script>
+  <script src="./audio.js"></script>
+  <script src="./art.js"></script>
+  <script src="./game.js"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #1d4a33; }
+body { font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif; color: #fff; user-select: none; -webkit-user-select: none; touch-action: none; overscroll-behavior: none; }
+#c { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+#c.grabbing { cursor: grabbing; }
+
+#hud { position: fixed; inset: 0; pointer-events: none; }
+#topbar { position: absolute; top: max(10px, env(safe-area-inset-top)); left: 12px; right: 12px; display: flex; align-items: center; gap: 10px; }
+#logo { font-family: Impact, "Arial Black", sans-serif; font-size: 26px; letter-spacing: 1px; color: #fff; text-shadow: 0 3px 0 #7a1420, 0 0 12px rgba(0,0,0,.35); transform: rotate(-3deg); }
+#logo b, #cardlogo b { color: #ffd43b; margin-left: 4px; font-weight: normal; }
+.pill { pointer-events: auto; border: 0; border-radius: 999px; background: rgba(0,0,0,.35); color: #fff; font: 600 15px "Trebuchet MS", system-ui, sans-serif; padding: 8px 14px; cursor: pointer; backdrop-filter: blur(4px); }
+.pill:hover { background: rgba(0,0,0,.5); }
+#lvlbtn { margin-left: auto; max-width: 56vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#lvlnum { color: #ffd43b; }
+.round { width: 40px; height: 40px; padding: 0; font-size: 20px; }
+.round.off { opacity: .45; text-decoration: line-through; }
+
+#hint { position: absolute; left: 50%; top: 16%; transform: translateX(-50%); font: 700 clamp(18px, 3.2vw, 34px) "Trebuchet MS", system-ui, sans-serif; text-align: center; white-space: nowrap; padding: 10px 22px; border-radius: 16px; background: rgba(0,0,0,.32); text-shadow: 0 2px 0 rgba(0,0,0,.4); }
+#hint b { color: #ffd43b; font-family: Impact, "Arial Black", sans-serif; font-weight: normal; letter-spacing: 1px; font-size: 1.15em; }
+
+#speed { position: absolute; left: 50%; top: 13%; transform: translateX(-50%); text-align: center; opacity: 0; }
+#speedv { font: 64px Impact, "Arial Black", sans-serif; color: #ffd43b; line-height: 1; text-shadow: 0 4px 0 #7a1420, 0 0 20px rgba(0,0,0,.4); }
+#speedr { font: 700 18px "Trebuchet MS", system-ui, sans-serif; text-transform: uppercase; letter-spacing: 2px; text-shadow: 0 2px 0 rgba(0,0,0,.5); }
+
+#card { position: absolute; left: 50%; top: 30%; transform: translate(-50%, -50%); text-align: center; opacity: 0; width: 92vw; }
+#cardlogo { font-family: Impact, "Arial Black", sans-serif; font-size: clamp(54px, 11vw, 130px); line-height: .95; text-shadow: 0 6px 0 #7a1420, 0 0 30px rgba(0,0,0,.45); transform: rotate(-4deg); display: none; }
+#card.big #cardlogo { display: block; }
+#cardt { font: clamp(28px, 5vw, 56px) Impact, "Arial Black", sans-serif; letter-spacing: 1px; text-shadow: 0 4px 0 rgba(0,0,0,.45); }
+#cards { font: italic 700 clamp(15px, 2.2vw, 24px) "Trebuchet MS", system-ui, sans-serif; color: #ffe9a8; text-shadow: 0 2px 0 rgba(0,0,0,.5); margin-top: 4px; }
+
+#rotate { display: none; position: absolute; left: 50%; bottom: max(40px, env(safe-area-inset-bottom)); transform: translateX(-50%); font: 600 13px "Trebuchet MS", system-ui, sans-serif; color: rgba(255,255,255,.75); white-space: nowrap; }
+#ripple { position: fixed; left: 0; top: 0; width: 60px; height: 60px; border-radius: 50%; border: 5px solid rgba(255,255,255,.95); background: rgba(255,255,255,.25); pointer-events: none; opacity: 0; z-index: 50; box-shadow: 0 0 12px rgba(0,0,0,.4); }
+#life { position: absolute; left: 14px; bottom: max(10px, env(safe-area-inset-bottom)); font: 600 14px "Trebuchet MS", system-ui, sans-serif; color: rgba(255,255,255,.85); text-shadow: 0 1px 2px rgba(0,0,0,.6); }
+#life b { color: #ffd43b; }
+
+#receipt { position: fixed; right: 3vw; top: 50%; width: min(380px, 92vw); transform: translate(0, -50%); pointer-events: none; opacity: 0; }
+#receipt.on { pointer-events: auto; }
+.paper { background: #fffdf5; color: #2a2a2a; padding: 18px 20px 16px; font-family: "Courier New", Courier, monospace; box-shadow: 0 12px 40px rgba(0,0,0,.45); position: relative;
+  -webkit-mask: linear-gradient(#000 0 0) top/100% calc(100% - 10px) no-repeat, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom/16px 10px repeat-x;
+          mask: linear-gradient(#000 0 0) top/100% calc(100% - 10px) no-repeat, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom/16px 10px repeat-x; padding-bottom: 26px; }
+#rstars { text-align: center; font-size: 34px; letter-spacing: 6px; color: #d9a400; line-height: 1; }
+#rstars .dim { color: #ddd; }
+#rtitle { text-align: center; font: 26px Impact, "Arial Black", sans-serif; letter-spacing: .5px; margin: 6px 0 2px; color: #b3202a; }
+#rtitle.good { color: #1f7a3f; }
+.rstore { text-align: center; font-size: 13px; color: #777; text-transform: uppercase; letter-spacing: 1px; }
+.rule { border-top: 2px dashed #bbb; margin: 10px 0; }
+#rlines { min-height: 24px; max-height: 34vh; overflow: auto; }
+.rrow { display: flex; justify-content: space-between; gap: 10px; font-size: 15px; line-height: 1.35; padding: 2px 0; }
+.rrow span:first-child { flex: 1; }
+.rrow span:last-child { white-space: nowrap; font-weight: bold; }
+.rrow.none { justify-content: center; font-style: italic; color: #1f7a3f; text-align: center; }
+.rrow.total { font-size: 21px; font-weight: bold; }
+#rspeed { text-align: center; font-size: 14px; margin-top: 8px; color: #444; }
+#rspeed b { color: #b3202a; }
+.rbtns { display: flex; gap: 10px; margin-top: 14px; }
+.btn { flex: 1; border: 0; border-radius: 12px; padding: 13px 10px; font: 700 18px "Trebuchet MS", system-ui, sans-serif; cursor: pointer; background: #2a2a2a; color: #fff; box-shadow: 0 4px 0 rgba(0,0,0,.25); }
+.btn:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(0,0,0,.25); }
+.btn.go { background: #1f7a3f; }
+.btn.go[disabled] { background: #aaa; cursor: default; }
+.btn.share { width: 100%; margin-top: 10px; background: #d9343a; }
+#toast { text-align: center; font: 700 13px "Trebuchet MS", system-ui, sans-serif; color: #1f7a3f; height: 16px; margin-top: 6px; }
+
+#levels { position: fixed; inset: 0; background: rgba(0,0,0,.55); display: flex; align-items: center; justify-content: center; }
+#levels[hidden] { display: none; }
+.lpanel { background: #fffdf5; color: #222; border-radius: 16px; padding: 18px; width: min(420px, 92vw); max-height: 86vh; overflow: auto; }
+.lhead { font: 28px Impact, "Arial Black", sans-serif; text-align: center; color: #b3202a; margin-bottom: 10px; }
+.lrow { display: flex; width: 100%; justify-content: space-between; align-items: center; border: 0; background: #f1ece0; border-radius: 10px; padding: 11px 14px; margin: 6px 0; font: 600 16px "Trebuchet MS", system-ui, sans-serif; cursor: pointer; color: #222; text-align: left; }
+.lrow[disabled] { opacity: .4; cursor: default; }
+.lrow .st { color: #d9a400; letter-spacing: 2px; }
+
+@media (max-aspect-ratio: 1/1) {
+  #receipt { right: 50%; top: auto; bottom: max(8px, env(safe-area-inset-bottom)); transform: translate(50%, 0); width: min(420px, 94vw); }
+  #rlines { max-height: 18vh; }
+  .rstore { display: none; }
+  .rule { margin: 6px 0; }
+  .rbtns { margin-top: 8px; }
+  .btn { padding: 11px 8px; font-size: 16px; }
+  .paper { padding: 12px 14px 22px; }
+  #rtitle { font-size: 22px; }
+  #rstars { font-size: 26px; }
+  #hint { top: 12%; font-size: 18px; }
+  #logo { font-size: 22px; }
+  #lvlbtn { font-size: 13px; }
+}
+@media (max-height: 520px) and (min-aspect-ratio: 1/1) {
+  #receipt { width: min(330px, 46vw); right: 2vw; }
+  .paper { padding: 8px 14px 20px; }
+  #rstars { font-size: 20px; }
+  #rtitle { font-size: 19px; margin: 2px 0; }
+  .rstore { display: none; }
+  .rule { margin: 5px 0; }
+  .rrow { font-size: 13px; }
+  .rrow.total { font-size: 16px; }
+  #rlines { max-height: 24vh; }
+  #rspeed { font-size: 12px; margin-top: 4px; }
+  .rbtns { margin-top: 6px; gap: 8px; }
+  .btn { padding: 8px 6px; font-size: 15px; }
+  .btn.share { margin-top: 6px; }
+  #toast { height: 12px; margin-top: 2px; font-size: 11px; }
+  #logo { font-size: 20px; }
+  .pill { padding: 6px 12px; font-size: 13px; }
+  .round { width: 34px; height: 34px; }
+}

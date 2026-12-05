@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Yule Yank: pull the tablecloth, save Christmas dinner</title>
+<meta name="description" content="A tiny, stupid Christmas game. Yank the tablecloth out from under Christmas dinner. Get the bill.">
+<meta name="theme-color" content="#1d4a33">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4a33'/%3E%3Cpath d='M8 34h48v6H8z' fill='%23d9343a'/%3E%3Cpath d='M14 40v16M50 40v16' stroke='%236b3e1f' stroke-width='5'/%3E%3Cpath d='M22 34l4-14h4l4 14z' fill='%23cfe8ff'/%3E%3Cpath d='M40 20l6 14' stroke='%23ffd43b' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c" aria-label="Yule Yank game: a Christmas dinner table seen from the side"></canvas>
+
+<div id="hud">
+  <div id="topbar">
+    <div id="logo">YULE<b>YANK</b></div>
+    <button id="lvlbtn" class="pill" aria-label="Choose level"><span id="lvlnum">1/8</span> <span id="lvlname">Milk &amp; Cookies</span></button>
+    <button id="mute" class="pill round" aria-label="Sound on or off">&#9835;</button>
+  </div>
+  <div id="hint">Grab the tablecloth and <b>YANK&nbsp;IT&nbsp;&rarr;</b></div>
+  <div id="speed"><div id="speedv">0.0</div><div id="speedr">m/s</div></div>
+  <div id="card"><div id="cardlogo">YULE<b>YANK</b></div><div id="cardt"></div><div id="cards"></div></div>
+  <div id="rotate">&#8635; Turn sideways for a bigger table</div>
+  <div id="life">Lifetime damage: <b id="lifev">$0</b></div>
+</div>
+
+<div id="receipt" aria-live="polite">
+  <div class="paper">
+    <div id="rstars"></div>
+    <div id="rtitle"></div>
+    <div class="rstore" id="rstore"></div>
+    <div class="rule"></div>
+    <div id="rlines"></div>
+    <div class="rule"></div>
+    <div class="rrow total"><span>TOTAL</span><span id="rtotal">$0.00</span></div>
+    <div id="rspeed"></div>
+    <div class="rbtns">
+      <button id="again" class="btn">&#8635; Again</button>
+      <button id="next" class="btn go">Next &rarr;</button>
+    </div>
+    <button id="share" class="btn share">Share the damage</button>
+    <div id="toast"></div>
+  </div>
+</div>
+
+<div id="levels" hidden>
+  <div class="lpanel">
+    <div class="lhead">Pick a dinner</div>
+    <div id="llist"></div>
+    <button id="lclose" class="btn">Close</button>
+  </div>
+</div>
+
+<script src="js/levels.js"></script>
+<script src="js/physics.js"></script>
+<script src="js/art.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
