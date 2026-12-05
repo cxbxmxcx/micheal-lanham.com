@@ -1,6 +1,6 @@
 {
  "0.1": { "drive": "https://drive.google.com/drive/folders/1rxfKDIhiD9_kJj4G0Cf_G3-StexltAw5", "youtube": "https://www.youtube.com/watch?v=NZxpsC5U5y0" },
- "0.2": "https://drive.google.com/drive/folders/1ZMWjeBaQs7wqs1idNksKAnPbuNSzRsXX",
+ "0.2": { "drive": "https://drive.google.com/drive/folders/1ZMWjeBaQs7wqs1idNksKAnPbuNSzRsXX", "youtube": "https://www.youtube.com/watch?v=0J998K3Mku8" },
  "0.3": { "drive": "https://drive.google.com/drive/folders/1-1mm8dS4_tXDoSAokIAg4Mn5C4kCYrEC", "youtube": "https://www.youtube.com/watch?v=l1g2uVGJ7rA" },
  "1.0": { "drive": "https://drive.google.com/drive/folders/1Yymr4jPdUs7fixIalVHr1lsI6gx2spqS", "youtube": "https://www.youtube.com/watch?v=bmpINeFtPEI" },
  "1.1": { "drive": "https://drive.google.com/drive/folders/1YXuYlHR65rPBo-SUq-ECG3yZL-coNowE", "youtube": "https://www.youtube.com/watch?v=VVnwleJYr80" },

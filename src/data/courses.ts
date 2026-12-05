@@ -82,12 +82,12 @@ export interface Course {
 
 const MODULES: CourseModule[] = [
   {
-    code: 'M0', title: 'Start Here', dates: '6 Dec 2026 – 26 Feb 2027', outcome: 'Your film goal',
-    note: 'Lesson 0.2 shows the finished example films, so it goes out last, at the end of the course, and then moves to second place in the playlist.',
+    code: 'M0', title: 'Start Here', dates: '6–7 Dec 2026', outcome: 'Your film goal',
+    note: 'Lessons 0.1 and 0.2 both go out on the first day.',
     lessons: [
       { code: '0.1', title: 'Welcome to the course', date: '6 Dec' },
+      { code: '0.2', title: 'What each film will teach you', date: '6 Dec' },
       { code: '0.3', title: 'Set up your AI studio', date: '7 Dec' },
-      { code: '0.2', title: 'What each film will teach you', date: '26 Feb' },
     ],
   },
   {
@@ -234,7 +234,7 @@ export const COURSES: Course[] = [
     tagline: 'Make one short film of your own, from logline to premiere, with AI at every stage.',
     motto: 'Models make shots. You make the film.',
     runtime: 'about 7 hours',
-    schedule: 'One lesson a day at 9:00 a.m. Mountain, from Sunday 6 December 2026 to Friday 26 February 2027.',
+    schedule: 'One lesson a day at 9:00 a.m. Mountain, from Sunday 6 December 2026 to Thursday 25 February 2027, with two on the first day.',
     channelName: 'The Bearded AI Guy',
     channelUrl: 'https://www.youtube.com/@bearded-ai-guy',
     // The trailer (The Traveler) goes public on Sat 5 Dec 2026 at 16:00 UTC and is the

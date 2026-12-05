@@ -396,8 +396,8 @@ test('the course page shows its one-sheet, honest film showcase and gated lesson
   }
   await expect(films.filter({ has: page.getByText('Key art', { exact: true }) })).toHaveCount(6)
   await expect(films.filter({ has: page.getByText('From the film', { exact: true }) })).toHaveCount(1)
-  // Module 0 spans the whole run: lesson 0.2 goes out last, on 26 February.
-  await expect(page.locator('.module-plan summary').first()).toContainText('6 Dec 2026 – 26 Feb 2027')
+  // Module 0 is the first two days: lessons 0.1 and 0.2 go out together on 6 December.
+  await expect(page.locator('.module-plan summary').first()).toContainText('6–7 Dec 2026')
   // Lesson links only ever point at Drive (downloads) or YouTube (watch);
   // before a lesson's release, or without a folder URL, it has none.
   await expect(page.getByText('download here, from the lesson’s public Google Drive folder')).toBeVisible()
