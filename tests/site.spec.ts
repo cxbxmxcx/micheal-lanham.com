@@ -86,11 +86,12 @@ test('service inquiries start in the first phone screen, with a copy-email fallb
 test('the navigation marks the current section, and other links on hover', async ({ page }) => {
   await page.goto('/books/')
   const nav = page.getByRole('navigation', { name: 'Main navigation' })
-  const background = (name: string) => nav.getByRole('link', { name, exact: true }).evaluate(element => getComputedStyle(element).backgroundColor)
-  expect(await background('Books')).toBe('rgb(232, 218, 189)')
-  expect(await background('Demos')).toBe('rgba(0, 0, 0, 0)')
+  const color = (name: string) => nav.getByRole('link', { name, exact: true }).evaluate(element => getComputedStyle(element).color)
+  await expect(nav.getByRole('link', { name: 'Books', exact: true })).toHaveAttribute('aria-current', 'page')
+  const active = await color('Books')
+  expect(await color('Demos')).not.toBe(active)
   await nav.getByRole('link', { name: 'Demos', exact: true }).hover()
-  await expect.poll(() => background('Demos')).toBe('rgb(251, 246, 234)')
+  await expect.poll(() => color('Demos')).toBe(active)
 })
 
 test('the Work with me button marks the current section', async ({ page }) => {

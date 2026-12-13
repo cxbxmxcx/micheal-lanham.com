@@ -78,3 +78,12 @@ for the course.
 /courses/film-burnout.jpg — Burnout, approved key art
 /courses/film-seventh-in-line.jpg — Seventh in Line, approved key art
 /courses/film-the-traveler.jpg — The Traveler, a frame from the finished film
+
+Homepage and collections, 2026-12-13
+/helix/nautilus.webp — original mechanical nautilus illustration generated with OpenAI ImageGen
+/helix/orbit.svg — original vector mark for the navigation and site icon
+/helix/{instinctual-learning,agent-harnesses,metacognition,directed-intelligent-evolution}-{0,1}.webp
+/helix/{difference-row,perceptron,multilayer-perceptron,autoencoder,framing}-{0,1}.webp
+The 18 stills use original Three.js models and studio lighting. Regenerate them with npm run ideas.
+The framing comparison uses the existing frame from The Traveler, shown in full and cropped.
+The 3D books use the covers credited above. Spines, reading guides and in-development title cards are typeset from the site bibliography.

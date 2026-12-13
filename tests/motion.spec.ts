@@ -9,13 +9,17 @@ const MOTION = /(^|\s)motion(\s|$)/
 
 const scrollIntoView = (page: Page, selector: string) => page.locator(selector).first().evaluate(element => element.scrollIntoView({ block: 'center' }))
 
-test('with motion, the heading and portrait paint at once while the sketch draws itself', async ({ page }) => {
-  await page.goto('/', { waitUntil: 'domcontentloaded' })
+test('the introduction loads without WebGL and diagrams respond to explicit selections', async ({ page }) => {
+  await page.goto('/')
   await expect(page.locator('html')).toHaveClass(MOTION)
   expect(await page.locator('h1').evaluate(element => getComputedStyle(element).opacity)).toBe('1')
-  expect(await page.locator('.hero-portrait').evaluate(element => getComputedStyle(element).opacity)).toBe('1')
-  expect(await page.locator('.hero-tree path').first().evaluate(element => getComputedStyle(element).animationName)).toBe('ink-draw')
-  await expect(page.locator('html')).toHaveClass(/\bmotion-ready\b/)
+  await expect(page.locator('.hx-art img')).toBeVisible()
+  await expect(page.locator('.hx-art canvas')).toHaveCount(0)
+  await page.getByRole('link', { name: 'Explore in 3D' }).click()
+  const change = page.getByRole('button', { name: 'New experience' })
+  await change.click()
+  await expect(change).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.locator('article:visible .hx-explanation')).toContainText('branch')
 })
 
 test('sections reveal as they scroll in, and the revealed laboratory passes axe', async ({ page }) => {
@@ -32,29 +36,9 @@ test('sections reveal as they scroll in, and the revealed laboratory passes axe'
   expect((await new AxeBuilder({ page }).include('#demos').withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze()).violations).toEqual([])
 })
 
-test('the hero plate follows a mouse by depth, and scrolling turns the lab gears', async ({ page }) => {
+test('scrolling turns the lab gears', async ({ page }) => {
   await page.goto('/')
   await expect(page.locator('html')).toHaveClass(/motion-ready/)
-  const depth = () => page.locator('.hero-art').evaluate(element => element.style.getPropertyValue('--px'))
-  await page.mouse.move(200, 200)
-  await page.mouse.move(1400, 820, { steps: 6 })
-  // Mouse and pen only: a browser that reports no fine pointer (a phone, or CI's
-  // headless shell) keeps the plate still.
-  if (await page.evaluate(() => matchMedia('(hover: hover) and (pointer: fine)').matches)) {
-    await expect.poll(depth).not.toBe('')
-    // Nearer layers move further: the covers shift more than the portrait, and the far sketch moves the other way.
-    const shift = (selector: string) => page.locator(selector).first().evaluate(element => parseFloat(getComputedStyle(element).translate) || 0)
-    await expect.poll(() => shift('.hero-covers a'), { timeout: 3000 }).toBeGreaterThan(10)
-    expect(await shift('.hero-oval')).toBeGreaterThan(0)
-    expect(await shift('.hero-oval')).toBeLessThan(await shift('.hero-covers a'))
-    expect(await shift('.hero-tree .ink-sketch')).toBeLessThan(0)
-    // Leaving the hero lets every layer settle back.
-    await page.mouse.move(700, 895)
-    await page.evaluate(() => window.scrollTo(0, document.querySelector<HTMLElement>('#work')!.offsetTop))
-    await expect.poll(depth).toBe('')
-  } else {
-    expect(await depth()).toBe('')
-  }
   // Scroll-driven gears (Chromium and Safari): two scroll positions, two angles.
   if (await page.evaluate(() => CSS.supports('animation-timeline: view()'))) {
     const angle = () => page.locator('#demos').evaluate(element => getComputedStyle(element, '::before').rotate)
@@ -78,6 +62,7 @@ test('a chosen loop step sends a brass token along its arrow', async ({ page }) 
 
 test('the facts count up to their real values, and screen readers only hear the final value', async ({ page }) => {
   await page.goto('/')
+  await scrollIntoView(page, '.hero-facts')
   const facts = page.locator('.hero-facts dd')
   await expect(facts.locator('.sr-only')).toHaveText(['12', '20+', '3'])
   await expect(facts.locator('[aria-hidden="true"]')).toHaveText(['12', '20+', '3'], { timeout: 5000 })
@@ -139,13 +124,10 @@ test.describe('with reduced motion', () => {
   test('nothing moves and nothing waits hidden', async ({ page }) => {
     await page.goto('/')
     await expect(page.locator('html')).not.toHaveClass(MOTION)
-    expect(await page.locator('.hero-tree path').first().evaluate(element => getComputedStyle(element).animationName)).toBe('none')
+    await expect(page.getByRole('button', { name: 'Starting skills' })).toHaveAttribute('aria-pressed', 'true')
+    await expect(page.locator('#top canvas')).toHaveCount(0)
     expect(await page.locator('.engine').first().evaluate(element => getComputedStyle(element).opacity)).toBe('1')
     await expect(page.locator('.hero-facts dd [aria-hidden="true"]')).toHaveText(['12', '20+', '3'])
-    // The hero holds still under the pointer, and the loop sends no token.
-    await page.mouse.move(200, 200)
-    await page.mouse.move(1400, 820, { steps: 4 })
-    expect(await page.locator('.hero-art').evaluate(element => element.style.getPropertyValue('--px'))).toBe('')
     await page.getByRole('button', { name: 'Act', exact: true }).click()
     await expect(page.getByRole('button', { name: 'Act', exact: true })).toHaveAttribute('aria-pressed', 'true')
     await expect(page.locator('.loop-token')).toHaveCount(0)

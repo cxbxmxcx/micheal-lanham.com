@@ -28,10 +28,10 @@ export default defineConfig({
   build: {
     rollupOptions: {
       output: {
-        // Keep all third-party code (React, react-dom's client build, React
-        // Router) in one chunk so content edits do not invalidate it. The
-        // object form missed react-dom/client, which stayed in the app chunk.
+        // Keep the renderer and geometry out of the initial React bundle.
+        // Three's WebGL module imports its uniform core utilities.
         manualChunks(id) {
+          if (id.includes('node_modules/three/')) return id.includes('/three.core.') ? 'three-core' : 'three'
           if (id.includes('node_modules')) return 'vendor'
         },
       },

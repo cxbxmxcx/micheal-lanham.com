@@ -1,4 +1,5 @@
 import Hero from '@/sections/Hero'
+import Ideas from '@/sections/Ideas'
 import Work from '@/sections/Work'
 import Books from '@/sections/Books'
 import Courses from '@/sections/Courses'
@@ -8,5 +9,5 @@ import About from '@/sections/About'
 import Contact from '@/sections/Contact'
 
 export default function Home() {
-  return <><Hero /><Work /><Books /><Courses /><Loop /><Demos /><About /><Contact /></>
+  return <><Hero /><Ideas /><Books /><Work /><Courses /><Loop /><Demos /><About /><Contact /></>
 }

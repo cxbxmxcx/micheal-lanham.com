@@ -1,14 +1,23 @@
 # micheal-lanham.com
 
-Personal website for Micheal Lanham: books, interactive AI demos, architecture reviews, and training workshops.
+Micheal Lanham’s personal website features his books, interactive AI demos, architecture reviews and training workshops.
 
 Live at https://micheal-lanham.com/ on GitHub Pages.
 
 ## Stack and structure
 
-Vite 7, React 19, TypeScript, Tailwind 3, and React Router. The homepage is a curated overview; books, services, and demos have collection and detail pages. The visual system uses the games' notebook paper, sepia ink, brass, and dark iron, with cyan instrument readouts. Shared colour tokens come from `public/demos/kit/darwin-engine.css` and are copied into `src/index.css`. An interactive agent learning loop introduces the work. Diagram motion is brief and respects reduced-motion preferences. All 12 published books have verified cover artwork.
+Vite 7, React 19, TypeScript, Tailwind 3, React Router and Three.js. The homepage introduces Micheal and four ideas behind his work on learning agents. Books, courses and demos share the homepage palette in `src/helix.css` and `src/collections.css`. Services and standalone games keep the paper, ink and brass palette shared by `public/demos/kit/darwin-engine.css` and `src/index.css`.
 
 `scripts/prerender.mjs` uses `src/entry-server.tsx` to generate HTML for every content route, plus a 404 page, sitemap, and robots.txt. The browser hydrates the same route tree. Keep `PAGE_PATHS` in `src/lib/metadata.ts` aligned with the data and router when adding page types.
+
+## Ideas in 3D
+
+- Edit the explanations, labels and related resources for instinctual learning, agent harnesses, metacognition and Directed Intelligent Evolution in `src/data/ideas.ts`. Each idea has its own URL fragment and two views.
+- The opening illustration is `public/helix/nautilus.webp`. The diagrams use procedural Three.js models in `src/components/helix/models.ts`. The renderer loads as the selected diagram comes into view. Drag or use the rotation buttons to turn it. Each comparison changes the model, caption and callouts. Reduced motion switches views immediately.
+- Book models in `src/components/helix/bookModel.ts` use the existing cover files. Their spines, reading guides and provisional title cards come from the book metadata. A title with no official artwork uses a typographic cover marked in development.
+- Demo and filmmaking comparisons are defined in `src/data/diagrams.ts`. The diagrams in `lessonModels.ts` share the studio and controls with the homepage. The film camera uses two framings of the same still from The Traveler.
+- After changing the models or camera, run `npm run ideas` with local Chrome and WebGL 2 to regenerate the 18 WebP stills and their label positions in `src/data/idea-pins.json`. Browsers without WebGL can still compare both views. The prerendered pages keep the library, games and course content available without JavaScript. See `tests/collections.spec.ts` for the collection checks.
+- The site guide in `src/lib/helix.ts` uses the current page, idea and view to find relevant written answers and public resource descriptions. It runs in the browser without API keys, a model server or saved conversations. Browser checks live in `tests/helix.spec.ts`.
 
 ## Editing content
 

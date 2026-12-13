@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import type { Demo } from '@/data/demos'
 
-export default function DemoPlayer({ demo }: { demo: Demo }) {
+export default function DemoPlayer({ demo, children }: { demo: Demo; children: (actions: ReactNode) => ReactNode }) {
   const [active, setActive] = useState(false)
   // 'error': no ready message yet (it may still be loading); 'failed': the game reported an error.
   const [status, setStatus] = useState<'loading' | 'ready' | 'error' | 'failed'>('loading')
@@ -35,13 +35,16 @@ export default function DemoPlayer({ demo }: { demo: Demo }) {
   }, [active, attempt])
 
   const close = () => { setActive(false); requestAnimationFrame(() => start.current?.focus()) }
-  return <div className="mt-8">
+  const actions = <div className="mt-6">
     <div className="flex flex-wrap items-center gap-4">
       <a className={`btn-primary${desktopOnly}`} href={demo.playUrl}>Play {demo.title} <span aria-hidden="true">→</span></a>
       {!active && <button ref={start} type="button" className={`btn-secondary hidden md:inline-flex${desktopOnly}`} onClick={() => { setStatus('loading'); setActive(true) }}>Play on this page</button>}
     </div>
     {unity && <div className="notice unity-phone-gate"><h2>Desktop required</h2><p>{demo.title} is a Unity WebGL game made for desktop browsers. It needs a mouse or trackpad and a screen at least 1,050 pixels wide, and it downloads about 5&nbsp;MB.</p><a className="btn-secondary mt-4" href={`${demo.playUrl}?device=any`}>Continue anyway <span aria-hidden="true">→</span></a></div>}
     <p className="mt-4 text-sm text-muted">{demo.device}. Opens on its own page for more room to explore.</p>
+  </div>
+  return <>
+    {children(actions)}
     {active && <div className="demo-player mt-8">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line p-4">
         <span role="status" className="text-sm text-muted">{status === 'ready' ? `${demo.title} is running.` : status === 'error' ? 'The demo has not reported ready.' : status === 'failed' ? 'The demo could not start.' : `Loading ${demo.title}…`}</span>
@@ -50,5 +53,5 @@ export default function DemoPlayer({ demo }: { demo: Demo }) {
       {(status === 'error' || status === 'failed') && <div className="border-b border-line p-5"><p className="mb-3">{status === 'failed' ? 'The demo reported an error.' : 'The demo may still be loading.'} Try again or open its own page.</p><button className="btn-secondary" onClick={() => { setStatus('loading'); setAttempt(n => n + 1) }}>Try again</button><a className="text-link ml-5" href={demo.playUrl}>Open demo page</a></div>}
       <iframe key={attempt} ref={iframe} src={demo.playUrl} title={demo.title} onError={() => setStatus('error')} allow="autoplay; fullscreen; gamepad" allowFullScreen />
     </div>}
-  </div>
+  </>
 }

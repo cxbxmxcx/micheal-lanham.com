@@ -4,16 +4,19 @@ import { useLocation, useNavigationType } from 'react-router'
 import Navbar from './Navbar'
 import Footer from './Footer'
 import { getMetadata, getStructuredData } from '@/lib/metadata'
+import { usePageHash } from '@/lib/usePageHash'
 import { routeCommitted, useReveal, useRouteTransitions, useTilt } from '@/lib/motion'
+import '@/collections.css'
 
 export default function Layout({ children }: { children: ReactNode }) {
   const location = useLocation()
+  const hash = usePageHash()
   const navigationType = useNavigationType()
   useReveal(location.pathname)
   useTilt()
   useRouteTransitions()
   const positions = useRef(new Map<string, { left: number; top: number }>())
-  const previous = useRef<{ pathname: string; hash: string } | null>(null)
+  const previous = useRef<{ pathname: string; search: string; hash: string } | null>(null)
   useEffect(() => {
     const priorRestoration = window.history.scrollRestoration
     window.history.scrollRestoration = 'manual'
@@ -55,19 +58,26 @@ export default function Layout({ children }: { children: ReactNode }) {
   useLayoutEffect(() => {
     // A page transition waits for the new page to render before it animates.
     routeCommitted()
+    if (hash !== location.hash) return
     const prior = previous.current
-    const changedPage = !prior || prior.pathname !== location.pathname || prior.hash !== location.hash
-    previous.current = { pathname: location.pathname, hash: location.hash }
+    // Re-selecting a section should jump there again even when the hash is
+    // unchanged. History traversal keeps its own scroll restoration.
+    // A search filter can clear a jump link. Leave focus on the selected
+    // filter instead of returning to the top of the same page.
+    const filtering = prior?.pathname === location.pathname && prior.search !== location.search && !hash
+    const followTarget = !filtering && (!prior || prior.pathname !== location.pathname || prior.hash !== hash
+      || (navigationType !== 'POP' && Boolean(hash)))
+    previous.current = { pathname: location.pathname, search: location.search, hash }
     const saved = navigationType === 'POP' ? positions.current.get(location.key) : undefined
     const remember = () => positions.current.set(location.key, { left: window.scrollX, top: window.scrollY })
     const frame = requestAnimationFrame(() => {
-      let id = location.hash.slice(1) || 'main'
+      let id = hash.slice(1) || 'main'
       try { id = decodeURIComponent(id) } catch { /* Treat malformed fragments as literal IDs. */ }
       const target = document.getElementById(id)
       if (saved) window.scrollTo({ ...saved, behavior: 'instant' })
-      else if (changedPage && location.hash && target) target.scrollIntoView()
-      else if (changedPage && prior) window.scrollTo({ top: 0, behavior: 'instant' })
-      if (changedPage && (prior || location.hash) && target) {
+      else if (followTarget && hash && target) target.scrollIntoView()
+      else if (followTarget && prior) window.scrollTo({ top: 0, behavior: 'instant' })
+      if (followTarget && (prior || hash) && target) {
         if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1')
         target.focus({ preventScroll: true })
       }
@@ -80,12 +90,12 @@ export default function Layout({ children }: { children: ReactNode }) {
       window.removeEventListener('scroll', remember)
       document.removeEventListener('click', remember, true)
     }
-  }, [location.pathname, location.hash, location.key, navigationType])
+  }, [location.pathname, location.search, location.hash, hash, location.key, navigationType])
 
   return <>
     <a href="#main" className="skip-link">Skip to content</a>
     <Navbar />
-    <main id="main" tabIndex={-1}>{children}</main>
+    <main id="main" tabIndex={-1} className={/^\/(books|demos|courses)(\/|$)/.test(location.pathname) ? 'catalog' : undefined}>{children}</main>
     <Footer />
   </>
 }

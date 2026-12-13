@@ -1,9 +1,12 @@
-import { Link, useParams } from 'react-router'
+import { useLayoutEffect, useRef } from 'react'
+import { Link, useLocation, useParams } from 'react-router'
 import { COURSES, lessonCount, watchUrl, lessonLinks, isReleased } from '@/data/courses'
 import { TOOL_DESK } from '@/data/tool-desk'
 import { BOOKS } from '@/data/books'
 import { responsiveImage, loadingProps } from '@/lib/images'
-import PageIntro from '@/components/PageIntro'
+import { FRAMING } from '@/data/diagrams'
+import { BackLink, LessonHero } from '@/components/helix/CollectionHero'
+import { usePageHash } from '@/lib/usePageHash'
 import NotFound from './NotFound'
 
 // The seven example films: name, one line, the showcase image and what that
@@ -23,15 +26,29 @@ const POSTER_ALT = 'The course one-sheet: a man runs out of a pocket watch whose
 
 export default function CourseDetail() {
   const { slug } = useParams()
+  const hash = usePageHash()
+  const { key } = useLocation()
+  const shotDesign = useRef<HTMLDetailsElement>(null)
+  // A visitor can close the disclosure and follow the same link again.
+  useLayoutEffect(() => {
+    if (hash === '#shot-design' && shotDesign.current) shotDesign.current.open = true
+  }, [hash, key])
   const course = COURSES.find(item => item.slug === slug)
   if (!course) return <NotFound />
   const book = BOOKS.find(item => item.slug === course.bookSlug)
   // The Tool Desk keeps this course's tool prices current; the lessons name November 2026 prices.
   const toolDesk = TOOL_DESK.coursePath === `/courses/${course.slug}/`
-  return <article className="container-x pb-20">
-    <PageIntro back={{ to: '/courses/', label: 'All courses' }} kicker="Free video course · YouTube" title={course.title}>
-      <p>You make one short film of your own, 45–60 seconds, from logline to premiere, using AI at every stage: writing, boards, generation, editing, sound, effects, colour and release. You direct; AI does the work you direct.</p>
-    </PageIntro>
+  return <article className="hx-wrap pb-20">
+    <LessonHero diagram={FRAMING} after={<Link className="text-link mt-2" to="#shot-design">Shot design lessons <span aria-hidden="true">↓</span></Link>}>
+      <BackLink to="/courses/">All courses</BackLink>
+      <p className="hx-tag">Free video course · YouTube</p>
+      <h1>{course.title}</h1>
+      <p className="catalog-lede">Direct a 45–60 second film. You’ll write a script, design the shots, generate footage and edit it into a finished story with sound, effects and colour.</p>
+      <div className="catalog-links">
+        <a className="btn-primary" href={watchUrl(course)}>Watch on YouTube <span aria-hidden="true">↗</span></a>
+        <Link className="text-link" to="#modules">Browse all {course.modules.length} modules <span aria-hidden="true">↓</span></Link>
+      </div>
+    </LessonHero>
     <div className="course-top max-w-6xl">
       <div className="reading-copy">
         <p className="course-motto">{course.motto}</p>
@@ -39,7 +56,6 @@ export default function CourseDetail() {
         <h2>How it runs</h2>
         <p>{lessonCount(course)} videos, {course.runtime}, in 12 modules. {course.schedule} It is free on the YouTube channel <a className="inline-link" href={course.channelUrl}>{course.channelName}</a>, and it is the companion to the book <Link className="inline-link" to={`/books/${course.bookSlug}/`}><em>Learn AI Filmmaking</em> (BPB)</Link>.</p>
         <div className="my-7 flex flex-wrap gap-4">
-          <a className="btn-primary" href={watchUrl(course)}>Watch on YouTube <span aria-hidden="true">↗</span></a>
           {course.trailerUrl && <a className="btn-secondary" href={course.trailerUrl}>Watch the trailer <span aria-hidden="true">↗</span></a>}
           <a className="btn-secondary" href={course.resourcesUrl}>Get the course resources <span aria-hidden="true">↗</span></a>
           {toolDesk && <Link className="btn-secondary" to={TOOL_DESK.path}>Tool Desk: current tools and prices</Link>}
@@ -55,11 +71,12 @@ export default function CourseDetail() {
       </figure>
     </div>
     <div className="reading-copy max-w-4xl">
-      <h2>The modules</h2>
-      <p>Each module ends with something you post. Open a module for its lessons and their release dates; December dates are 2026, January and February 2027.</p>
+      <h2 id="modules" tabIndex={-1}>The modules</h2>
+      <p>Each module ends with something you post. Open a module for its lessons and release dates. December dates are in 2026 and January and February dates are in 2027.</p>
       <p>Each lesson’s files — the video, its captions and its templates — download here, from the lesson’s public Google Drive folder, once the lesson is out. The prompt templates are also in the <a className="inline-link" href={course.resourcesUrl}>course resources on GitHub</a>.</p>
       <div className="module-plan">
-        {course.modules.map(module => <details key={module.code}>
+        {course.modules.map(module => <details key={module.code} id={module.code === 'M3' ? 'shot-design' : undefined}
+          ref={module.code === 'M3' ? shotDesign : undefined}>
           <summary><span className="module-code">{module.code}</span><strong>{module.title}</strong><span className="module-meta">{module.dates} · {module.lessons.length} lessons</span></summary>
           <div className="module-body">
             <p>You post: {module.outcome}.</p>

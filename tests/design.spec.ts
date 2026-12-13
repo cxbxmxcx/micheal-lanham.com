@@ -9,25 +9,20 @@ const COMPANIONS: Record<string, [string, string]> = {
   Difference_Engine: ['A companion to The Instinctual Learning Agent Harness (Packt)', '/books/instinctual-learning-agent-harness/'],
 }
 
-test('the home page leads with the author, his books and his credentials', async ({ page }) => {
-  await page.goto('/')
-  const hero = page.locator('#top')
-  await expect(hero.getByRole('heading', { level: 1 })).toHaveText(/Micheal Lanham,\s*author of AI Agents in Action\./)
-  await expect(hero).toContainText('Self-Improving Agents')
-  await expect(hero).toContainText('architecture reviews and hands-on training')
-  await expect(hero.getByRole('img', { name: 'Micheal Lanham' })).toBeVisible()
-  const covers = hero.getByRole('list', { name: 'Featured books' })
-  for (const [name, slug] of [['Self-Improving Agents', 'self-improving-agents'], ['AI Agents in Action, Second Edition', 'ai-agents-in-action-second-edition']]) {
-    await expect(covers.getByRole('link', { name, exact: true })).toHaveAttribute('href', `/books/${slug}/`)
-  }
-  await expect(hero.locator('.hero-lede').getByRole('link', { name: 'Self-Improving Agents' })).toHaveAttribute('href', '/books/self-improving-agents/')
-  await expect(hero.getByText('Published with')).toBeVisible()
-
-  // On a phone the covers sit in the first screen, and the credentials come before the agent loop.
+test('the home page introduces the author, his work and four ideas on mobile', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/')
-  const cover = await page.locator('.hero-covers img').first().boundingBox()
-  expect(cover!.y + cover!.height).toBeLessThanOrEqual(844)
+  const hero = page.locator('#top')
+  await expect(hero.getByRole('heading', { level: 1 })).toHaveAccessibleName('I build AI agents. I teach you how.')
+  await expect(hero).toContainText('Micheal Lanham, author of AI Agents in Action')
+  await expect(hero.getByRole('link', { name: 'AI Agents in Action', exact: true })).toHaveAttribute('href', '/books/ai-agents-in-action-second-edition/')
+  await expect(hero.getByRole('img', { name: 'Micheal Lanham' })).toBeInViewport()
+  await expect(hero.getByRole('img', { name: /nautilus/ })).toBeInViewport()
+  await expect(hero.getByRole('link', { name: 'Explore in 3D' })).toBeInViewport()
+  await expect(hero.getByRole('link', { name: 'Browse my books' })).toBeInViewport()
+  await expect(page.locator('header').getByRole('link', { name: 'Work with me' })).toBeInViewport()
+  await expect(page.getByRole('navigation', { name: 'Four ideas' }).getByRole('link')).toHaveCount(4)
+  await expect(page.locator('#work')).toContainText('Agent architecture reviews')
   const credentials = await page.locator('.hero-proof').boundingBox()
   const loop = await page.getByRole('group', { name: 'Explore the agent learning loop' }).boundingBox()
   expect(credentials!.y).toBeLessThan(loop!.y)
