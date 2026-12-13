@@ -165,9 +165,10 @@ test('labels track a dragged model and stills preserve the chosen view when WebG
   await expect(panel.getByRole('button', { name: 'Open the harness' })).toHaveAttribute('aria-pressed', 'true')
 })
 
-test('idea navigation and captions fit from a small phone to a monitor', async ({ page }) => {
-  await page.goto('/#ideas')
-  for (const width of [320, 390, 768, 1024, 1440]) {
+// Each width loads all four scenes. Keep their time budgets independent on software WebGL.
+for (const width of [320, 390, 768, 1024, 1440]) {
+  test(`idea navigation and captions fit at ${width} px`, async ({ page }) => {
+    await page.goto('/#ideas')
     await page.setViewportSize({ width, height: 900 })
     for (const [name] of topics) {
       const link = page.getByRole('navigation', { name: 'Four ideas' }).getByRole('link', { name, exact: true })
@@ -182,8 +183,8 @@ test('idea navigation and captions fit from a small phone to a monitor', async (
         expect(box.x + box.width).toBeLessThanOrEqual(width)
       }
     }
-  }
-})
+  })
+}
 
 test('the guide follows the current book', async ({ page }) => {
   await page.goto('/books/evolutionary-deep-learning/')

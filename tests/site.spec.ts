@@ -487,7 +487,7 @@ test('the 404 page has no canonical, and leaving it restores one', async ({ page
 test.describe('production build', () => {
   test.skip(!process.env.STATIC_CHECK, 'Runs against the production build')
 
-  // Every route in the sitemap, the 404 page and the five standalone demo pages.
+  // Every route in the sitemap, the 404 page and the standalone demo pages.
   const routes = async (page: import('@playwright/test').Page) => {
     const sitemap = await (await page.request.get('/sitemap.xml')).text()
     return [...sitemap.matchAll(/<loc>https:\/\/micheal-lanham\.com(\/[^<]*)<\/loc>/g)].map(match => match[1])
@@ -495,16 +495,19 @@ test.describe('production build', () => {
   const PLAYERS = ['Selection_Engine', 'Instinct_Engine', 'Difference_Engine', 'Perceptron_Game', 'MLP_Game', 'Autoencoder_Game'].map(folder => `/demos/${folder}/index.html`)
 
   test('every route meets WCAG 2.2 A/AA, keeps heading order and has visible labels in its names', async ({ page }) => {
-    test.slow()
     // Only the page shells are audited; skip the 5 MB Unity downloads.
     await page.route('**/*.unityweb', route => route.abort())
     const pages = [...await routes(page), '/404.html', ...PLAYERS]
     expect(pages.length).toBeGreaterThan(30)
+    // Allow for two axe scans and software WebGL per page. Bound each visit separately.
+    test.setTimeout(pages.length * 8_000)
     for (const url of pages) {
-      await page.goto(url)
-      await expect(page.locator('h1'), url).toBeVisible()
-      expect((await new AxeBuilder({ page }).withTags(WCAG).analyze()).violations, url).toEqual([])
-      expect((await new AxeBuilder({ page }).withRules(['heading-order', 'label-content-name-mismatch']).analyze()).violations, url).toEqual([])
+      await test.step(url, async () => {
+        await page.goto(url)
+        await expect(page.locator('h1'), url).toBeVisible()
+        expect((await new AxeBuilder({ page }).withTags(WCAG).analyze()).violations, url).toEqual([])
+        expect((await new AxeBuilder({ page }).withRules(['heading-order', 'label-content-name-mismatch']).analyze()).violations, url).toEqual([])
+      }, { timeout: 20_000 })
     }
   })
 
