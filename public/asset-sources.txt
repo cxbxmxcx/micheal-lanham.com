@@ -87,3 +87,8 @@ Homepage and collections, 2026-12-13
 The 18 stills use original Three.js models and studio lighting. Regenerate them with npm run ideas.
 The framing comparison uses the existing frame from The Traveler, shown in full and cropped.
 The 3D books use the covers credited above. Spines, reading guides and in-development title cards are typeset from the site bibliography.
+
+Site guide, 2026-12-18
+/guide/potion-4m-v1.bin — locally quantized Potion Base 4M from MinishLab (MIT)
+/guide/LICENSE.txt — upstream attribution, pinned source and licence
+The route diagram uses original Three.js geometry. Its dials show similarity scores from the guide.

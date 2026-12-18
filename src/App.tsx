@@ -1,6 +1,8 @@
 import { Routes, Route } from 'react-router'
 import Layout from './components/Layout'
 import Home from './pages/Home'
+import Research from './pages/Research'
+import './research.css'
 import BookLibrary from './pages/BookLibrary'
 import BookDetail from './pages/BookDetail'
 import CourseLibrary from './pages/CourseLibrary'
@@ -16,6 +18,7 @@ import NotFound from './pages/NotFound'
 export default function App() {
   return <Layout><Routes>
     <Route path="/" element={<Home />} />
+    <Route path="/research/" element={<Research />} />
     <Route path="/books/" element={<BookLibrary />} />
     <Route path="/books/:slug/" element={<BookDetail />} />
     <Route path="/courses/" element={<CourseLibrary />} />

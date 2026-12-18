@@ -9,10 +9,12 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "ideas": "node scripts/render-ideas.mjs",
+    "guide:train": "node scripts/train-guide.mjs",
+    "guide:check": "node scripts/train-guide.mjs --check",
     "images": "node scripts/build-images.mjs",
     "social": "node scripts/build-social.mjs",
     "icons": "node scripts/build-icons.mjs",
-    "test": "node scripts/build-images.mjs --check && node scripts/build-social.mjs --check && node scripts/check-palette.mjs",
+    "test": "node scripts/build-images.mjs --check && node scripts/build-social.mjs --check && node scripts/check-palette.mjs && npm run guide:check",
     "test:browser": "playwright test"
   },
   "dependencies": {

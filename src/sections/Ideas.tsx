@@ -13,14 +13,15 @@ function IdeaPanel({ idea, active }: { idea: Idea; active: boolean }) {
       <h3>{idea.question}</h3>
       <p className="hx-summary">{idea.summary}</p>
     </div>
-    <IdeaScene idea={idea} active={active} step={step} />
-    <div className="hx-details">
       <div className="hx-toggle" role="group" aria-label="Compare views">
         {idea.views.map((view, index) => <button key={view.label} type="button" aria-pressed={step === index} onClick={() => setStep(index)}>{view.label}</button>)}
       </div>
+    <IdeaScene idea={idea} active={active} step={step} />
+    <div className="hx-details">
       <p className="hx-explanation" aria-live="polite">{idea.views[step].caption}</p>
       <div className="hx-go">
         <Link className="hx-resource" to={idea.resource.path}>{idea.resource.title} <span aria-hidden="true">→</span></Link>
+        <Link className="trial-link" to={'/research/#' + idea.id}>Try the experiment <span aria-hidden="true">↗</span></Link>
         {active && <SiteGuide idea={idea} step={step} />}
       </div>
       <Link to="/#ideas" className="hx-back">All four ideas <span aria-hidden="true">↑</span></Link>

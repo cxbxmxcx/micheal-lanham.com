@@ -68,8 +68,11 @@ export default function Layout({ children }: { children: ReactNode }) {
     const followTarget = !filtering && (!prior || prior.pathname !== location.pathname || prior.hash !== hash
       || (navigationType !== 'POP' && Boolean(hash)))
     previous.current = { pathname: location.pathname, search: location.search, hash }
-    const saved = navigationType === 'POP' ? positions.current.get(location.key) : undefined
-    const remember = () => positions.current.set(location.key, { left: window.scrollX, top: window.scrollY })
+    // Pasting a new fragment into the address bar can reuse the browser's
+    // default history key. Keep each destination's reading position separate.
+    const positionKey = location.key + hash
+    const saved = navigationType === 'POP' ? positions.current.get(positionKey) : undefined
+    const remember = () => positions.current.set(positionKey, { left: window.scrollX, top: window.scrollY })
     const frame = requestAnimationFrame(() => {
       let id = hash.slice(1) || 'main'
       try { id = decodeURIComponent(id) } catch { /* Treat malformed fragments as literal IDs. */ }
@@ -95,7 +98,7 @@ export default function Layout({ children }: { children: ReactNode }) {
   return <>
     <a href="#main" className="skip-link">Skip to content</a>
     <Navbar />
-    <main id="main" tabIndex={-1} className={/^\/(books|demos|courses)(\/|$)/.test(location.pathname) ? 'catalog' : undefined}>{children}</main>
+    <main id="main" tabIndex={-1} className={/^\/(books|demos|courses|research|work)(\/|$)/.test(location.pathname) ? 'catalog' : undefined}>{children}</main>
     <Footer />
   </>
 }

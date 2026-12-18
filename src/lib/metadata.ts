@@ -11,13 +11,14 @@ const SITE = 'Micheal Lanham'
 const fit = (...sentences: string[]) => sentences.reduce((text, sentence) => !text ? sentence : `${text} ${sentence}`.length <= 160 ? `${text} ${sentence}` : text, '')
 // Social cards, built by scripts/build-social.mjs: books and demos have their own; every other page shares the site's.
 const CARDS: Record<string, { image: string; alt: string }> = SOCIAL
-export const PAGE_PATHS = ['/', '/books/', '/courses/', '/work/', '/demos/', ...BOOKS.map(book => `/books/${book.slug}/`), ...COURSES.map(course => `/courses/${course.slug}/`), TOOL_DESK.path, ...SERVICES.map(service => `/work/${service.slug}/`), ...DEMOS.map(demo => `/demos/${demo.slug}/`)]
+export const PAGE_PATHS = ['/', '/research/', '/books/', '/courses/', '/work/', '/demos/', ...BOOKS.map(book => `/books/${book.slug}/`), ...COURSES.map(course => `/courses/${course.slug}/`), TOOL_DESK.path, ...SERVICES.map(service => `/work/${service.slug}/`), ...DEMOS.map(demo => `/demos/${demo.slug}/`)]
 
 export function getMetadata(path: string) {
   const normalized = path.endsWith('/') ? path : `${path}/`
   let title = 'Micheal Lanham — AI agents, books & training'
   let description = 'Books, interactive demos, architecture reviews, and team workshops on AI agents and learning systems by author Micheal Lanham.'
   if (normalized === '/books/') { title = 'Books on AI, machine learning & games'; description = 'Find your next book by topic: AI agents, machine learning, generative AI, games, and augmented reality.' }
+  else if (normalized === '/research/') { title = 'Research & ideas for learning agents'; description = 'Test four ideas about learning agents in the site guide. Compare recommendations, change its tools and check the results on questions held out of training.' }
   else if (normalized === '/courses/') { title = 'Free video courses'; description = 'Free video courses on YouTube, starting with Learn AI Filmmaking: make one short film of your own with AI at every stage.' }
   else if (normalized === '/work/') { title = 'AI agent architecture reviews & workshops'; description = 'Work with Micheal Lanham on agent architecture reviews and practical team training, scoped around your system and learning goals.' }
   else if (normalized === '/demos/') { title = 'Interactive AI demos'; description = 'Learn by doing with The Selection Engine, The Instinct Engine, The Difference Engine, and three neural-network teaching games.' }
@@ -43,7 +44,7 @@ const PERSON = {
   knowsAbout: ['AI agents', 'Machine learning', 'Evolutionary deep learning', 'Generative AI', 'Game development'],
   sameAs: ['https://github.com/cxbxmxcx', 'https://www.manning.com/authors/micheal-lanham'],
 }
-const SECTIONS: Record<string, string> = { books: 'Books', courses: 'Courses', work: 'Work with me', demos: 'Demos' }
+const SECTIONS: Record<string, string> = { research: 'Research', books: 'Books', courses: 'Courses', work: 'Work with me', demos: 'Demos' }
 
 const trail = (items: { name: string; path: string }[]) => ({ '@type': 'BreadcrumbList', itemListElement: items.map((item, index) => ({ '@type': 'ListItem', position: index + 1, name: item.name, item: ORIGIN + item.path })) })
 

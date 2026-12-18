@@ -8,6 +8,7 @@ import SiteGuide from './helix/SiteGuide'
 
 const LINKS = [
   { label: 'Ideas', to: '/#ideas' },
+  { label: 'Research', to: '/research/' },
   { label: 'Books', to: '/books/' },
   { label: 'Courses', to: '/courses/' },
   { label: 'Demos', to: '/demos/' },

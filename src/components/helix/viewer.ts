@@ -10,8 +10,9 @@ import { createSculpture } from './models'
 import { createStudio } from './studio'
 import { createBooks, type BookDisplay } from './bookModel'
 import { createLesson } from './lessonModels'
+import { createRoute, type GuideDisplay } from './routeModel'
 
-export type Subject = Diagram['id'] | BookDisplay
+export type Subject = Diagram['id'] | BookDisplay | GuideDisplay
 
 // A tiny studio environment, generated on demand. Wide soft boxes and two
 // narrow warm strips give moving reflections without a separate HDR download.
@@ -68,7 +69,7 @@ export function mountViewer(canvas: HTMLCanvasElement, id: Subject, lines: SVGSV
   const glow = softDisc()
   const root = new Group()
   const studio = createStudio(glow)
-  const pose = typeof id !== 'string' ? createBooks(root, id, studio)
+  const pose = typeof id !== 'string' ? ('scores' in id ? createRoute(root, id, studio) : createBooks(root, id, studio))
     : id === 'instinctual-learning' || id === 'agent-harnesses' || id === 'metacognition' || id === 'directed-intelligent-evolution'
       ? createSculpture(root, id, studio)
       : createLesson(root, id, studio)
@@ -87,7 +88,7 @@ export function mountViewer(canvas: HTMLCanvasElement, id: Subject, lines: SVGSV
     root.rotation.x = approach(root.rotation.x, targetX)
     root.rotation.y = approach(root.rotation.y, targetY)
     distance = approach(distance, targetSpread)
-    if (typeof id !== 'string') {
+    if (typeof id !== 'string' && 'book' in id) {
       const shelf = id.neighbors?.length ? .29 * (1 - distance) : 0
       camera.position.z = 7.5 * Math.max(1, (1.09 + shelf - .16 * distance) / camera.aspect)
     }

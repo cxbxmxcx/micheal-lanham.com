@@ -4,6 +4,7 @@ import PageIntro from '@/components/PageIntro'
 import EmailFallback from '@/components/EmailFallback'
 import MailIcon from '@/components/MailIcon'
 import NotFound from './NotFound'
+import ReviewSample from '@/components/helix/ReviewSample'
 
 export default function ServiceDetail() {
   const { slug } = useParams()
@@ -16,6 +17,7 @@ export default function ServiceDetail() {
     <div className="grid items-start gap-10 lg:grid-cols-[1fr_340px] lg:gap-16">
       <div className="reading-copy">
         <h2>What we can cover</h2><ul>{service.scope.map(line => <li key={line}>{line}</li>)}</ul>
+        {service.slug === 'architecture-reviews' && <ReviewSample />}
         <h2>Who it helps</h2><p>{service.audience}</p>
         <h2>What to share</h2><ul>{service.inputs.map(line => <li key={line}>{line}</li>)}</ul>
         <h2>What you receive</h2><ul>{service.deliverables.map(line => <li key={line}>{line}</li>)}</ul>

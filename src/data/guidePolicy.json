@@ -1,0 +1,230 @@
+{
+  "accepted": [
+    [
+      "I have a working agent. How do I test it?",
+      "evaluate"
+    ],
+    [
+      "How can I tell if my agent is getting better?",
+      "evaluate"
+    ],
+    [
+      "How do I know when to use a shortcut?",
+      "monitor"
+    ],
+    [
+      "Do you have any open source projects?",
+      "code"
+    ],
+    [
+      "Who wrote these books?",
+      "bio"
+    ],
+    [
+      "Can this site see my messages?",
+      "privacy"
+    ],
+    [
+      "What did it already know before this session?",
+      "instinct"
+    ],
+    [
+      "How does the next generation get better?",
+      "evolve"
+    ]
+  ],
+  "history": [
+    {
+      "added": "",
+      "hits": 16,
+      "tried": 0
+    },
+    {
+      "added": "I have a working agent. How do I test it?",
+      "hits": 17,
+      "tried": 9
+    },
+    {
+      "added": "How can I tell if my agent is getting better?",
+      "hits": 18,
+      "tried": 8
+    },
+    {
+      "added": "How do I know when to use a shortcut?",
+      "hits": 19,
+      "tried": 6
+    },
+    {
+      "added": "Do you have any open source projects?",
+      "hits": 20,
+      "tried": 5
+    },
+    {
+      "added": "Who wrote these books?",
+      "hits": 21,
+      "tried": 4
+    },
+    {
+      "added": "Can this site see my messages?",
+      "hits": 22,
+      "tried": 3
+    },
+    {
+      "added": "What did it already know before this session?",
+      "hits": 23,
+      "tried": 2
+    },
+    {
+      "added": "How does the next generation get better?",
+      "hits": 24,
+      "tried": 1
+    }
+  ],
+  "size": 24,
+  "results": [
+    {
+      "question": "I already use Python, what do you recommend to get started?",
+      "target": "start",
+      "before": "start",
+      "after": "start"
+    },
+    {
+      "question": "I want to develop a Python game",
+      "target": "pythonGame",
+      "before": "pythonGame",
+      "after": "pythonGame"
+    },
+    {
+      "question": "Can you help me assess how well my agent works?",
+      "target": "evaluate",
+      "before": "clarify",
+      "after": "clarify"
+    },
+    {
+      "question": "Can you point me to the newest lesson?",
+      "target": "latest",
+      "before": "latest",
+      "after": "latest"
+    },
+    {
+      "question": "Are any classes live yet?",
+      "target": "latest",
+      "before": "latest",
+      "after": "latest"
+    },
+    {
+      "question": "Where do I grab the lesson assets?",
+      "target": "files",
+      "before": "files",
+      "after": "files"
+    },
+    {
+      "question": "Can I get the subtitles and prompts?",
+      "target": "files",
+      "before": "files",
+      "after": "files"
+    },
+    {
+      "question": "How do I start producing a short video?",
+      "target": "movie",
+      "before": "clarify",
+      "after": "clarify"
+    },
+    {
+      "question": "What tools do I need to budget for the film?",
+      "target": "filmCost",
+      "before": "filmCost",
+      "after": "filmCost"
+    },
+    {
+      "question": "Which mobile games are available?",
+      "target": "mobile",
+      "before": "mobile",
+      "after": "mobile"
+    },
+    {
+      "question": "We want to bring you in for a workshop",
+      "target": "workshop",
+      "before": "workshop",
+      "after": "workshop"
+    },
+    {
+      "question": "Can you audit our agent architecture?",
+      "target": "review",
+      "before": "review",
+      "after": "review"
+    },
+    {
+      "question": "How do I contact the author?",
+      "target": "contact",
+      "before": "contact",
+      "after": "contact"
+    },
+    {
+      "question": "Tell me about Micheal’s work history",
+      "target": "bio",
+      "before": "hiring",
+      "after": "hiring"
+    },
+    {
+      "question": "Where are the example repositories?",
+      "target": "code",
+      "before": "code",
+      "after": "code"
+    },
+    {
+      "question": "How do I control access to tools?",
+      "target": "harness",
+      "before": "harness",
+      "after": "harness"
+    },
+    {
+      "question": "Does a new session start with any skills?",
+      "target": "instinct",
+      "before": "instinct",
+      "after": "instinct"
+    },
+    {
+      "question": "How much reasoning is worth doing?",
+      "target": "monitor",
+      "before": "monitor",
+      "after": "monitor"
+    },
+    {
+      "question": "How do we evolve better agent designs?",
+      "target": "evolve",
+      "before": "evolve",
+      "after": "evolve"
+    },
+    {
+      "question": "Where do I read your research?",
+      "target": "research",
+      "before": "research",
+      "after": "research"
+    },
+    {
+      "question": "Do you store my queries?",
+      "target": "privacy",
+      "before": "unknown",
+      "after": "unknown"
+    },
+    {
+      "question": "What is a good path through the material?",
+      "target": "path",
+      "before": "path",
+      "after": "path"
+    },
+    {
+      "question": "What time does the train leave Toronto?",
+      "target": "unknown",
+      "before": "unknown",
+      "after": "unknown"
+    },
+    {
+      "question": "Who won the baseball match?",
+      "target": "unknown",
+      "before": "unknown",
+      "after": "unknown"
+    }
+  ]
+}

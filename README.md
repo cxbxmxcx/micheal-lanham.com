@@ -1,12 +1,12 @@
 # micheal-lanham.com
 
-Micheal Lanham’s personal website features his books, interactive AI demos, architecture reviews and training workshops.
+Micheal Lanham’s personal website features books, interactive research on learning agents, games, a filmmaking course, architecture reviews and training workshops.
 
 Live at https://micheal-lanham.com/ on GitHub Pages.
 
 ## Stack and structure
 
-Vite 7, React 19, TypeScript, Tailwind 3, React Router and Three.js. The homepage introduces Micheal and four ideas behind his work on learning agents. Books, courses and demos share the homepage palette in `src/helix.css` and `src/collections.css`. Services and standalone games keep the paper, ink and brass palette shared by `public/demos/kit/darwin-engine.css` and `src/index.css`.
+Vite 7, React 19, TypeScript, Tailwind 3, React Router and Three.js. The homepage introduces Micheal and four ideas behind his work on learning agents. Books, courses, demos, research and services share the homepage palette in `src/helix.css`, `src/collections.css` and `src/research.css`. Standalone games keep the original paper, ink and brass palette.
 
 `scripts/prerender.mjs` uses `src/entry-server.tsx` to generate HTML for every content route, plus a 404 page, sitemap, and robots.txt. The browser hydrates the same route tree. Keep `PAGE_PATHS` in `src/lib/metadata.ts` aligned with the data and router when adding page types.
 
@@ -17,7 +17,18 @@ Vite 7, React 19, TypeScript, Tailwind 3, React Router and Three.js. The homepag
 - Book models in `src/components/helix/bookModel.ts` use the existing cover files. Their spines, reading guides and provisional title cards come from the book metadata. A title with no official artwork uses a typographic cover marked in development.
 - Demo and filmmaking comparisons are defined in `src/data/diagrams.ts`. The diagrams in `lessonModels.ts` share the studio and controls with the homepage. The film camera uses two framings of the same still from The Traveler.
 - After changing the models or camera, run `npm run ideas` with local Chrome and WebGL 2 to regenerate the 18 WebP stills and their label positions in `src/data/idea-pins.json`. Browsers without WebGL can still compare both views. The prerendered pages keep the library, games and course content available without JavaScript. See `tests/collections.spec.ts` for the collection checks.
-- The site guide in `src/lib/helix.ts` uses the current page, idea and view to find relevant written answers and public resource descriptions. It runs in the browser without API keys, a model server or saved conversations. Browser checks live in `tests/helix.spec.ts`.
+
+## Site guide and research
+
+`src/lib/helix.ts` uses the current page, selected diagram, previous answer and catalogue to find an answer. The course lookup calls the same release checks used on the syllabus. A direct question about a known title or lesson can go straight to the source. For other questions, the guide ranks examples with a small English embedding model and word overlap. Close matches prompt a choice. A low score can leave a question unanswered. The text of each answer comes from the site's written material.
+
+Opening the guide or visiting `/research/` loads the 4.1 MB model from this site. If loading fails, word matching and direct lookups remain available. The browser sends no question or feedback to a server. An explicit correction stores a normalized question and its topic in this tab's memory, up to 30 entries. Reloading or choosing **Forget choices** clears them. The research experiments and the sample architecture review use isolated choices.
+
+- Edit starting examples in `src/data/guideTopics.ts` and answer text in `src/lib/helix.ts`. The 3D diagram in `src/components/helix/routeModel.ts` draws the two best matches or a single direct path. The scores measure similarity.
+- Edit candidate examples and selection questions in `src/data/guideCases.ts`. Keep evaluation questions separate. The selection procedure in `src/lib/guide/selection.ts` adds one example per generation when it fixes a miss without losing a previously correct topic. The browser experiment reruns the same procedure locally.
+- Run `npm run guide:train` to regenerate `src/data/guidePolicy.json` for review. This updates the examples used in subsequent builds. Model weights stay fixed. The report compares the starting examples with the selected examples on a separate set of questions. It measures topic selection before the catalogue lookups. Use fresh questions for independent evaluation after tuning.
+- `npm run guide:check` reproduces the report and checks for duplicate questions, unexpected model bytes and losses of previously correct held-out topics. It runs as part of `npm test`. Browser checks for the answers and diagrams live in `tests/helix.spec.ts` and `tests/research.spec.ts`.
+- The repository includes the quantized [Potion Base 4M](https://huggingface.co/minishlab/potion-base-4M) model under its MIT licence in `public/guide/`. To rebuild that file, run `node scripts/pack-guide-model.mjs`. The script fetches the pinned upstream weights and vocabulary, verifies both hashes and packs each row with its own scale. Normal builds use the checked-in file.
 
 ## Editing content
 
@@ -47,7 +58,7 @@ npm run preview -- --port 4173
 
 Browser tests use installed Google Chrome locally. Against a running production preview, set `SITE_URL=http://127.0.0.1:4173` and `STATIC_CHECK=1`, then run `npm run test:browser`. Without these variables, tests target the development server on port 3000 and skip the static HTML check. CI installs Chromium and starts its own production preview.
 
-Tests cover narrow layouts, keyboard focus, book filters, direct shared links and `index.html` aliases, hydration after the year changes, the 404 metadata, service inquiries, demo loading/recovery (including the Unity phone notice, standalone errors and the embed at 1,024 px), all three concept games, scene by scene, reduced motion, automated accessibility (WCAG tags plus heading order and label-in-name), self-hosted fonts with no third-party requests, and HTML without JavaScript. `npm test` checks that the responsive images, the social cards and the palette are current.
+Tests cover narrow layouts, keyboard focus, book filters, direct shared links and `index.html` aliases, hydration after the year changes, the 404 metadata, service inquiries, demo loading/recovery (including the Unity phone notice, standalone errors and the embed at 1,024 px), all three concept games, scene by scene, reduced motion, automated accessibility (WCAG tags plus heading order and label-in-name), self-hosted fonts with no third-party requests, and HTML without JavaScript. `npm test` checks that the responsive images, the social cards, the palette and the guide report are current.
 
 ## Publish
 
