@@ -7,7 +7,7 @@ import { EMAIL } from '@/data/contact'
 import { TOOL_DESK } from '@/data/tool-desk'
 import { type Intent } from '@/data/guideTopics'
 import { memory, predict, type Prediction } from './guide/brain'
-import { lessonAnswer } from './guide/lessons'
+import { filmAnswer, lessonAnswer } from './guide/lessons'
 import { terms } from './guide/rank'
 
 type Resource = { path: string; title: string; detail: string; bookSlug?: string }
@@ -43,7 +43,7 @@ export function pageResource(path: string) {
 
 export function suggestions(path: string, idea?: Idea) {
   if (idea) return ['Explain this view', 'How do these ideas fit together?', 'Where can I learn more?', 'Which book should I start with?']
-  if (path.startsWith('/courses')) return ['Which lessons are live?', 'Where can I download the files?', 'How does the film course work?', 'Which book goes with the course?']
+  if (path.startsWith('/courses')) return ['Which lessons are live?', 'Where can I download the files?', 'Which film teaches sound?', 'Which book goes with the course?']
   if (pageResource(path)) return ['Who is this for?', 'What should I try next?', 'Show me the four ideas']
   if (path.startsWith('/demos')) return ['What can I play on my phone?', 'How do agents learn?', 'Show me the four ideas']
   if (path.startsWith('/work')) return ['Review or workshop?', 'How can I contact Micheal?', 'Show me the four ideas']
@@ -133,6 +133,10 @@ export async function answerQuestion(question: string, {path, idea, step = 0, pr
   if ((code && (/lesson|watch|module|video|class|course/.test(q) || download || path.startsWith('/courses') || !!prior?.lesson)) || follow) {
     const kind = download ? 'files' : 'latest'
     return tool(lessonAnswer(kind, code ?? prior?.lesson),reasons.course,kind)
+  }
+  if (path.startsWith('/courses') && !download && !/\b(cost|price|book|latest|tools?)\b/.test(q)) {
+    const film = filmAnswer(q)
+    if (film) return tool(film, 'I matched the film or technique to its chapter in lesson 0.2 and the course syllabus.', 'movie')
   }
   const relatedTo = current ?? (prior && pageResource(prior.links[0]?.path ?? ''))
   const exact = [...library].sort((a,b)=>b.title.length-a.title.length).find(item=>q.includes(item.title.toLowerCase()))

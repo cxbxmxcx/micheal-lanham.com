@@ -51,7 +51,7 @@
 .catalog-pager button { display: grid; place-items: center; width: 44px; height: 44px; color: var(--hx-paper); border-radius: 50%; border: 1px solid #6c8f94; font: 400 1.25rem/1 Inter,sans-serif; }
 .catalog-pager button:hover { background: #10303a; border-color: var(--hx-cyan); color: var(--hx-cyan); }
 .catalog-body { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); align-items: start; gap: clamp(26px,5vw,80px); }
-.catalog-body, .catalog .course-top { border-top: 1px solid var(--line); padding-top: clamp(36px,4vw,72px); }
+.catalog-body { border-top: 1px solid var(--line); padding-top: clamp(36px,4vw,72px); }
 .catalog .reading-copy h2, .catalog .related-books h2 { font-size: clamp(1.55rem, 2.35vw, 2.35rem); line-height: 1.2; }
 .catalog .reading-copy > :is(p,ul,ol):not(.notice) { font-size: clamp(1rem,1.16vw,1.13rem); }
 
@@ -90,16 +90,9 @@
 .catalog .lab-panel { border: 1px solid var(--line); box-shadow: none; background: #06181e; }
 .catalog .lab-panel::before,.catalog .lab-panel::after { display: none; }
 .catalog .lab-tiles a { background: var(--surface); }
-.catalog .course-grid,.catalog .course-top { max-width: 100%; }
-.catalog .course-card { box-shadow: none; }
-.catalog .course-card::before { display: none; }
-.catalog .course-top { margin-bottom: 38px; }
-.catalog .course-motto { margin-top: 0; font: italic 400 clamp(1.85rem, 3vw, 3.1rem)/1.2 Georgia, serif; letter-spacing: -.025em; }
 .catalog .onesheet-link { background: #081d23; border: 1px solid #a28762; box-shadow: 0 12px 32px #0005; }
-.catalog .course-card-poster { padding: 0; }
 .catalog .module-plan summary { padding-block: 15px; }
 .catalog :is(#modules,#shot-design) { scroll-margin-top: 1rem; }
-.catalog .film-title { color: var(--ink); }
 .catalog .film-label { color: var(--teal); }
 
 @media (min-width: 761px) {
@@ -137,7 +130,6 @@
   .book-display .hx-controls button { padding-inline: 7px; }
   .catalog-body, .catalog .game-info { display: flex; flex-direction: column; margin-top: 14px; }
   .catalog .book-details { width: 100%; grid-template-columns: repeat(2,minmax(0,1fr)); font-size: .93rem; }
-  .catalog .course-top { margin-top: 1rem; }
   .catalog .onesheet { margin: 0 auto; }
   .catalog .catalog-compare .hx-toggle { margin-top: 16px; }
   .catalog .lab-panel { padding-inline: 13px; }
