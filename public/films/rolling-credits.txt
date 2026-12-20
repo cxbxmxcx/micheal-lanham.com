@@ -1,0 +1,16 @@
+﻿Rolling
+
+Illustrated storyboard by Micheal Lanham
+This preview uses the original Rolling instrumental, with strings, drums and a synthesized bass line.
+
+Drum kit
+Karoryfer Samples, Gogodze Phu Vol II
+https://github.com/sfzinstruments/karoryfer.gogodze-phu-vol-ii
+
+Violin
+Versilian Studios, VSCO 2 Community Edition
+https://github.com/sgossner/VSCO-2-CE
+
+Folk harp
+Versilian Community Sample Library
+https://github.com/sgossner/VCSL

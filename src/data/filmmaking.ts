@@ -44,7 +44,7 @@ export const films = [
   },
   {
     title: 'The Traveler', image: '/courses/film-the-traveler.jpg', label: 'From the film', alt: 'A frame from The Traveler: a man with a leather satchel splashes through a jungle river, a tyrannosaur closing behind him through the ferns.',
-    seconds: 352, module: filmCourse.modules[11], craft: 'Final cut', description: 'Compare the original short with the remake. Which changes came from the tools, and which came from a choice you made?',
+    seconds: 352, module: filmCourse.modules[11], craft: 'Final cut', description: 'Watch the chase through the river. How long would you stay on the runner before you show us what’s chasing him?',
   },
 ]
 export const traveler = films[6]

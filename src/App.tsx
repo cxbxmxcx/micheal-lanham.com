@@ -4,6 +4,8 @@ import Home from './pages/Home'
 import Research from './pages/Research'
 import './research.css'
 import './filmmaking.css'
+import './cinema.css'
+import Films from './pages/Films'
 import BookLibrary from './pages/BookLibrary'
 import BookDetail from './pages/BookDetail'
 import CourseLibrary from './pages/CourseLibrary'
@@ -20,6 +22,7 @@ export default function App() {
   return <Layout><Routes>
     <Route path="/" element={<Home />} />
     <Route path="/research/" element={<Research />} />
+    <Route path="/films/" element={<Films />} />
     <Route path="/books/" element={<BookLibrary />} />
     <Route path="/books/:slug/" element={<BookDetail />} />
     <Route path="/courses/" element={<CourseLibrary />} />

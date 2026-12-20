@@ -92,3 +92,12 @@ Site guide, 2026-12-18
 /guide/potion-4m-v1.bin — locally quantized Potion Base 4M from MinishLab (MIT)
 /guide/LICENSE.txt — upstream attribution, pinned source and licence
 The route diagram uses original Three.js geometry. Its dials show similarity scores from the guide.
+
+AI films, music videos and short series
+/films/ — Scene excerpts and stills from Micheal Lanham’s AI film productions.
+Running and Riding use their music video exports, with captions adapted from the English subtitle files.
+Rolling pairs the illustrated wagon and locomotive sequence with the original Rolling instrumental.
+The three music video previews link to their production and sample credits in /films/.
+Rising is in production. Its wave graphic is a site illustration.
+Treasure Island Hijinx, Alice Chase and Ahab’s Whale Watch use the matching episode soundtracks and English captions.
+The image of Biscuit comes from the production artwork for Don’t Tell the Dog.

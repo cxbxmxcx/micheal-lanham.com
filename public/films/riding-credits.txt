@@ -1,0 +1,25 @@
+﻿Riding
+
+Concept and creative direction by Micheal Lanham
+AI-generated visuals with Meta Muse Video 2 on fal.ai
+
+MUSIC AND SAMPLES
+Medieval Drum Dance • New arrangement based on Mince Pye’s performance on Pye To Go
+https://mincepye.bandcamp.com/track/medieval-drum-dance
+
+Multi-sampled Hammered Dulcimer by iternetcone (2016). Notes trimmed, transposed, retuned, EQ’d and sequenced.
+https://freesound.org/people/iternetcone/packs/19445/
+
+SIMPK_01_HurdyGurdy © SIMPK 2022, Musikinstrumenten-Museum Berlin. Played by Silke Reichmann de Salas. Recording and postproduction by Michael Horn. Excerpts retuned, layered, shaped to the beat and mixed with reverb.
+https://topographie.simpk.de/kti/SIMPK_01_HurdyGurdy.zip
+
+Both sample sets above are licensed under CC BY 4.0.
+https://creativecommons.org/licenses/by/4.0/
+
+Keyed Fiddle by Bengt Nilsson
+https://vi-control.net/community/threads/keyed-fiddle-nyckelharpa-freebie.43583/
+Spanish Classical Guitar by Roberto for FreePats (CC0)
+https://github.com/freepats/spanish-classical-guitar
+Violin and frame drums from Versilian Studios
+https://github.com/sgossner/VSCO-2-CE
+https://github.com/sgossner/VCSL

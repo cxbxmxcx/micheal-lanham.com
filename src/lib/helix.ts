@@ -3,6 +3,7 @@ import { BOOKS, PUBLISHED_BOOKS } from '@/data/books'
 import { DEMOS } from '@/data/demos'
 import { SERVICES } from '@/data/services'
 import { COURSES } from '@/data/courses'
+import { musicVideos, series, upcomingMusic } from '@/data/films'
 import { EMAIL } from '@/data/contact'
 import { TOOL_DESK } from '@/data/tool-desk'
 import { type Intent } from '@/data/guideTopics'
@@ -42,6 +43,7 @@ export function pageResource(path: string) {
 }
 
 export function suggestions(path: string, idea?: Idea) {
+  if (path.startsWith('/films')) return ['Which music videos can I watch?', 'Which series can I preview?', 'What’s in production?', 'How do I make my own short film?']
   if (idea) return ['Explain this view', 'How do these ideas fit together?', 'Where can I learn more?', 'Which book should I start with?']
   if (path.startsWith('/courses')) return ['Which lessons are live?', 'Where can I download the files?', 'Which film teaches sound?', 'Which book goes with the course?']
   if (pageResource(path)) return ['Who is this for?', 'What should I try next?', 'Show me the four ideas']
@@ -137,6 +139,40 @@ export async function answerQuestion(question: string, {path, idea, step = 0, pr
   if (path.startsWith('/courses') && !download && !/\b(cost|price|book|latest|tools?)\b/.test(q)) {
     const film = filmAnswer(q)
     if (film) return tool(film, 'I matched the film or technique to its chapter in lesson 0.2 and the course syllabus.', 'movie')
+  }
+  const musicQuery = /\bmusic videos?\b/.test(q)
+  if (path.startsWith('/films') || musicQuery || /\b(short films|film previews|ai films|alice chase|treasure island hijinx)\b/.test(q)) {
+    const reason = 'I checked the film and music video descriptions and previews.'
+    const musicLink = (video: {title: string; id: string}) => ({title:video.title, path:'/films/#'+video.id})
+    const inProduction = 'Micheal’s next music video, '+upcomingMusic.title+', is in production.'
+    const names = q.split(/[^a-z]+/)
+    const video = musicVideos.find(clip=>names.includes(clip.id))
+    if (video) return tool({text:[video.intro,video.note].filter(Boolean).join(' '),links:[musicLink(video)]},reason,'movie')
+    if (names.includes(upcomingMusic.id)) return tool({text:inProduction,links:[musicLink(upcomingMusic)]},reason,'movie')
+    if (musicQuery || /\b(music|soundtracks?)\b/.test(q)) {
+      return tool({
+        text:'Play Running and Riding, or see the illustrated storyboard for Rolling. '+inProduction,
+        links:[...musicVideos,upcomingMusic].map(musicLink),
+      },reason,'movie')
+    }
+    const clean = (s: string) => s.toLowerCase().replace(/[’']/g,'')
+    const query = clean(q)
+    const show = series.find(s=>query.includes(clean(s.title)) || s.episodes.some(clip=>query.includes(clean(clip.title))))
+    if (show) {
+      const episode = show.episodes.find(clip=>query.includes(clean(clip.title)))
+      return tool({text:episode?.intro ?? show.intro,links:[{title:show.title,path:'/films/#'+show.slug}]},reason,'movie')
+    }
+    if (/in production|in the works|working on/.test(q)) {
+      const projects = series.filter(s=>s.inProduction)
+      return tool({
+        text:[inProduction,...projects.map(s=>'Micheal is working on “'+s.inProduction+'” for '+s.title+'. '+s.intro)].join(' '),
+        links:[musicLink(upcomingMusic),...projects.map(s=>({title:s.title,path:'/films/#'+s.slug}))],
+      },reason,'movie')
+    }
+    if (/make my own|learn filmmaking/.test(q)) return lookup('movie',reason)
+    if (/series|episodes?|previews?|short films|ai films/.test(q)) {
+      return tool({text:'Watch captioned previews from three series. Don’t Tell the Dog is in production.',links:series.filter(s=>s.episodes.length).map(s=>({title:s.title,path:'/films/#'+s.slug}))},reason,'movie')
+    }
   }
   const relatedTo = current ?? (prior && pageResource(prior.links[0]?.path ?? ''))
   const exact = [...library].sort((a,b)=>b.title.length-a.title.length).find(item=>q.includes(item.title.toLowerCase()))

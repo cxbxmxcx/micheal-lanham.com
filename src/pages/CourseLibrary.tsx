@@ -31,6 +31,7 @@ export default function CourseLibrary() {
           <Link className="text-link" to={TOOL_DESK.path}>Tools and costs →</Link>
           <a className="text-link" href={watchUrl(filmCourse)}>Watch on YouTube ↗</a>
           <Link className="text-link" to={coursePath}>Full course →</Link>
+          <Link className="text-link" to="/films/">Explore my films and music videos →</Link>
         </div>
       </div>
     </section>

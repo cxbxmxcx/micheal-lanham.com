@@ -98,7 +98,7 @@ export default function Layout({ children }: { children: ReactNode }) {
   return <>
     <a href="#main" className="skip-link">Skip to content</a>
     <Navbar />
-    <main id="main" tabIndex={-1} className={/^\/(books|demos|courses|research|work)(\/|$)/.test(location.pathname) ? 'catalog' : undefined}>{children}</main>
+    <main id="main" tabIndex={-1} className={/^\/(books|demos|films|courses|research|work)(\/|$)/.test(location.pathname) ? 'catalog' : undefined}>{children}</main>
     <Footer />
   </>
 }

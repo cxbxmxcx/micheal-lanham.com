@@ -1,0 +1,7 @@
+﻿Running
+
+Concept and creative direction by Micheal Lanham
+AI-generated visuals with Meta Muse Video 2 on fal.ai
+Instrumental generated with Eleven Music v2.5 by ElevenLabs
+Additional synth and percussion programmed in Python
+Prompt development, editing and mix assistance with OpenAI Codex, Python and FFmpeg

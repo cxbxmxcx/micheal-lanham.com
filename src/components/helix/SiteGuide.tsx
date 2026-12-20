@@ -79,7 +79,7 @@ export default function SiteGuide({ idea, step = 0, welcome = false }: { idea?: 
   const options = answer?.options ?? []
   const choices = [...new Set([...options,...(answer?.route.matches ?? []).map(m=>m.intent),...frequent])]
     .filter(i=>i!=='unknown' && i!==answer?.route.intent)
-  const context = idea?.title ?? pageResource(pathname)?.title ?? (pathname.startsWith('/research') ? 'Research & ideas' : 'Micheal Lanham')
+  const context = idea?.title ?? pageResource(pathname)?.title ?? (pathname.startsWith('/research') ? 'Research & ideas' : pathname.startsWith('/films') ? 'AI films & music videos' : 'Micheal Lanham')
   const canTeach = answer && answer.route.method !== 'tool'
   return <>
     <button className="hx-ask" aria-label={label} aria-haspopup="dialog" onClick={open}>

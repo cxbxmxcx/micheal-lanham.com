@@ -11,6 +11,7 @@ const LINKS = [
   { label: 'Research', to: '/research/' },
   { label: 'Books', to: '/books/' },
   { label: 'Courses', to: '/courses/' },
+  { label: 'Films', to: '/films/' },
   { label: 'Demos', to: '/demos/' },
   { label: 'About', to: '/#about' },
   { label: 'Contact', to: '/#contact' },
