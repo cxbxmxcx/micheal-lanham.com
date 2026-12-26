@@ -13,7 +13,7 @@ export default function CourseLibrary() {
   return <div className="hx-wrap film-page film-library pb-20">
     <nav className="course-switch" aria-label="Free courses">
       <Link to={coursePath}>{filmCourse.title} <span>{filmView.upcoming ? 'A new lesson every day' : 'Complete'}</span></Link>
-      <Link to={agentsView.path}>{agentsCourse.title} <span>{agentsView.latest ? agentsView.upcoming ? 'A new lesson every day' : 'Complete' : 'Starts '+agentsView.upcoming?.date}</span></Link>
+      <Link to={agentsView.path}>{agentsCourse.title} <span>{agentsView.latest ? agentsView.upcoming ? 'A new lesson every day' : 'Complete' : 'Starts '+agentsView.lessons[0].date}</span></Link>
     </nav>
     <LessonHero diagram={FRAMING} after={<Link className="text-link mt-2" to={coursePath+'#shot-design'}>Shot design lessons <span aria-hidden="true">→</span></Link>}>
       <p className="hx-tag">Free course · {lessonCount(filmCourse)} lessons · {filmCourse.runtime}</p>

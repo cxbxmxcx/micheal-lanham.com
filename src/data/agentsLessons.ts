@@ -2,7 +2,7 @@ import type { CourseLesson, CourseModule } from './courses'
 
 // The first two lessons go out on this day, then one a day. Every date on the
 // site follows from it.
-const START = Date.UTC(2027, 0, 11)
+const START = Date.UTC(2027, 0, 1)
 const DAY = 24 * 60 * 60 * 1000
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 const longDate = new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })

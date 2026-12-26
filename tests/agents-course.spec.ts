@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
 
 const path = '/courses/ai-agents-explained-for-students/'
@@ -42,6 +43,15 @@ test('every lesson opens its files, and only released ones open a video', async 
   expect(states.lastIndexOf(true)).toBeLessThan(states.includes(false) ? states.indexOf(false) : 35)
 })
 
+// The daily build shows each video from its release day, so a gap in the links
+// would only appear that day. Catch it when the links are added.
+test('video links are added in course order, without a gap', () => {
+  const links = JSON.parse(readFileSync('src/data/agents-course-links.json', 'utf8')) as Record<string, { youtube?: string }>
+  const added = Object.values(links).map(link => !!link.youtube)
+  expect(added).toHaveLength(35)
+  expect(added.lastIndexOf(true)).toBeLessThan(added.includes(false) ? added.indexOf(false) : 35)
+})
+
 test('the page opens on the start date, then on the player once a lesson is out', async ({ page }) => {
   await page.goto(path)
   const opening = page.locator('.course-player')
@@ -51,7 +61,7 @@ test('the page opens on the start date, then on the player once a lesson is out'
     await expect(opening.getByRole('link', { name: 'Download the video' })).toHaveAttribute('href', /drive\.google\.com/)
     await expect(page.locator('.course-progress')).toContainText('0 of 35')
   } else {
-    await expect(opening).toContainText('Starts Monday 11 January 2027')
+    await expect(opening).toContainText('Starts Friday 1 January 2027')
     await expect(page.locator('.course-progress')).toHaveCount(0)
     await expect(page.getByRole('button', { name: 'Available now' })).toHaveCount(0)
     await opening.getByRole('link', { name: 'See the lessons' }).click()
@@ -96,7 +106,7 @@ test('a shared link to a scheduled lesson gives its date, without the video or t
   if (await page.getByRole('link', { name: 'Watch lesson 5.4 on YouTube' }).count()) {
     await expect(page.locator('.course-player')).toContainText('Finish your agent')
   } else {
-    await expect(page.locator('.lesson-pending')).toContainText('Lesson 5.4 · Finish your agent is scheduled for 12 Feb')
+    await expect(page.locator('.lesson-pending')).toContainText('Lesson 5.4 · Finish your agent is scheduled for 2 Feb')
     await expect(page.getByRole('button', { name: /Play lesson 5\.4/ })).toHaveCount(0)
     await expect(page.locator('.lesson-pending a[href^="https"]')).toHaveCount(0)
   }
