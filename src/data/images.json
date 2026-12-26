@@ -315,6 +315,203 @@
       }
     ]
   },
+  "/courses/agents-direction.jpg": {
+    "sha1": "1e1a49b189facdb899c75c4152c86183cf8fede9",
+    "width": 1920,
+    "height": 1080,
+    "variants": [
+      {
+        "src": "/img/courses/agents-direction-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/img/courses/agents-direction-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/img/courses/agents-direction-1600.webp",
+        "width": 1600
+      }
+    ]
+  },
+  "/courses/agents-driving-test.jpg": {
+    "sha1": "ed4296b50b0b1b5e24abbebd565abb5df2236091",
+    "width": 1920,
+    "height": 1080,
+    "variants": [
+      {
+        "src": "/img/courses/agents-driving-test-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/img/courses/agents-driving-test-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/img/courses/agents-driving-test-1600.webp",
+        "width": 1600
+      }
+    ]
+  },
+  "/courses/agents-key-art.jpg": {
+    "sha1": "b0467a6aec803a3f1d387772353712b85e72891d",
+    "width": 1672,
+    "height": 941,
+    "variants": [
+      {
+        "src": "/img/courses/agents-key-art-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/img/courses/agents-key-art-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/img/courses/agents-key-art-1600.webp",
+        "width": 1600
+      }
+    ]
+  },
+  "/courses/agents-key.jpg": {
+    "sha1": "ee222c315604facb63518f4edd5306d3b74808a3",
+    "width": 1920,
+    "height": 1080,
+    "variants": [
+      {
+        "src": "/img/courses/agents-key-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/img/courses/agents-key-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/img/courses/agents-key-1600.webp",
+        "width": 1600
+      }
+    ]
+  },
+  "/courses/agents-loop.jpg": {
+    "sha1": "334f291ea3815e71426b5a17bfeedcf802e7d1ce",
+    "width": 1920,
+    "height": 1080,
+    "variants": [
+      {
+        "src": "/img/courses/agents-loop-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/img/courses/agents-loop-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/img/courses/agents-loop-1600.webp",
+        "width": 1600
+      }
+    ]
+  },
+  "/courses/agents-part-agent.jpg": {
+    "sha1": "c2f5a1a49be9f458eed82541b21a81b219016eac",
+    "width": 960,
+    "height": 720,
+    "variants": [
+      {
+        "src": "/img/courses/agents-part-agent-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/img/courses/agents-part-agent-960.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/courses/agents-part-harness.jpg": {
+    "sha1": "6d752058a80cab641a2f69f43b5d21b76cf6165d",
+    "width": 960,
+    "height": 720,
+    "variants": [
+      {
+        "src": "/img/courses/agents-part-harness-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/img/courses/agents-part-harness-960.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/courses/agents-part-model.jpg": {
+    "sha1": "0793a1df321223d171a2b7a9c59367dcf9e9eb36",
+    "width": 960,
+    "height": 720,
+    "variants": [
+      {
+        "src": "/img/courses/agents-part-model-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/img/courses/agents-part-model-960.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/courses/agents-recipe-card.jpg": {
+    "sha1": "9009e30caf9ab7caf30dc73f1c2ea69a0bae7f48",
+    "width": 1920,
+    "height": 1080,
+    "variants": [
+      {
+        "src": "/img/courses/agents-recipe-card-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/img/courses/agents-recipe-card-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/img/courses/agents-recipe-card-1600.webp",
+        "width": 1600
+      }
+    ]
+  },
+  "/courses/agents-team.jpg": {
+    "sha1": "67911fd79e2a4a8e2080e58f389d190c58fb8edf",
+    "width": 1920,
+    "height": 1080,
+    "variants": [
+      {
+        "src": "/img/courses/agents-team-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/img/courses/agents-team-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/img/courses/agents-team-1600.webp",
+        "width": 1600
+      }
+    ]
+  },
+  "/courses/course-poster-agents.jpg": {
+    "sha1": "cbb40dc32d35c851f649708c0ebb1b9f7ad68223",
+    "width": 1200,
+    "height": 1800,
+    "variants": [
+      {
+        "src": "/img/courses/course-poster-agents-320.webp",
+        "width": 320
+      },
+      {
+        "src": "/img/courses/course-poster-agents-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/img/courses/course-poster-agents-960.webp",
+        "width": 960
+      }
+    ]
+  },
   "/courses/course-poster.jpg": {
     "sha1": "31dc2c30449b60d27e9243d273be42fa1ef8f0de",
     "width": 1200,

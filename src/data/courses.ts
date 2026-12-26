@@ -1,32 +1,35 @@
 import DOWNLOADS from './course-downloads.json'
+import AGENTS_LINKS from './agents-course-links.json'
+import { AGENTS_MODULES, AGENTS_SCHEDULE } from './agentsLessons'
 
 export interface CourseLesson {
   /** The lesson's number in the course, e.g. "7.3". */
   code: string
   title: string
-  /** Release day. December is 2026; January and February are 2027. */
+  /** Release day. December is 2026; the other months are 2027. */
   date: string
 }
 
 /** A released lesson's links: its public Google Drive folder (the video,
- * captions and files) and, when it exists, the lesson on YouTube. */
+ * captions and files) and, when it exists, the lesson on YouTube. The lesson's
+ * folder on GitHub has no video in it, so it can open before release day. */
 export interface LessonLinks {
+  files?: string
   drive?: string
   youtube?: string
 }
 
-// src/data/course-downloads.json maps lesson code → the lesson's public Drive
+// Each course's links file maps lesson code → the lesson's public Drive
 // folder URL, either directly ("0.1": "https://drive.google.com/drive/folders/…")
-// or as { "drive": …, "youtube": … }. It is filled in as lessons are released;
-// a lesson without an entry shows no links.
-const LESSON_LINKS: Record<string, string | LessonLinks> = DOWNLOADS
-export function lessonLinks(lesson: CourseLesson): LessonLinks {
-  const entry = LESSON_LINKS[lesson.code]
+// or as { "files": …, "drive": …, "youtube": … }. It is filled in as lessons are
+// released; a lesson without an entry shows no links.
+export function lessonLinks(course: Course, lesson: CourseLesson): LessonLinks {
+  const entry = course.links[lesson.code]
   if (!entry) return {}
   return typeof entry === 'string' ? { drive: entry } : entry
 }
 
-const MONTHS: Record<string, [year: number, month: number]> = { Dec: [2026, 11], Jan: [2027, 0], Feb: [2027, 1] }
+const MONTHS: Record<string, [year: number, month: number]> = { Dec: [2026, 11], Jan: [2027, 0], Feb: [2027, 1], Mar: [2027, 2], Apr: [2027, 3] }
 /** When a lesson goes out: its release day at 9:00 a.m. Mountain (16:00 UTC). */
 export function lessonReleaseTime(lesson: CourseLesson): number {
   const [day, month] = lesson.date.split(' ')
@@ -62,6 +65,8 @@ export interface Course {
   tagline: string
   /** The line the course repeats. */
   motto: string
+  /** How many videos and modules, as said in the course itself. */
+  size: string
   runtime: string
   schedule: string
   channelName: string
@@ -73,11 +78,15 @@ export interface Course {
   /** Prompt templates and files for every lesson, plus the captions. */
   resourcesUrl: string
   /** The earlier article series and its seven single-prompt films. */
-  articlesUrl: string
-  articlesRepoUrl: string
-  /** The companion book on this site. */
+  articlesUrl?: string
+  articlesRepoUrl?: string
+  /** The course one-sheet (2:3), also the cover on its social card. */
+  poster: string
+  /** The companion book on this site, and how that book's page introduces the course. */
   bookSlug: string
+  bookNote: string
   modules: CourseModule[]
+  links: Record<string, string | LessonLinks>
 }
 
 const MODULES: CourseModule[] = [
@@ -233,6 +242,7 @@ export const COURSES: Course[] = [
     title: 'Learn AI Filmmaking',
     tagline: 'Make one short film of your own, from logline to premiere, with AI at every stage.',
     motto: 'Models make shots. You make the film.',
+    size: '83 videos over 12 modules',
     runtime: 'about 7 hours',
     schedule: 'One lesson a day at 9:00 a.m. Mountain, from Sunday 6 December 2026 to Thursday 25 February 2027, with two on the first day.',
     channelName: 'The Bearded AI Guy',
@@ -244,8 +254,30 @@ export const COURSES: Course[] = [
     resourcesUrl: 'https://github.com/cxbxmxcx/learn-ai-filmmaking-course',
     articlesUrl: 'https://cxbxmxcx.github.io/learn-ai-filmmaking/',
     articlesRepoUrl: 'https://github.com/cxbxmxcx/learn-ai-filmmaking',
+    poster: '/courses/course-poster.jpg',
     bookSlug: 'learn-ai-filmmaking',
+    bookNote: 'Learn AI Filmmaking is also a free video course on YouTube: 83 lessons, one a day from 6 December 2026, in which you make one short film of your own with AI at every stage.',
     modules: MODULES,
+    links: DOWNLOADS,
+  },
+  {
+    slug: 'ai-agents-explained-for-students',
+    title: 'AI Agents Explained for Students',
+    tagline: 'Find out how AI agents work, then build, test and improve one of your own. No code.',
+    motto: 'The agent takes the steps. You set the direction.',
+    size: '30 lessons and 5 quizzes in 5 modules',
+    runtime: 'about two and a half hours',
+    schedule: AGENTS_SCHEDULE,
+    channelName: 'The Bearded AI Guy',
+    channelUrl: 'https://www.youtube.com/@bearded-ai-guy',
+    playlistUrl: null,
+    trailerUrl: null,
+    resourcesUrl: 'https://github.com/cxbxmxcx/ai-agents-explained-course',
+    poster: '/courses/course-poster-agents.jpg',
+    bookSlug: 'ai-agents-in-action-second-edition',
+    bookNote: 'New to agents, or not a programmer? AI Agents Explained for Students covers the ideas without code. In about two and a half hours of short lessons, you build, test and improve an agent of your own.',
+    modules: AGENTS_MODULES,
+    links: AGENTS_LINKS,
   },
 ]
 

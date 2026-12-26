@@ -15,7 +15,8 @@ export default defineConfig({
     // Likewise fixed at build time: course lessons count as released once this
     // timestamp passes 16:00 UTC on their release day, so the prerendered HTML
     // and hydration agree. deploy.yml rebuilds daily just after that hour.
-    __BUILD_TIME__: JSON.stringify(new Date().toISOString()),
+    // BUILD_TIME previews the site as a later day would build it.
+    __BUILD_TIME__: JSON.stringify(process.env.BUILD_TIME ?? new Date().toISOString()),
   },
   server: {
     port: 3000,

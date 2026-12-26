@@ -1,7 +1,8 @@
 import { Link } from 'react-router'
-import { filmCourse, coursePath, traveler } from '@/data/filmmaking'
+import { filmCourse, filmView, coursePath, traveler } from '@/data/filmmaking'
 import { lessonCount } from '@/data/courses'
 import { responsiveImage, loadingProps } from '@/lib/images'
+import AgentsFeature from '@/components/film/AgentsFeature'
 import { CourseStart, PlayIcon } from '@/components/film/CourseLinks'
 
 export default function Courses() {
@@ -12,7 +13,7 @@ export default function Courses() {
         <h2>Learn AI <em>Filmmaking.</em></h2>
         <p>How much story can you tell in three shots? Cut your first scene to music, then direct a 45–60 second film of your own.</p>
         <div className="catalog-links">
-          <CourseStart />
+          <CourseStart view={filmView} />
           <Link className="text-link" to="/courses/">Explore the course <span aria-hidden="true">→</span></Link>
         </div>
       </div>
@@ -24,5 +25,6 @@ export default function Courses() {
         </span>
       </a>
     </div>
+    <div className="container-x course-feature" data-reveal="up"><AgentsFeature /></div>
   </section>
 }

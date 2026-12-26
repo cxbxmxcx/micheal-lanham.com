@@ -1,5 +1,5 @@
 import { BOOKS } from '@/data/books'
-import { COURSES, lessonCount } from '@/data/courses'
+import { COURSES } from '@/data/courses'
 import { SERVICES } from '@/data/services'
 import { DEMOS } from '@/data/demos'
 import { TOOL_DESK } from '@/data/tool-desk'
@@ -20,12 +20,12 @@ export function getMetadata(path: string) {
   if (normalized === '/books/') { title = 'Books on AI, machine learning & games'; description = 'Find your next book by topic: AI agents, machine learning, generative AI, games, and augmented reality.' }
   else if (normalized === '/research/') { title = 'Research & ideas for learning agents'; description = 'Test four ideas about learning agents in the site guide. Compare recommendations, change its tools and check the results on questions held out of training.' }
   else if (normalized === '/films/') { title = 'AI films, music videos & short series'; description = 'Preview Micheal Lanham’s music videos Running, Riding and Rolling, and short series including Alice Chase and Treasure Island Hijinx. Rising is in production.' }
-  else if (normalized === '/courses/') { title = 'Free video courses'; description = 'Free video courses on YouTube, starting with Learn AI Filmmaking: make one short film of your own with AI at every stage.' }
+  else if (normalized === '/courses/') { title = 'Free video courses'; description = 'Free video courses on YouTube: make a short film of your own with AI at every stage, or learn how AI agents work and build one without code.' }
   else if (normalized === '/work/') { title = 'AI agent architecture reviews & workshops'; description = 'Work with Micheal Lanham on agent architecture reviews and practical team training, scoped around your system and learning goals.' }
   else if (normalized === '/demos/') { title = 'Interactive AI demos'; description = 'Learn by doing with The Selection Engine, The Instinct Engine, The Difference Engine, and three neural-network teaching games.' }
   else if (normalized.startsWith('/books/')) { const book = BOOKS.find(item => normalized === `/books/${item.slug}/`); if (book) { title = book.title.length > 48 ? book.title.split(' — ')[0] : book.title; description = fit(`${book.title} by Micheal Lanham.`, book.audience) } }
   else if (normalized === TOOL_DESK.path) { title = 'Tool Desk — Learn AI Filmmaking'; description = 'Current tools and prices for the free Learn AI Filmmaking video course: Runway plans and model rates, DaVinci Resolve, and what a short film costs.' }
-  else if (normalized.startsWith('/courses/')) { const course = COURSES.find(item => normalized === `/courses/${item.slug}/`); if (course) { title = `${course.title} video course`; description = fit('A free video course on YouTube by Micheal Lanham.', course.tagline, `${lessonCount(course)} videos over 12 modules.`) } }
+  else if (normalized.startsWith('/courses/')) { const course = COURSES.find(item => normalized === `/courses/${item.slug}/`); if (course) { title = `${course.title} video course`; description = fit('A free video course on YouTube by Micheal Lanham.', course.tagline, `${course.size[0].toUpperCase()}${course.size.slice(1)}.`) } }
   else if (normalized.startsWith('/work/')) { const service = SERVICES.find(item => normalized === `/work/${item.slug}/`); if (service) { title = service.title; description = service.summary } }
   else if (normalized.startsWith('/demos/')) { const demo = DEMOS.find(item => normalized === `/demos/${item.slug}/`); if (demo) { title = demo.title; description = fit(demo.description, demo.outcome, 'An interactive demo by Micheal Lanham.') } }
   const noindex = !PAGE_PATHS.includes(normalized)

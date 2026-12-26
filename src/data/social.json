@@ -84,6 +84,11 @@
     "alt": "Learn AI Filmmaking, a free video course by Micheal Lanham, with its poster (key art made with AI)",
     "sha1": "374f67750d80e611c0675c955108e25a924a8dc4"
   },
+  "/courses/ai-agents-explained-for-students/": {
+    "image": "/social/course-ai-agents-explained-for-students.jpg",
+    "alt": "AI Agents Explained for Students, a free video course by Micheal Lanham, with its poster (key art made with AI)",
+    "sha1": "41ee4623c2ccdb8234c1f3a7b8048a4be997386c"
+  },
   "/demos/selection-engine/": {
     "image": "/social/demo-selection-engine.jpg",
     "alt": "The Selection Engine, an interactive demo by Micheal Lanham",

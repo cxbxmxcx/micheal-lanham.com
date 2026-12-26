@@ -1,19 +1,18 @@
-import { COURSES, isReleased, lessonLinks, type CourseModule } from './courses'
+import { COURSES, type CourseModule } from './courses'
+import { courseView } from './courseView'
+import { filmExercises } from './filmExercises'
 
 export const filmCourse = COURSES[0]
-export const coursePath = '/courses/' + filmCourse.slug + '/'
-export const moduleId = (module: CourseModule) => module.code === 'M3' ? 'shot-design' : 'module-' + module.code.slice(1)
-export const lessonPath = (code: string) => coursePath + '#lesson-' + code
-
-// Reuse the same build-time check as the guide, even for a shared lesson link.
-export const filmLessons = filmCourse.modules.flatMap(module => module.lessons.map(lesson => ({
-  ...lesson, module, links: isReleased(lesson) ? lessonLinks(lesson) : {},
-})))
-export type FilmLesson = typeof filmLessons[number]
-export const playable = filmLessons.filter(lesson => lesson.links.youtube)
-export const latest = playable.at(-1)
-export const upcoming = filmLessons.find(lesson => !isReleased(lesson))
-export const orientation = playable.find(lesson => lesson.code === '0.2')
+export const filmView = courseView(filmCourse, {
+  moduleId: module => module.code === 'M3' ? 'shot-design' : 'module-' + module.code.slice(1),
+  art: moduleArt,
+  about: lesson => filmExercises[lesson.code] ?? lesson.module.outcome,
+  shelf: { id: 'films', label: 'Film chapters' },
+  downloads: 'Videos, captions and templates download here, from the lesson’s public Google Drive folder.',
+  beforeRelease: 'Watch and download links appear on release day.',
+})
+export const { path: coursePath, lessons: filmLessons, moduleId, lessonPath } = filmView
+export const orientation = filmView.playable.find(lesson => lesson.code === '0.2')
 
 // Chapter offsets from the English captions for lesson 0.2, rounded down.
 // https://github.com/cxbxmxcx/learn-ai-filmmaking-course/tree/main/lessons/m00-02-what-each-film-will-teach-you
@@ -48,7 +47,7 @@ export const films = [
   },
 ]
 export const traveler = films[6]
-export function moduleArt(module: CourseModule) {
+function moduleArt(module: CourseModule) {
   const subjects: Record<string,number> = { M0:6, M4:0, M6:3, M7:3, M10:0 }
   return films.find(film => film.module === module) ?? films[subjects[module.code]] ?? traveler
 }

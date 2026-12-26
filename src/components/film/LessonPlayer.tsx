@@ -1,18 +1,18 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
-import { filmLessons, lessonPath, moduleArt, moduleId, playable, type FilmLesson } from '@/data/filmmaking'
-import { filmExercises } from '@/data/filmExercises'
+import { lessonName, type CourseView, type ViewLesson } from '@/data/courseView'
 import { loadingProps, responsiveImage } from '@/lib/images'
-import { useFilmProgress } from '@/lib/useFilmProgress'
+import { useCourseProgress } from '@/lib/useCourseProgress'
 import { PlayIcon } from './CourseLinks'
 
-export function CourseProgress() {
-  const { completed, temporary, reset } = useFilmProgress()
+export function CourseProgress({ view }: { view: CourseView }) {
+  const { completed, temporary, reset } = useCourseProgress(view)
+  const total = view.lessons.length
   const [confirm, setConfirm] = useState(false)
   return <div className="course-progress">
     <div>
-      <span role="status">{completed.length} of {filmLessons.length} complete</span>
-      <progress max={filmLessons.length} value={completed.length} aria-label="Course progress" />
+      <span role="status">{completed.length} of {total} complete</span>
+      <progress max={total} value={completed.length} aria-label="Course progress" />
     </div>
     <small>{temporary ? 'Saved in this tab only' : 'On this device'}</small>
     {completed.length>0 && (confirm ? <>
@@ -22,11 +22,12 @@ export function CourseProgress() {
   </div>
 }
 
-function Screen({lesson}: {lesson: FilmLesson}) {
+function Screen({view,lesson}: {view: CourseView; lesson: ViewLesson}) {
   const [playing,setPlaying] = useState(false)
-  const image = moduleArt(lesson.module)
+  const image = view.art(lesson.module)
   const id = lesson.links.youtube && new URL(lesson.links.youtube).searchParams.get('v')
-  const title = 'Play lesson ' + lesson.code + ' · ' + lesson.title
+  const name = lessonName(lesson)
+  const title = 'Play ' + (name === lesson.title ? name : name + ' · ' + lesson.title)
   return <div className="lesson-screen">
     {id && playing ?
       <iframe title={title} src={'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1&rel=0'}
@@ -41,22 +42,24 @@ function Screen({lesson}: {lesson: FilmLesson}) {
   </div>
 }
 
-interface PlayerProps { lesson:FilmLesson; onToggle:()=>void; complete:boolean }
+interface PlayerProps { view:CourseView; lesson:ViewLesson; onToggle:()=>void; complete:boolean }
 
-export default function LessonPlayer({lesson, onToggle, complete}:PlayerProps) {
+export default function LessonPlayer({view, lesson, onToggle, complete}:PlayerProps) {
+  const { playable, lessonPath, moduleId } = view
   const index = playable.indexOf(lesson)
   const previous = playable[index-1]
   const next = playable[index+1]
   const { module, links } = lesson
   return <div className="course-player" id={'lesson-'+lesson.code} tabIndex={-1}>
-    <Screen key={lesson.code} lesson={lesson} />
+    <Screen key={lesson.code} view={view} lesson={lesson} />
     <div className="player-copy">
-      <p className="hx-tag">Lesson {lesson.code} · {module.title}</p>
+      <p className="hx-tag">{lessonName(lesson) === lesson.title ? 'Quiz' : 'Lesson '+lesson.code} · {module.title}</p>
       <h2>{lesson.title}</h2>
-      <p>{filmExercises[lesson.code] ?? module.outcome}</p>
+      <p>{view.about(lesson)}</p>
       <div className="player-resources">
         <a className="text-link" href={links.youtube}>Watch on YouTube <span aria-hidden="true">↗</span></a>
-        {links.drive && <a className="text-link" href={links.drive} target="_blank" rel="noopener noreferrer">Lesson files <span aria-hidden="true">↗</span></a>}
+        {links.files && <a className="text-link" href={links.files}>Lesson files <span aria-hidden="true">↗</span></a>}
+        {links.drive && <a className="text-link" href={links.drive} target="_blank" rel="noopener noreferrer">{links.files ? 'Download the video' : 'Lesson files'} <span aria-hidden="true">↗</span></a>}
       </div>
       <div className="player-steps">
         <button className="btn-primary film-interactive" aria-pressed={complete} onClick={onToggle}>
@@ -68,7 +71,7 @@ export default function LessonPlayer({lesson, onToggle, complete}:PlayerProps) {
       <div className="player-navigation">
         {previous && <Link to={lessonPath(previous.code)} aria-label="Previous lesson"><span aria-hidden="true">←</span> Previous</Link>}
         <Link to="#modules">All lessons <span aria-hidden="true">↓</span></Link>
-        <Link to="#films">Film chapters <span aria-hidden="true">↓</span></Link>
+        <Link to={'#'+view.shelf.id}>{view.shelf.label} <span aria-hidden="true">↓</span></Link>
       </div>
     </div>
   </div>

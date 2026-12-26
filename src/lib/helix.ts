@@ -18,8 +18,8 @@ export type Answer = Reply & { route: Prediction; reason: string; question: stri
 const books: Resource[] = BOOKS.map(book => ({ path: '/books/' + book.slug + '/', title: book.title, detail: book.audience, bookSlug: book.slug }))
 const demos: Resource[] = DEMOS.map(demo => ({ path: '/demos/' + demo.slug + '/', title: demo.title, detail: demo.outcome, bookSlug: demo.bookSlug }))
 const work: Resource[] = SERVICES.map(service => ({ path: '/work/' + service.slug + '/', title: service.title, detail: service.audience }))
-const course = { path: '/courses/' + COURSES[0].slug + '/', title: COURSES[0].title, detail: COURSES[0].tagline, bookSlug: COURSES[0].bookSlug }
-const library: Resource[] = [...books, ...demos, ...work, course]
+const [course, agentsCourse] = COURSES.map(item => ({ path: '/courses/' + item.slug + '/', title: item.title, detail: item.tagline, bookSlug: item.bookSlug }))
+const library: Resource[] = [...books, ...demos, ...work, course, agentsCourse]
 const book = (slug: string) => books.find(b => b.bookSlug === slug)!
 const catalogue = { title: 'Browse the books', path: '/books/' }
 const newest = PUBLISHED_BOOKS.reduce((a,b) => Number(b.year) > Number(a.year) ? b : a)
@@ -45,6 +45,7 @@ export function pageResource(path: string) {
 export function suggestions(path: string, idea?: Idea) {
   if (path.startsWith('/films')) return ['Which music videos can I watch?', 'Which series can I preview?', 'What’s in production?', 'How do I make my own short film?']
   if (idea) return ['Explain this view', 'How do these ideas fit together?', 'Where can I learn more?', 'Which book should I start with?']
+  if (path.startsWith(agentsCourse.path)) return ['Which lessons are live?', 'Where can I download the files?', 'Which book goes with the course?', 'How do agents learn?']
   if (path.startsWith('/courses')) return ['Which lessons are live?', 'Where can I download the files?', 'Which film teaches sound?', 'Which book goes with the course?']
   if (pageResource(path)) return ['Who is this for?', 'What should I try next?', 'Show me the four ideas']
   if (path.startsWith('/demos')) return ['What can I play on my phone?', 'How do agents learn?', 'Show me the four ideas']
@@ -75,7 +76,7 @@ function respond(route: Prediction, current?: Resource, number?: string): Reply 
     case 'newestBook': return {text:'The latest published book is '+newest.title+' ('+newest.year+'). Self-Improving Agents is available in early access.',links:[book(newest.slug),improving,catalogue]}
     case 'pythonGame': return {text:'Start with a small game in Python. In this book, you’ll use ChatGPT to help build and refine it.',links:[book('python-game-development-chatgpt'),{title:'Game development books',path:'/books/?topic=Games%20%26%20AR'}]}
     case 'evaluate': return {text:'Save a few tasks your agent gets wrong and some it already gets right. Try the change on a fresh set of tasks. Which errors went away, and did any new ones appear?',links:[improving,demos[0],{title:'See how this guide is tested',path:'/research/#evidence'}]}
-    case 'agent': return {text:'An AI agent works toward a goal by choosing actions, using tools and checking the result. The harness determines which tools it can use and what it sees next.',links:[concept(IDEAS[1]),first]}
+    case 'agent': return {text:'An AI agent works toward a goal by choosing actions, using tools and checking the result. The harness determines which tools it can use and what it sees next.',links:[concept(IDEAS[1]),first,agentsCourse]}
     case 'path': return {text:'Build a first agent in Python, then try measuring a change in The Selection Engine. Use Self-Improving Agents to explore memory and adaptation.',links:[first,demos[0],improving]}
     case 'ideas': return {text:'Where did a skill come from? What makes it usable? When should an agent reconsider it? How do we tell if a change helped? Try the four models to follow each question.',links:[lab,research]}
     case 'research': return {text:'The guide can remember a different choice for the same question until you reload. To improve it for everyone, we test new examples against a separate set of questions. You can run that experiment here.',links:[research,{title:'Inspect the evaluation',path:'/research/#evidence'}]}
@@ -83,7 +84,7 @@ function respond(route: Prediction, current?: Resource, number?: string): Reply 
     case 'mobile': return {text:'These games run on a phone, tablet or desktop. Open a game on its own page for the most room.',links:demos.filter((_,j)=>DEMOS[j].kind==='Browser')}
     case 'movie': return {text:'Follow the free Learn AI Filmmaking lessons to make a short film, from your first idea to the premiere. The course page links to released lessons and files.',links:[course,{title:'Shot design lessons',path:course.path+'#shot-design'}]}
     case 'filmBook': return {text:'The free course accompanies Learn AI Filmmaking. The book is in development with BPB.',links:[book(course.bookSlug),course]}
-    case 'latest': case 'files': return lessonAnswer(route.intent,number)
+    case 'latest': case 'files': return lessonAnswer(route.intent,number,current?.path)
     case 'filmCost': return {text:'The lessons are free. Your cost depends on the tools and how many shots you generate. The Tool Desk lists dated price checks and a short film budget.',links:[{title:'Tool Desk',path:TOOL_DESK.path},course]}
     case 'hiring': return {text:'For help with an existing system, start with an architecture review. For hands-on practice with your team, explore a workshop. Fees depend on scope.',links:[...work,contact]}
     case 'review': case 'workshop': {
@@ -134,9 +135,9 @@ export async function answerQuestion(question: string, {path, idea, step = 0, pr
   const follow = prior?.lesson && (download || /\b(watch|play|that one|the video|its link)\b/.test(q)) && !/\b(newest|latest|today)\b/.test(q)
   if ((code && (/lesson|watch|module|video|class|course/.test(q) || download || path.startsWith('/courses') || !!prior?.lesson)) || follow) {
     const kind = download ? 'files' : 'latest'
-    return tool(lessonAnswer(kind, code ?? prior?.lesson),reasons.course,kind)
+    return tool(lessonAnswer(kind, code ?? prior?.lesson, path),reasons.course,kind)
   }
-  if (path.startsWith('/courses') && !download && !/\b(cost|price|book|latest|tools?)\b/.test(q)) {
+  if (path.startsWith('/courses') && !path.startsWith(agentsCourse.path) && !download && !/\b(cost|price|book|latest|tools?)\b/.test(q)) {
     const film = filmAnswer(q)
     if (film) return tool(film, 'I matched the film or technique to its chapter in lesson 0.2 and the course syllabus.', 'movie')
   }

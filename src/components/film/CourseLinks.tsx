@@ -1,7 +1,6 @@
 import { Link } from 'react-router'
-import { coursePath, filmCourse, latest, lessonPath, moduleArt, playable, upcoming } from '@/data/filmmaking'
-import { lessonCount } from '@/data/courses'
-import { useFilmProgress } from '@/lib/useFilmProgress'
+import type { CourseView } from '@/data/courseView'
+import { useCourseProgress } from '@/lib/useCourseProgress'
 import { loadingProps, responsiveImage } from '@/lib/images'
 
 export function PlayIcon() {
@@ -10,19 +9,20 @@ export function PlayIcon() {
   </svg>
 }
 
-export function CourseStart() {
-  const { completed, resume, caughtUp } = useFilmProgress()
-  if (!resume) return <Link className="btn-primary" to={coursePath+'#modules'}>See the schedule</Link>
+export function CourseStart({ view }: { view: CourseView }) {
+  const { completed, resume, caughtUp } = useCourseProgress(view)
+  if (!resume) return <Link className="btn-primary" to={view.path+'#modules'}>See the schedule</Link>
   const action = caughtUp ? 'Review' : completed.length ? 'Continue' : 'Start'
-  return <Link className="btn-primary" to={lessonPath(resume.code)}>
+  return <Link className="btn-primary" to={view.lessonPath(resume.code)}>
     <PlayIcon />{action} lesson {resume.code}
   </Link>
 }
 
-export function ReleaseStrip() {
-  const image = latest && moduleArt(latest.module)
+export function ReleaseStrip({ view }: { view: CourseView }) {
+  const { latest, upcoming, path } = view
+  const image = latest && view.art(latest.module)
   return <div className="release-strip">
-    {latest && image && <Link className="release-current" to={lessonPath(latest.code)}>
+    {latest && image && <Link className="release-current" to={view.lessonPath(latest.code)}>
       <img {...responsiveImage(image.image,'116px')} {...loadingProps('lazy')} alt="" />
       <span><small className="hx-tag">Latest lesson · {latest.code}</small>
         <strong>{latest.title} <span aria-hidden="true">→</span></strong></span>
@@ -31,8 +31,8 @@ export function ReleaseStrip() {
       <small className="hx-tag">{upcoming ? 'Coming '+upcoming.date : 'Full course'}</small>
       <p>{upcoming ? upcoming.title : 'All lessons released'}</p>
     </div>
-    <Link className="release-total" to={coursePath+'#modules'}>
-      <span>{playable.length} of {lessonCount(filmCourse)} available</span>
+    <Link className="release-total" to={path+'#modules'}>
+      <span>{view.playable.length} of {view.lessons.length} available</span>
       <strong>Browse lessons <span aria-hidden="true">→</span></strong>
     </Link>
   </div>

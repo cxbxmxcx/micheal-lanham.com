@@ -161,6 +161,38 @@
 .film-resources p:not(.hx-tag) { font-size:1.03rem; margin-block:.9rem; }
 .resource-links { display:grid; line-height:1.4; }
 .resource-links .text-link { justify-self:start; text-align:left; }
+
+/* Two courses: the list, and the agents course’s own sections. */
+.course-switch { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.75rem; padding-top:clamp(16px,1.6vw,24px); }
+.course-switch a { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:.15rem 1rem; padding:.8rem 1rem; border:1px solid #2b464c; border-radius:10px; background:#071b21; color:var(--hx-paper); font-size:clamp(.98rem,1.15vw,1.12rem); font-weight:500; line-height:1.35; }
+.course-switch a:hover { border-color:var(--hx-cyan); color:var(--hx-cyan); }
+.course-switch span { color:var(--hx-cyan); font:500 .8rem/1.5 var(--hx-mono); }
+.course-feature { display:grid; grid-template-columns:minmax(0,53fr) minmax(0,42fr); gap:5%; align-items:center; }
+.film-home .container-x.course-feature { grid-template-columns:minmax(0,53fr) minmax(0,42fr); margin-top:clamp(44px,5.4vw,84px); }
+.film-library .course-feature { padding-block:clamp(36px,4.2vw,64px); border-bottom:1px solid var(--hx-line); }
+.course-feature h2 { font-size:clamp(2.1rem,3.6vw,3.5rem); line-height:1.04; margin:.35em 0 .45em; }
+.course-feature h2 em { color:var(--hx-gold); font:italic 400 1.1em/.98 'Times New Roman',serif; }
+.course-feature .catalog-links { margin-top:1.4rem; }
+.agent-parts { position:relative; aspect-ratio:4/3; margin-top:1rem; border-radius:12px; overflow:hidden; background:#cfd6cc; border:1px solid #517277; }
+.agent-parts img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .35s; }
+.agent-parts img[data-shown=true] { opacity:1; }
+.shot-practice > h2 { font-size:clamp(1.54rem,2vw,2rem); margin-top:.38em; }
+.shot-practice > .hx-toggle { margin-block:1.1rem .75rem; }
+.shot-practice > .hx-explanation { font-size:1rem; min-height:4.7em; }
+.film-shelf > h2 { margin-top:.4em; }
+.module-cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(1.6rem,2.4vw,2.4rem) clamp(1rem,1.8vw,1.8rem); }
+.module-cards li { display:flex; flex-direction:column; min-width:0; }
+.module-cards img { width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; border-radius:8px; }
+.module-cards .film-label { margin-top:.9rem; }
+.module-cards h3 { font-size:clamp(1.2rem,1.55vw,1.6rem); margin:.3em 0 .4em; }
+.module-cards p:not(.film-label) { color:var(--muted); line-height:1.5; }
+.module-cards p.module-gain { color:var(--hx-gold); font-weight:500; margin:.35rem 0 .4rem; }
+.module-cards .text-link { margin-top:auto; align-self:flex-start; }
+.film-page .course-outcomes { padding-bottom:clamp(42px,5vw,74px); }
+.course-outcomes ul { display:grid; gap:.7rem; margin-top:1rem; }
+.course-outcomes li { position:relative; padding-left:1.7rem; color:#e0ece9; line-height:1.5; font-size:clamp(1rem,1.2vw,1.16rem); }
+.course-outcomes li::before { content:''; position:absolute; left:.15rem; top:.5em; width:.5rem; height:.5rem; border-radius:50%; background:var(--hx-gold); }
+
 @media (max-width:1150px) {
 
   .course-workspace { grid-template-columns:minmax(0,58fr) minmax(0,39fr); gap:3%; }
@@ -209,10 +241,13 @@
   .player-navigation { margin-top:.15rem; }
   .lesson-search { flex-basis:auto; }
   .shot-practice { width:100%; max-width:560px; margin:auto; }
+  .shot-practice > .hx-explanation { min-height:0; }
   .film-home .btn-primary { padding-inline:.8rem; }
 }
 @media (max-width:760px) {
-  .film-home .container-x, .film-essentials { grid-template-columns:100%; gap:1.4rem; }
+  .film-home .container-x, .film-essentials, .course-feature, .film-home .container-x.course-feature { grid-template-columns:100%; gap:1.4rem; }
+  .course-switch { grid-template-columns:100%; gap:.5rem; }
+  .module-cards { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .film-home h2 { font-size:clamp(2.1rem,8.9vw,3.7rem); text-wrap:initial; }
   .film-library .catalog-compare { margin:0; padding:0; border:0; }
   .film-library .catalog-compare .hx-toggle { margin-top:.9rem; }
@@ -232,6 +267,7 @@
 }
 @media (max-width:600px) {
   .film-showcase li { flex-basis:100%; }
+  .module-cards { grid-template-columns:100%; }
   .film-resources { grid-template-columns:minmax(0,1fr); gap:2.15rem; }
   .film-resources .onesheet { grid-row:auto; order:1; margin:auto; max-width:252px; }
   .film-page .catalog-pager button { width:40px; height:40px; }
