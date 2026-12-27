@@ -270,7 +270,8 @@ export const COURSES: Course[] = [
     schedule: AGENTS_SCHEDULE,
     channelName: 'The Bearded AI Guy',
     channelUrl: 'https://www.youtube.com/@bearded-ai-guy',
-    playlistUrl: null,
+    // Lessons 0.1 and 0.2 go public then; before that the playlist has nothing to play.
+    playlistUrl: liveFrom('2027-01-01T16:00:00Z', 'https://www.youtube.com/playlist?list=PLAkneQiW2kE8'),
     trailerUrl: null,
     resourcesUrl: 'https://github.com/cxbxmxcx/ai-agents-explained-course',
     poster: '/courses/course-poster-agents.jpg',
