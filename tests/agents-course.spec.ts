@@ -52,13 +52,25 @@ test('video links are added in course order, without a gap', () => {
   expect(added.lastIndexOf(true)).toBeLessThan(added.includes(false) ? added.indexOf(false) : 35)
 })
 
+test('the videos play here and on YouTube, and none is offered as a download', async ({ page }) => {
+  // Checked in the data too: a link that waits for its release day isn’t on the page yet.
+  const links = JSON.parse(readFileSync('src/data/agents-course-links.json', 'utf8')) as Record<string, Record<string, string>>
+  for (const [code, link] of Object.entries(links)) {
+    expect(Object.keys(link).filter(key => key !== 'youtube'), code).toEqual(['files'])
+    expect(link.files.startsWith(repo), code).toBe(true)
+  }
+  await page.goto(path)
+  await expect(page.locator('.course-player')).toBeVisible()
+  await expect(page.locator('main a[href*="drive.google.com"]')).toHaveCount(0)
+  await expect(page.locator('main').getByRole('link', { name: /download/i })).toHaveCount(0)
+})
+
 test('the page opens on the start date, then on the player once a lesson is out', async ({ page }) => {
   await page.goto(path)
   const opening = page.locator('.course-player')
   await expect(opening).toHaveCount(1)
   if (await page.locator('.lesson-list a.lesson-name').count()) {
     await expect(opening.getByRole('link', { name: 'Lesson files' })).toHaveAttribute('href', new RegExp('^' + repo))
-    await expect(opening.getByRole('link', { name: 'Download the video' })).toHaveAttribute('href', /drive\.google\.com/)
     await expect(page.locator('.course-progress')).toContainText('0 of 35')
   } else {
     await expect(opening).toContainText('Starts Friday 1 January 2027')
@@ -101,7 +113,7 @@ test('search finds lessons and quizzes, and a module card opens its lessons', as
   await expect(page.locator('#module-3')).toContainText('Context: what your agent can see right now')
 })
 
-test('a shared link to a scheduled lesson gives its date, without the video or the Drive folder', async ({ page }) => {
+test('a shared link to a scheduled lesson gives its date, without the video', async ({ page }) => {
   await page.goto(path + '#lesson-5.4')
   if (await page.getByRole('link', { name: 'Watch lesson 5.4 on YouTube' }).count()) {
     await expect(page.locator('.course-player')).toContainText('Finish your agent')

@@ -38,7 +38,7 @@ export function lessonAnswer(kind: 'files' | 'latest', number?: string, page = '
   const common = { lesson: lesson.code, links: [syllabus] }
   const { files: folder, drive, youtube } = lessonLinks(course, lesson)
   const files = folder ? [{ title: 'Files for ' + lesson.code, path: folder }] : drive ? [{ title: 'Download files for ' + lesson.code, path: drive }] : []
-  // A lesson’s video and Drive folder wait for its release day, as on the course page.
+  // A lesson’s video waits for its release day, and so does a Drive folder, as on the course page.
   if (!isReleased(lesson)) return folder ? { ...common, text: name + ' is scheduled for ' + lesson.date + '. Its files are open now.', links: [...files, syllabus] }
     : { ...common, text: name + ' is scheduled for ' + lesson.date + '. Check back after the release for the video and files.' }
   const video = youtube ? [{ title: 'Watch lesson ' + lesson.code, path: youtube }] : []

@@ -10,19 +10,19 @@ export interface CourseLesson {
   date: string
 }
 
-/** A released lesson's links: its public Google Drive folder (the video,
- * captions and files) and, when it exists, the lesson on YouTube. The lesson's
- * folder on GitHub has no video in it, so it can open before release day. */
+/** A released lesson's links: its files and, when it exists, the lesson on
+ * YouTube. A folder on GitHub (`files`) has no video in it, so it can open before
+ * release day. A Google Drive folder (`drive`) holds the video too, so only Learn
+ * AI Filmmaking has them: the agents course doesn't offer its videos for download. */
 export interface LessonLinks {
   files?: string
   drive?: string
   youtube?: string
 }
 
-// Each course's links file maps lesson code → the lesson's public Drive
-// folder URL, either directly ("0.1": "https://drive.google.com/drive/folders/…")
-// or as { "files": …, "drive": …, "youtube": … }. It is filled in as lessons are
-// released; a lesson without an entry shows no links.
+// Each course's links file maps lesson code → { "files": …, "youtube": … }, or
+// { "drive": …, "youtube": … } for a public Drive folder, or just that folder's URL.
+// It is filled in as lessons are released; a lesson without an entry shows no links.
 export function lessonLinks(course: Course, lesson: CourseLesson): LessonLinks {
   const entry = course.links[lesson.code]
   if (!entry) return {}
