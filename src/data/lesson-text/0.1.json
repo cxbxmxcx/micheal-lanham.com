@@ -1,0 +1,126 @@
+{
+  "steps": {
+    "title": "The stages of the course",
+    "items": [
+      {
+        "title": "Your first film",
+        "text": "Three shots, cut to music, within your first hour. It won’t be good yet. It will be yours.",
+        "lesson": "1.0"
+      },
+      {
+        "title": "Story",
+        "text": "A logline and a one-page script, with AI as your writing partner and your toughest reader.",
+        "lesson": "2.0"
+      },
+      {
+        "title": "Shot design",
+        "text": "Framing, movement and light. The language of film turns out to be the language of prompts.",
+        "lesson": "3.0"
+      },
+      {
+        "title": "The editor",
+        "text": "DaVinci Resolve’s edit page, first by hand and then with an AI assistant.",
+        "lesson": "4.0"
+      },
+      {
+        "title": "Boards",
+        "text": "A shot list, drawn and timed out, before you’ve paid for a single second of video.",
+        "lesson": "5.0"
+      },
+      {
+        "title": "The shoot",
+        "text": "Boards become moving pictures, on a budget. You’ll see our failures as well as our keepers.",
+        "lesson": "6.0"
+      },
+      {
+        "title": "The cut",
+        "text": "Shots become a film. An assistant in Resolve logs the clips, builds the timeline and takes your notes.",
+        "lesson": "7.0"
+      },
+      {
+        "title": "Sound, effects and colour",
+        "text": "Sound to suit your budget, effects that hold up, and a finish like a film’s.",
+        "lesson": "8.0"
+      },
+      {
+        "title": "The screen",
+        "text": "Package your film, release it honestly and premiere it.",
+        "lesson": "11.0"
+      }
+    ]
+  },
+  "notes": {
+    "title": "What you need",
+    "items": [
+      "A computer, an AI assistant and DaVinci Resolve, which has a free version.",
+      "Generation credits, from about $25 on the budget path to about $170 on the standard one. The Tool Desk page has the current prices.",
+      "Resolve Studio, the paid version, is optional. It lets an AI assistant edit and grade inside Resolve.",
+      "About seven hours of video in all, one lesson a day."
+    ]
+  },
+  "chapters": [
+    {
+      "seconds": 0,
+      "title": "Six films, none shot with a camera",
+      "text": [
+        "A pirate ship firing out of the fog. A search line in a birch forest at night. A clay dinosaur eating the class globe. A getaway car in the air between two floors of a car park. None of these were shot with a camera. All of them began the way yours will: with one person, one idea, and a lot of decisions.",
+        "By the end of this course, you’ll have written, directed and finished your own short film, from first idea to premiere. With AI at every stage, and you in charge of all of it."
+      ]
+    },
+    {
+      "seconds": 34,
+      "title": "Who it’s for and what you need",
+      "text": [
+        "This course is for creative people with stories to tell. Filmmakers, editors, artists, writers, anyone who makes video. You don’t need to code, and you don’t need film school. Here’s what you will need. A computer. An AI assistant. And DaVinci Resolve, which has a free version. Generation credits run from about $25 on the budget path to about $170 on the standard one, and every example shows what it really cost.",
+        "Resolve Studio, the paid version, lets an AI assistant edit and grade inside Resolve. It’s optional. We’ll show you what it does, and you decide."
+      ]
+    },
+    {
+      "seconds": 69,
+      "title": "The course, and a first film in an hour",
+      "text": [
+        "Here’s the course. One film, made the way films are made: story, shots, the editor, boards, shoot, cut, sound, effects, colour, screen. And we start fast. Within your first hour, you’ll make a film. Three shots, cut to music. It won’t be good yet. It will be yours, and you’ll keep it, because at the very end you’ll put it next to the film you finish. Then we start again, properly."
+      ]
+    },
+    {
+      "seconds": 96,
+      "title": "Story, shot design and the editor",
+      "text": [
+        "Story. What makes a one-minute film a story instead of a mood reel. AI is your writing partner here, and your toughest reader. You’ll leave with a logline and a one-page script. Shot design. How to describe the picture in your head so a model can shoot it. Framing, movement, light. The language of film turns out to be the language of prompts.",
+        "You’ll leave with a look book and a character. The editor. Before you board anything, you learn DaVinci Resolve’s edit page: first by hand, then with an AI assistant making the cuts you name. You’ll leave with your first film, re-cut."
+      ]
+    },
+    {
+      "seconds": 131,
+      "title": "Boards, the shoot and the cut",
+      "text": [
+        "Boards. AI breaks your script into a shot list and draws it, and you time it out. By the end of that module, before you’ve paid for a single second of video, your film exists.",
+        "The shoot. Turning boards into moving pictures, directing each take, and doing it on a budget. Models get things wrong, and you’ll see our failures as well as our keepers, with what each one cost. The cut. This is where shots become a film. We’ll direct an AI assistant inside DaVinci Resolve. It logs the clips, it builds the timeline, it takes your notes."
+      ]
+    },
+    {
+      "seconds": 167,
+      "title": "Sound, effects, colour and release",
+      "text": [
+        "Sound. Half of what you see is what you hear. Depending on your budget, that’s sound generated with your video, or a simple voice-over. Then you have a first cut, and you screen it.",
+        "Effects. Why AI effects look fake, how to make one that doesn’t, and how to repair a near miss without paying for a new take. Colour. Why AI footage still looks like AI, and how to finish it like a film, with an assistant building the grade while you judge it. And the screen. You package your film, you release it honestly, and it premieres."
+      ]
+    },
+    {
+      "seconds": 202,
+      "title": "The six things you’ll be able to do",
+      "text": [
+        "So what will you actually be able to do? Six things. Turn an idea into a script. Design shots, and turn them into prompts and boards. Generate and direct those shots on a budget. Edit and build sound so the film plays. Create effects that hold up. Finish it, and release it honestly. Now look at what those have in common. AI can do the work in every one of them, and none of them comes out right unless someone knows what good looks like.",
+        "That’s why this is a craft course. Craft is how you give a good note, and it doesn’t go out of date. Tools do, fast. So tool versions and prices live on one page, the Tool Desk, on the course website, and we keep it current. Models make shots. You make the film."
+      ]
+    },
+    {
+      "seconds": 250,
+      "title": "How each module runs",
+      "text": [
+        "Here’s how each module runs. It opens on a real result from one of six example films: a pirate drama, a night-time horror, a deadpan android, a clay comedy, a car chase and a fantasy epic. You watch the step done on that film, with the cost on screen. Then you do it on yours. Every module ends with something you post: a script, an animatic, a rough cut.",
+        "Your own film will run 45 to 60 seconds. Long enough to tell a story, and short enough to finish. All told, it’s about seven hours of video, one lesson a day. Next, you’ll set up your studio. Then, within the hour, you’ll make your first film."
+      ]
+    }
+  ]
+}

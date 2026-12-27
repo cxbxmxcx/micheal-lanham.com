@@ -1,0 +1,126 @@
+{
+  "steps": {
+    "title": "The three rules",
+    "items": [
+      {
+        "title": "Write only what the camera sees",
+        "text": "We asked for a close-up and told it the story too. It drew every part of the story. If you mention it, expect to see it."
+      },
+      {
+        "title": "Same details, same words",
+        "text": "The model has never met your character, and every prompt starts from nothing. Paste in the same description each time, with only the details this shot can see."
+      },
+      {
+        "title": "Don’t rely on luck",
+        "text": "A retake is fine when a shot is nearly there. When takes keep coming back wrong, change the prompt."
+      }
+    ]
+  },
+  "prompts": [
+    {
+      "title": "The five-part prompt",
+      "intro": "Fill in the parts in square brackets. The look line comes last.",
+      "parts": [
+        "Camera: [framing, camera angle, point of view, and where each thing sits in the frame]",
+        "Subject: [who or what, described the same way, in the same words, every time]",
+        "Action: [the one moment this picture shows]",
+        "Setting: [where, and what is there]",
+        "Look: [your style words]. [your look line]",
+        "No text anywhere."
+      ]
+    },
+    {
+      "title": "Ask what the model would make up",
+      "intro": "Do this before you write a prompt from a line of your script.",
+      "parts": [
+        "From now on I’m writing every image prompt in five parts, in this order: camera, subject, action, setting, look. Here’s the next line of my script:",
+        "“[one line of your script]”",
+        "Suppose I pasted that line into an image model exactly as it is. Don’t rewrite it yet. Go through the five parts and tell me, for each one, what the model would have to make up. Then list anything in the line that a camera can’t show in one still picture."
+      ]
+    }
+  ],
+  "notes": {
+    "title": "What happened when we tried it",
+    "items": [
+      "We typed “it’s raining cats and dogs” on the deck of a pirate ship. It rained cats and dogs. We also got a captain, a crew and lanterns we never asked for.",
+      "We pasted in a line of our script that never says “dinosaur”. Three takes, three dogs.",
+      "Three shots that only said “a pet dinosaur” gave us three different dinosaurs. With one description pasted into each, they came back much closer.",
+      "Words got us the same dinosaur in three takes, with a long neck that ours doesn’t have. The character sheet does the rest."
+    ]
+  },
+  "chapters": [
+    {
+      "seconds": 0,
+      "title": "Raining cats and dogs, taken literally",
+      "text": [
+        "We typed one line into an image model: it’s raining cats and dogs, on the deck of a pirate ship. And it did. Now look at what else is here. A captain. A crew. Lanterns. We asked for none of them. What you say, a model takes literally. What you leave out, it makes up. This lesson gives you a prompt that leaves less out: five parts, and three rules."
+      ]
+    },
+    {
+      "seconds": 31,
+      "title": "Five parts in your first film’s prompt",
+      "text": [
+        "You’ve been writing most of it since your first film. Here’s our first prompt. Wide shot, slow push in: that’s the camera. A single patched grey sail: the subject. Emerging from thick fog: the action. On a flat calm sea at dawn: the setting. Cold blue dawn light: the look. Camera, subject, action, setting, look. The shape comes from Google’s guide to prompting its video model. We’ve shortened the names."
+      ]
+    },
+    {
+      "seconds": 66,
+      "title": "One prompt, built a part at a time",
+      "text": [
+        "Here’s what each part buys you. One prompt for our film, built a part at a time, with no reference pictures. Words only. Camera only: a wide shot, at a low angle, from a child’s seat. We got the seat, and the model made up the rest: an empty classroom. Add the subject: a round green dinosaur, as big as a bus. There he is. He’s outside, and it drew a bus.",
+        "Add the action: his head has just burst up through the ceiling. Now he’s indoors, in an empty room.",
+        "Add the setting: the class, the teacher, a half-eaten globe. All there. But it looks like computer animation, and our film is clay. Add the look: clay, and our look line. That’s our film. Every part you write is a decision you take back from the model."
+      ]
+    },
+    {
+      "seconds": 126,
+      "title": "Rule 1: write only what the camera sees",
+      "text": [
+        "Now three rules from the book. Rule one: write only what the camera sees. We asked for a close-up of the teacher, and told it the story too: her pupil, his dinosaur, the homework, ten children watching. It drew every one of them. That is not a close-up.",
+        "Here’s the close-up again, with only what’s in the frame: her face, her glasses, the blackboard behind her. If you mention it, expect to see it."
+      ]
+    },
+    {
+      "seconds": 159,
+      "title": "Rule 2: same details, same words",
+      "text": [
+        "Rule two: the same details, in the same words, every time. The model has never met Pickles. Every prompt starts from nothing. Here are three shots that only say: Pickles, a pet dinosaur. Three different dinosaurs. Here are the same three shots with one description pasted into each: round, green, five yellow spots along his spine, huge white eyes. Much closer, from words alone.",
+        "But look at the close-up. The description listed his toes and his tail, and the model fitted his whole body into the frame, toes and tail included. Both times. We took those words out, and both times we got his face. Rule one still applies: paste the details this shot can see."
+      ]
+    },
+    {
+      "seconds": 215,
+      "title": "Rule 3: don’t rely on luck",
+      "text": [
+        "Rule three: don’t rely on luck. Here’s a line of our script, pasted in as a prompt. Pickles eats the homework pile. Pop: he’s the size of a horse. Three takes. Three dogs.",
+        "The line never says dinosaur, so the model guessed, and it guessed the same way every time. A fourth take won’t fix that. A retake is fine when a shot is nearly there. When takes keep coming back wrong, change the prompt."
+      ]
+    },
+    {
+      "seconds": 248,
+      "title": "Ask what the model would make up",
+      "text": [
+        "So we went back to our chat, with a new kind of question. If we pasted this line as it is, what would the model have to make up?",
+        "It went through the five parts. Camera: everything. Subject: almost everything. Action: the order and the moment. Setting: the whole room. Look: the style, light and mood. Then it listed what one still can’t show: the eating, the pop, the sliding.",
+        "We answered in our own words: one moment, one framing, and a description of each character. It wrote the prompt in five labelled parts, with our descriptions in the subject, almost word for word. Three takes. One shot.",
+        "Look closely, though. He has a long neck, and our Pickles doesn’t. Words got us this far. The character sheet does the rest, in the next lesson."
+      ]
+    },
+    {
+      "seconds": 312,
+      "title": "Now write your three prompts",
+      "text": [
+        "Now yours. Take your three shots. For each one, paste the script line into your chat, and ask what a model would have to make up, and what one picture can’t show. Answer its list. Have it write the prompt in five labelled parts, with your look line last, and no text at the end. Use the same words for the same character in all three.",
+        "Then generate each prompt twice. If the two takes disagree about something that matters, write it into the prompt. Our request is in the resources."
+      ]
+    },
+    {
+      "seconds": 346,
+      "title": "Templates, and when you’re done",
+      "text": [
+        "Every prompt in this lesson is in your resources, as a template. Copy it, fill in the blanks for your film, and check it against ours.",
+        "You’re done when you have three prompts in five parts, and two takes of each that agree. Next, the character sheet: one face, from shot to shot."
+      ]
+    }
+  ]
+}

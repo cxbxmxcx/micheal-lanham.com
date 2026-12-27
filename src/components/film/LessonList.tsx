@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router'
 import { lessonName, lessonTag, type CourseView, type ViewLesson } from '@/data/courseView'
 import { usePageHash } from '@/lib/usePageHash'
+import { lessonPage } from '@/data/lessonPages'
 
 function match(lesson: ViewLesson, query: string) {
   const number = query.match(/^(?:lesson\s*)?(\d+\.(?:\d+|q))$/)
@@ -13,6 +14,7 @@ function match(lesson: ViewLesson, query: string) {
 function Entry({lesson,path,current,complete}: {lesson: ViewLesson; path:string; current:boolean; complete:boolean}) {
   const {code, title, date, links} = lesson
   const name = lessonName(lesson)
+  const page = lessonPage(lesson)
   return <li id={!current && links.youtube ? 'lesson-'+code : undefined} aria-current={current ? 'step' : undefined}>
     <span className="lesson-code">{lessonTag(lesson)}</span>
     {links.youtube ?
@@ -24,6 +26,7 @@ function Entry({lesson,path,current,complete}: {lesson: ViewLesson; path:string;
       {links.youtube && <a className="lesson-link" href={links.youtube} aria-label={'Watch '+name+' on YouTube'}>Watch <span aria-hidden="true">↗</span></a>}
       {links.files && <a className="lesson-link" href={links.files} aria-label={'Files for '+name+' on GitHub'}>Files <span aria-hidden="true">↗</span></a>}
     </span>}
+    {page && <Link className="lesson-read" to={page.path} aria-label={'Notes and transcript for '+name}>Notes and transcript <span aria-hidden="true">→</span></Link>}
   </li>
 }
 

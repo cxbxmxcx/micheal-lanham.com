@@ -1,0 +1,136 @@
+{
+  "steps": {
+    "title": "The four steps",
+    "items": [
+      {
+        "title": "Choose your anchors",
+        "text": "An anchor is a feature you can check at a glance on every picture, such as “no neck” or “three toes on every foot”. Pick five at most, each something you can count or compare."
+      },
+      {
+        "title": "Check your reference picture",
+        "text": "Take the picture of your character you like best and check it against the anchors. It may not match your own notes."
+      },
+      {
+        "title": "Make the sheet",
+        "text": "Ask for four views side by side on a plain background: front, three-quarter, side and back. Attach the reference, and put the anchors in the prompt in words. Then check every view."
+      },
+      {
+        "title": "Test it in a shot",
+        "text": "Attach the sheet to one of your shots, put the anchors in the subject part of the prompt, and generate twice."
+      }
+    ]
+  },
+  "prompts": [
+    {
+      "title": "The character sheet prompt",
+      "intro": "Fill in the parts in square brackets and attach your reference picture.",
+      "parts": [
+        "Camera: One wide, straight-on picture at eye level, a character turnaround sheet with four views of the same [character] side by side in a single row, from left to right: front view, three-quarter view, side view and back view. Each view shows the whole body, head to feet, at the same size and the same height, with equal space between them.",
+        "Subject: Match the attached reference picture exactly. [Name] is [your anchors, in words].",
+        "Action: [He or she] stands still and upright in a relaxed neutral pose.",
+        "Setting: A plain, empty, light grey background and a flat floor with nothing else in the picture: no props, no people, no furniture and no shadows or patterns on the background.",
+        "Look: [your film’s style words]. Lighting: high-key and bright with low contrast, soft even light from all sides with plenty of soft fill and no hard shadows.",
+        "No text anywhere."
+      ]
+    }
+  ],
+  "notes": {
+    "title": "What happened when we tried it",
+    "items": [
+      "Asking for “exactly five spots” failed twice. Naming five places on the dinosaur’s body worked.",
+      "A new take redraws everything. An edit keeps what was right.",
+      "Attaching the sheet wasn’t enough. The prompt also had to mention the sheet and repeat the anchors.",
+      "Each test here is one or two generations on one image model, GPT Image. Run the same checks on yours."
+    ]
+  },
+  "chapters": [
+    {
+      "seconds": 0,
+      "title": "Three takes, the wrong dinosaur",
+      "text": [
+        "Last lesson ended here. Three takes of one prompt, and the same dinosaur every time. The wrong one. Our Pickles doesn’t have a neck. The prompt said round. It never said no neck, so the model gave him one. You can’t describe everything, every time. So in this lesson you build one picture that every later prompt can point to: a character sheet."
+      ]
+    },
+    {
+      "seconds": 32,
+      "title": "What a character sheet is",
+      "text": [
+        "This is a character sheet. It’s Theo, the boy in our film. One character, alone, on a plain background, seen from the front, the side and the back. It answers the questions a model would otherwise guess. What does the back of his head look like? Do the stripes go all the way round? We’ll build one for Pickles in four steps: anchors, a reference, the sheet, and a test."
+      ]
+    },
+    {
+      "seconds": 60,
+      "title": "Step 1: anchors you can count",
+      "text": [
+        "Step one: anchors. An anchor is a feature you can check at a glance, on every picture, for the rest of the film. We gave our chat everything our notes say about Pickles, and asked which details a model would find hard to keep the same.",
+        "Its answer: anything the model can only read as a general idea, like round, or stubby, it will reinterpret each time. So every anchor swaps the idea for something you can count or compare. No neck. Exactly five spots, in one row. Two eyes with black dot pupils. Three toes on every foot. The same shape at every size."
+      ]
+    },
+    {
+      "seconds": 103,
+      "title": "Step 2: check your reference picture",
+      "text": [
+        "Step two: a reference. Choose the picture of your character you like best. This is ours, from the lighting lesson. Now check it against the anchors, because your favourite picture isn’t the truth yet. Count the spots.",
+        "Six. Our notes say five. And he has a yellow belly that our notes never mention. So we made three decisions. The spots are all one size, so a child can count them. The belly stays. And his shape goes into the prompt as shapes: a body like a ball, and a big round head sitting straight on it."
+      ]
+    },
+    {
+      "seconds": 143,
+      "title": "Step 3: the four-view sheet",
+      "text": [
+        "Step three: the sheet. We asked the chat for the prompt, and it used last lesson’s five parts. The camera part asks for four views, side by side: front, three-quarter, side and back. The subject part says match the attached picture, then lists the anchors in words. The setting is a plain grey background, and nothing else. We attached our reference, and ran it once. Four views of one dinosaur."
+      ]
+    },
+    {
+      "seconds": 176,
+      "title": "Check every view, then fix by edit",
+      "text": [
+        "Now check every view against every anchor. No neck. Two eyes. Three toes. Count the spots. The back view has five. The side view has six, and so does the three-quarter view. The book warns about this: a character can change from pose to pose on its own sheet.",
+        "We asked for an edit: exactly five spots in those two views. It came back with six. So we said which one to delete: the spot nearest the tail. It deleted two. Then we stopped asking it to count, and named five places. The top of his head. The back of his head. Between his shoulders. The middle of his back. Just above his tail.",
+        "Five, five and five. Asking for five failed twice. Naming five places worked. We also ran the whole sheet again, with the places in the prompt. The spots came out right, and he lost his smile. A new take redraws everything. An edit keeps what was right."
+      ]
+    },
+    {
+      "seconds": 247,
+      "title": "Step 4: test the sheet in a shot",
+      "text": [
+        "Step four: the test. A sheet only matters if it works in a shot. We took last lesson’s prompt, the horse-sized Pickles, attached the sheet, and changed nothing else. His belly came across. His long neck came back. Both times. The prompt never mentioned the sheet.",
+        "So we told the chat what happened, and asked it to rewrite one part: the subject. The new subject says: drawn exactly as in the attached character sheet. Then it repeats the anchors. Then it says he is only bigger.",
+        "Same camera, same action, same setting, same look. And there he is. Check him. No neck. Five spots. Three toes. We made a second take, and it had two stray bits of yellow by the top spot. So we kept the first. Generate twice, and check both."
+      ]
+    },
+    {
+      "seconds": 311,
+      "title": "The same shape at every size",
+      "text": [
+        "One anchor is left: the same shape at every size. Here he is as big as a bus, with the same words for him and one thing changed: his size. And here he is small enough for Theo’s shoebox.",
+        "That picture used two sheets: his, and Theo’s. Theo’s sheet took the same four steps. His anchors are curly hair, a gap in his teeth, and stripes of red, yellow and blue. Three sizes, two characters, and no neck anywhere."
+      ]
+    },
+    {
+      "seconds": 349,
+      "title": "Does he hold in motion?",
+      "text": [
+        "One more check, because these stills are going to move. Five seconds, made from the horse-sized still.",
+        "At the end, Pickles has no neck, five spots and three toes. He held. Now look at the teacher.",
+        "Her lips turned red. Nothing in the picture said what colour they were, so the video model chose. Keeping a character in motion is Module six."
+      ]
+    },
+    {
+      "seconds": 383,
+      "title": "Now build your character sheet",
+      "text": [
+        "Now yours. Pick your main character. One: give your chat your notes, and ask for anchors. Five at most, each something you can count or compare. Then make your own decisions. Two: choose your best picture, and check it against the anchors. Three: ask for the sheet prompt, four views on a plain background. Attach your picture, generate, and check every view.",
+        "Fix what’s wrong with an edit. If a count is wrong, name the places. Four: test it. Take one of your three shots, attach the sheet, put the anchors in the subject part, and generate twice. Our requests and a checklist are in the resources."
+      ]
+    },
+    {
+      "seconds": 428,
+      "title": "Templates, and when you’re done",
+      "text": [
+        "Every prompt in this lesson is in your resources, as a template. Copy it, fill in the blanks for your film, and check it against ours.",
+        "You’re done when your sheet passes every anchor in every view, and one shot made with it passes them too. Next, your look book: everything from this module, on one page."
+      ]
+    }
+  ]
+}

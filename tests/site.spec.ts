@@ -497,6 +497,8 @@ test.describe('production build', () => {
   test('every route meets WCAG 2.2 A/AA, keeps heading order and has visible labels in its names', async ({ page }) => {
     // Only the page shells are audited; skip the 5 MB Unity downloads.
     await page.route('**/*.unityweb', route => route.abort())
+    // The lesson pages hold a YouTube player. Audit the pages, not YouTube’s own code.
+    await page.route('https://www.youtube-nocookie.com/**', route => route.fulfill({ contentType: 'text/html', body: '<!doctype html><html lang="en"><title>Player</title></html>' }))
     const pages = [...await routes(page), '/404.html', ...PLAYERS]
     expect(pages.length).toBeGreaterThan(30)
     // Allow for two axe scans and software WebGL per page. Bound each visit separately.

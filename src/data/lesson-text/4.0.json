@@ -1,0 +1,85 @@
+{
+  "steps": {
+    "title": "The five lessons",
+    "items": [
+      {
+        "title": "Resolve’s edit page",
+        "text": "Learn it by hand, in the free version.",
+        "lesson": "4.1"
+      },
+      {
+        "title": "Editing with an AI assistant in Resolve",
+        "text": "An assistant in Resolve Studio makes the same edits from one message.",
+        "lesson": "4.2"
+      },
+      {
+        "title": "Cuts and transitions in the timeline",
+        "text": "Ten of them, on the tracks.",
+        "lesson": "4.3"
+      },
+      {
+        "title": "Layering simple sound",
+        "text": "Tracks, levels, fades, and a dip under a voice.",
+        "lesson": "4.4"
+      },
+      {
+        "title": "Re-cut your first film",
+        "text": "Post it as version two, and keep version one.",
+        "lesson": "4.5"
+      }
+    ]
+  },
+  "notes": {
+    "title": "What it costs",
+    "items": [
+      "No new video. Every picture in your re-cut comes from your first film’s takes.",
+      "Our three new sounds came to 22 Runway credits: the sea, the shout and the bell.",
+      "The free version of Resolve does every edit by hand. Studio is a one-time purchase, and you only need it for the assistant."
+    ]
+  },
+  "chapters": [
+    {
+      "seconds": 0,
+      "title": "No Quarter, re-cut with sound",
+      "text": [
+        "[The sea under the music. A distant bell, then the ship.] [Ama, shouting] Black flag! All hands!",
+        "That’s our first film, re-cut: a cutaway, the sea, a shout, and a bell before the ship. No Quarter is again the example film for most of this module. We re-cut it first, then you re-cut yours."
+      ]
+    },
+    {
+      "seconds": 33,
+      "title": "Pictures and sound on a timeline",
+      "text": [
+        "Module 4 asks one question: how do I put pictures and sound on a timeline, by hand, and by directing an AI? This is the loop’s cut stage, with the tools. When and why to cut is Module 7."
+      ]
+    },
+    {
+      "seconds": 50,
+      "title": "The five lessons",
+      "text": [
+        "There are five lessons. In the first, you learn Resolve’s edit page by hand, in the free version. In the second, an assistant in Resolve Studio makes the same edits from one message. In the third, you see 10 cuts and transitions on the tracks. In the fourth, you layer simple sound: tracks, levels, fades, and a dip under a voice. And in the fifth, you re-cut your first film, and post it."
+      ]
+    },
+    {
+      "seconds": 79,
+      "title": "Your assistant’s job, and yours",
+      "text": [
+        "Here’s how the work splits. In Resolve Studio, your assistant makes the edits you name, and gives you every number back. When it says it can’t do something, check that too: sometimes it’s right, and sometimes it never tried. It works from numbers, and it doesn’t look at the picture. So you check its numbers, watch every cut, and judge it."
+      ]
+    },
+    {
+      "seconds": 104,
+      "title": "What it costs: no new video",
+      "text": [
+        "What it costs: no new video. Every picture in your re-cut comes from your first film’s takes. No Quarter’s 3 new sounds came to 22 Runway credits: the sea, the shout, and the bell. The free version of Resolve does every edit by hand. Studio is a one-time purchase, and you only need it for the assistant."
+      ]
+    },
+    {
+      "seconds": 128,
+      "title": "Post version 2, keep version 1",
+      "text": [
+        "At the end, you post your re-cut, as version 2, with 3 short lines. Keep version 1, untouched: it’s the film you’ll put beside your finished one. That’s Module 4. Next: Resolve’s edit page."
+      ]
+    }
+  ]
+}

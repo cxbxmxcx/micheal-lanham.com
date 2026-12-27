@@ -1,0 +1,160 @@
+{
+  "steps": {
+    "title": "How the page was written",
+    "items": [
+      {
+        "title": "The brief",
+        "text": "It read our logline, our beats and our limits, and told us what the film was about. If it gets that wrong, this is the cheapest place to find out."
+      },
+      {
+        "title": "The interview",
+        "text": "Eight questions. We hadn’t thought about one of them: what’s in the sample case?"
+      },
+      {
+        "title": "Options",
+        "text": "How does a blank faceplate show a decision? We got ten ways, said what we liked, and asked again. Both disasters play out on its faceplate while it holds still."
+      },
+      {
+        "title": "One beat at a time",
+        "text": "It caught a voice-over too long for its shot, and it moved one of our lines to a better place."
+      },
+      {
+        "title": "A fresh reader",
+        "text": "A new chat answered the five questions. We took three of its notes and left the other noes alone."
+      }
+    ]
+  },
+  "prompts": [
+    {
+      "title": "The finished page",
+      "intro": "Liability, eleven shots. V.O. is a voice-over.",
+      "parts": [
+        "EXT. RIDGE - MORNING",
+        "Dr. Okafor waves at the android.",
+        "OKAFOR\nGood morning.",
+        "The android’s faceplate turns to her.",
+        "ANDROID (V.O.)\nI’m rented by the hour. She says good morning to me every day.",
+        "A wall of dust comes over the ridge.",
+        "ANDROID (V.O.)\nI have not worked out why.",
+        "Dr. Okafor runs back to the sample case.",
+        "EXT. CANYON EDGE - STORM",
+        "The drilling rig tilts toward the canyon.",
+        "ANDROID (V.O.)\nMy contract values the rig at nine hundred thousand credits.",
+        "Dr. Okafor slides toward the edge.",
+        "ANDROID (V.O.)\nIt values Dr. Okafor at forty-one thousand.",
+        "Close on the android’s faceplate. It holds still. It reflects them both, the rig in one half and Dr. Okafor in the other.",
+        "The rig falls into the canyon.",
+        "ANDROID (V.O.)\nI’m going back for Dr. Okafor. I won’t be explaining this.",
+        "The android’s hand closes on Dr. Okafor’s wrist.",
+        "INT. CRAWLER - LATER",
+        "Dr. Okafor, covered in dust, looks at the android.",
+        "OKAFOR\nGood morning.",
+        "The android’s faceplate turns to her, the same move. The orange stripes on its shoulders are gone.",
+        "ANDROID (V.O.)\nThe company will bill me for the rig. I’ve decided I can afford it."
+      ]
+    }
+  ],
+  "notes": {
+    "title": "What happened when we tried it",
+    "items": [
+      "We read the page out loud with a timer: one minute and eleven seconds. Too long.",
+      "We asked for a cut of about 45 words, all from the action lines. It cut 40, and listed every one.",
+      "The finished page reads in 58 seconds.",
+      "The assistant warned us that a video model might smear the reflection. We tested it for 60 credits, and it held."
+    ]
+  },
+  "chapters": [
+    {
+      "seconds": 0,
+      "title": "One real conversation, logline to page",
+      "text": [
+        "Last time, you saw the five steps for writing with an assistant. This time, we use all five, on our own film, in one real conversation, from a logline to a page of script. We bring the ideas. It asks the questions, offers the options, and does the typing. Every decision stays with us."
+      ]
+    },
+    {
+      "seconds": 25,
+      "title": "Step 1: the brief, and what it’s about",
+      "text": [
+        "Step one is the brief. Our logline, our five beats and our limits, and then one more line. Don’t write any script yet. Tell me what you think this film is about. Two sentences came back. A machine that’s been told what it’s worth, and a small, repeated kindness. That’s our film. If it had got that wrong, this is the cheapest place to find out."
+      ]
+    },
+    {
+      "seconds": 51,
+      "title": "Step 2: the interview",
+      "text": [
+        "Step two. Interview me, one question at a time, about the things you’d otherwise have to guess. Question one. When she says good morning, what does the android do? It never says it back, we said. Its faceplate turns, and that’s all. Question six. What’s in the sample case? We hadn’t thought about it. Core samples, we said. Months of work. It just has to look worth going back for.",
+        "Question eight. How do the contract and the bill reach the audience? Through its voice-over. We’ve been carrying those lines since the logline, so we gave them to it, and told it to keep the words."
+      ]
+    },
+    {
+      "seconds": 90,
+      "title": "Step 3: options for a blank faceplate",
+      "text": [
+        "Step three. We got stuck in one place. It has a blank faceplate, so how do we show it deciding? Ten ways, all things a camera can see, as different as you can. Don’t pick one. A strap whipping away. Its shadow swinging round. And number four, a reflection. We liked it, because it puts the rig and her in one picture.",
+        "But a reflection that changes is two actions. So we told it both things, and asked again. Both at once, the rig in one half, her in the other. Five ways to stage it. We took the simplest. It holds still, and both disasters play out on its faceplate. It warned us a video model might smear that. Here’s the test. Sixty credits, and it holds."
+      ]
+    },
+    {
+      "seconds": 138,
+      "title": "Step 4: one beat at a time",
+      "text": [
+        "Step four. One beat at a time. You saw beat one come back too long, and get cut to two lines. With beat two, it caught something we’d missed. The opening voice-over runs about six seconds, and there are only four left in the shot. Tell me which, it said. We let the last sentence run over the dust. In beat three, it gave the ground and the rig a shot each. We made them one."
+      ]
+    },
+    {
+      "seconds": 166,
+      "title": "Beats 4 and 5: a moved line, new stripes",
+      "text": [
+        "In beat four, it moved one of our lines. We’d put I’m going back before the rig fell. It put it over the fall. That’s better, so we kept it. For the last beat, we brought back the idea worth stealing. The stencil was words, and we know what video models do with words. So the storm takes the orange stripes off its shoulders instead.",
+        "Eleven shots, one under our limit. Then we asked for the whole page, with no shot numbers."
+      ]
+    },
+    {
+      "seconds": 196,
+      "title": "Step 5: a fresh reader’s answers",
+      "text": [
+        "Step five. A fresh chat, with no memory of any of this, and the five questions. Mine? Yes. Seen? No. Calm after the storm is a mood. And the page said, nobody mentions it. A camera can’t shoot that. Both fair. One action? No. It counts the fall and the catch as one shot, because we’d taken the shot numbers out. Fits?",
+        "No, for the same reason. Fresh? Yes. The android’s choice, it says, is stated as a price list."
+      ]
+    },
+    {
+      "seconds": 229,
+      "title": "A no is information; then format",
+      "text": [
+        "A no is information. You still decide. We took three of its notes back to the first chat, along with some tidying of our own, and told it not to change any other words. The other noes we left alone, because we could see what it couldn’t. It had no shot numbers to count. Then format. Standard script format, with a heading for each place. It listed everything it changed, and we checked the words ourselves."
+      ]
+    },
+    {
+      "seconds": 257,
+      "title": "Read it aloud: 71 seconds, too long",
+      "text": [
+        "One more check. Read it out loud, with a timer. One minute and eleven seconds. Too long. Back to the chat. Cut about forty-five words, all from the action lines, and don’t touch the voice-over. It cut forty, listed every one, and warned us what they cost."
+      ]
+    },
+    {
+      "seconds": 275,
+      "title": "The page, read against its 11 shots",
+      "text": [
+        "Here’s our page, against pictures of our eleven shots. Doctor Okafor waves at the android. Good morning. The android’s faceplate turns to her. I’m rented by the hour. She says good morning to me every day. A wall of dust comes over the ridge. I have not worked out why. Doctor Okafor runs back to the sample case. The drilling rig tilts toward the canyon. My contract values the rig at nine hundred thousand credits.",
+        "Doctor Okafor slides toward the edge. It values Doctor Okafor at forty-one thousand. Close on the android’s faceplate. It holds still. It reflects them both, the rig in one half and Doctor Okafor in the other. The rig falls into the canyon. I’m going back for Doctor Okafor. I won’t be explaining this. The android’s hand closes on Doctor Okafor’s wrist. Doctor Okafor, covered in dust, looks at the android.",
+        "Good morning. The android’s faceplate turns to her, the same move. The orange stripes on its shoulders are gone. The company will bill me for the rig. I’ve decided I can afford it."
+      ]
+    },
+    {
+      "seconds": 342,
+      "title": "Now write yours",
+      "text": [
+        "Now write yours. Go back to the chat from last lesson, where your assistant interviewed you. Where you’re stuck, ask for options, and say why you like what you like. Draft one beat at a time. Give the page to a fresh reader with the five questions, and decide what each no means. Format it. Then read it out loud with a timer.",
+        "Every request we typed is in this lesson’s resources, and so is the whole conversation."
+      ]
+    },
+    {
+      "seconds": 372,
+      "title": "Templates, and when you’re done",
+      "text": [
+        "Every prompt in this lesson is in your resources, as a template. Copy it, fill in the blanks for your film, and check it against ours.",
+        "You’re done when your script fits on one page, every question has an answer you chose, and it reads in under a minute. Next, you’ll post your logline and your script, so other people can read them."
+      ]
+    }
+  ]
+}

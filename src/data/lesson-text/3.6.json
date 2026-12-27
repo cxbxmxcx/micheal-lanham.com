@@ -1,0 +1,98 @@
+{
+  "steps": {
+    "title": "The four steps",
+    "items": [
+      {
+        "title": "Gather the words",
+        "text": "Have your assistant collect them from your chat without rewriting, and list anything you said two ways."
+      },
+      {
+        "title": "Build the page",
+        "text": "One page, three parts: your look, your cast with its anchors, and your three shots, each with its shot words."
+      },
+      {
+        "title": "Check your stills together",
+        "text": "If you made a still before your character sheet, make it again with the sheet attached and the anchors in the prompt. Then look at all three side by side."
+      },
+      {
+        "title": "Post it, and keep it",
+        "text": "Add three short lines: the model that made your stills, the anchor that was hardest to keep, and one question for whoever looks. Save the page and your character sheet as version one."
+      }
+    ]
+  },
+  "prompts": [
+    {
+      "title": "The prompt that gathers the words",
+      "intro": "Send it in the chat you’ve used for the whole module. Then check each line it gives you by searching the chat for it.",
+      "parts": [
+        "Last job for this module: a look book. One page that holds the film’s look so far: the look, the cast, and three shots. I’ll lay out the pictures myself. I need the words, and they’re all somewhere in this conversation.",
+        "Gather these, and don’t rewrite any of them:",
+        "1. The look: our style words and the look line.\n2. [Your character’s] anchors, as I decided them[, with anything you added].\n3. One line of shot words for each of my three shots: framing, angle, whose point of view, and the camera move if we chose one. The three shots are: [your three shots, one phrase each].",
+        "If anything was said two ways in this conversation, don’t choose for me. List it at the end, and I’ll decide."
+      ]
+    }
+  ],
+  "notes": {
+    "title": "What happened when we tried it",
+    "items": [
+      "Our chat listed five things we’d said two ways. The biggest was our style words, in three versions.",
+      "Side by side, one shot had the wrong teacher. Its prompt only said “their teacher”. One edit fixed it.",
+      "The desks are blue in one shot, and wooden in another. Is this one room?"
+    ]
+  },
+  "chapters": [
+    {
+      "seconds": 0,
+      "title": "From a page of words to pictures",
+      "text": [
+        "At the end of the last module, you had a page of words. Now you have pictures: three shots, a look line, and a character sheet. Put them on one page. That page is your look book."
+      ]
+    },
+    {
+      "seconds": 20,
+      "title": "Build it: one page, three parts",
+      "text": [
+        "First, build it. One page, three parts. Your look: the style words and the look line. Your cast: the character sheet, with its anchors. And your three shots, each with its shot words.",
+        "For the words, ask your chat. Have it gather them without rewriting, and list anything you said two ways. Ours listed five.",
+        "The biggest: our style words, in three versions. We chose one. It goes on the page, and in every prompt from now on."
+      ]
+    },
+    {
+      "seconds": 60,
+      "title": "Check your three stills together",
+      "text": [
+        "Now look at your three stills together. Any still made before your sheet, make again with it attached.",
+        "Side by side, ours show something we let through last lesson: the teacher in the bus shot isn’t Ms. Pemberton. Its prompt said only: their teacher. One edit fixed it."
+      ]
+    },
+    {
+      "seconds": 85,
+      "title": "Post it, with three short lines",
+      "text": [
+        "Then post it, with three short lines. The model that made your stills. The anchor that was hardest to keep. And one question for whoever looks. Ours: GPT Image. Five spots. And: is this one room? The desks are blue in one shot, and wooden in another. Then answer someone else’s question, and save your page and your sheet in your references folder, as version one."
+      ]
+    },
+    {
+      "seconds": 119,
+      "title": "Three shots aren’t a film",
+      "text": [
+        "One more look. Put your stills in script order: the shoebox, the horse, the bus. Between the first two, our script has a crayon, a pop, and a dinosaur the size of a dog. No pictures yet. Three shots aren’t a film. Seeing the whole film, before you pay for any of it, is Module five. First, you’ll learn the editor."
+      ]
+    },
+    {
+      "seconds": 147,
+      "title": "Templates, and when you’re done",
+      "text": [
+        "Every prompt in this lesson is in your resources, as a template. Copy it, fill in the blanks for your film, and check it against ours.",
+        "You’re done when your look book is posted with its three lines, and version one is saved. Our page, and the request we typed, are in the resources."
+      ]
+    },
+    {
+      "seconds": 171,
+      "title": "What Module 3 gave you",
+      "text": [
+        "This module asked how to describe the shot in your head, so a model shoots it. In film words, in five parts, with one look line and one sheet. Next: Resolve’s edit page."
+      ]
+    }
+  ]
+}

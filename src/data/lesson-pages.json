@@ -1,0 +1,186 @@
+{
+  "0.1": {
+    "slug": "make-an-ai-short-film",
+    "title": "Make your own AI short film",
+    "searchTitle": "How to make an AI short film: a free course",
+    "description": "What you’ll make in this free AI filmmaking course: your own 45–60 second short film, from first idea to premiere. What you need and what it costs.",
+    "lede": "Write, direct and finish your own 45–60 second film, with AI at every stage. You don’t need to code, and you don’t need film school.",
+    "length": "4:51"
+  },
+  "0.2": {
+    "slug": "ai-short-film-examples",
+    "title": "Six AI films that would cost a fortune to shoot",
+    "searchTitle": "Six AI short film examples, and what they teach",
+    "description": "Six AI short film examples, from a pirate drama to a clay comedy: why each one would cost a fortune to shoot for real, and what it teaches you.",
+    "lede": "A pirate drama, a science-fiction story, a clay comedy, a car chase, a night-time horror and a fantasy epic. Each one teaches a different part of filmmaking.",
+    "length": "6:39"
+  },
+  "0.3": {
+    "slug": "set-up-your-ai-studio",
+    "title": "Set up Runway, DaVinci Resolve and an AI assistant",
+    "searchTitle": "AI filmmaking setup: Runway and DaVinci Resolve",
+    "description": "Set up the four things your first AI film needs: an AI assistant, a Runway account, DaVinci Resolve and a cost sheet. None of it costs anything today.",
+    "lede": "Set up four things before you generate anything, then write one sentence about your film. None of it costs anything today.",
+    "length": "4:32"
+  },
+  "1.0": {
+    "slug": "ai-short-film-in-an-hour",
+    "title": "Make an AI short film in an hour",
+    "searchTitle": "Make an AI short film in an hour",
+    "description": "Make your first AI short film in about an hour: one line of idea, three generated shots, a cut to music and a film you can post. A free video lesson.",
+    "lede": "One line of idea, three shots and a piece of music. In about an hour, you’ll have a film you can post.",
+    "length": "2:31"
+  },
+  "1.1": {
+    "slug": "ai-video-prompts",
+    "title": "Write AI video prompts for three shots",
+    "searchTitle": "AI video prompt template for a three-shot film",
+    "description": "Turn one line of idea into three AI video prompts with a four-part template: shot size, subject and action, camera move, and light and look. Free lesson.",
+    "lede": "Turn one line of idea into three shot prompts, with a four-part template and an AI assistant.",
+    "length": "4:13"
+  },
+  "1.2": {
+    "slug": "runway-gen-4-5",
+    "title": "Generate AI video shots in Runway Gen-4.5",
+    "searchTitle": "Runway Gen-4.5 tutorial: your first AI shots",
+    "description": "Generate your first AI video shots in Runway Gen-4.5, judge every take with three questions, and log what each one really cost. A free video lesson.",
+    "lede": "Generate your three shots in Runway, judge every take, and write down what each one really cost.",
+    "length": "3:47"
+  },
+  "1.3": {
+    "slug": "cut-ai-video-to-music",
+    "title": "Cut AI video to music in DaVinci Resolve",
+    "searchTitle": "Cut AI video to music in DaVinci Resolve",
+    "description": "Make music in Runway, decide where to cut, and edit your first AI film in DaVinci Resolve: by hand in the free version, or with an assistant in Studio.",
+    "lede": "Get a piece of music, look hard at your three shots, decide where to cut, and export your first film.",
+    "length": "6:19"
+  },
+  "1.4": {
+    "slug": "post-your-first-ai-film",
+    "title": "Post your first AI short film",
+    "searchTitle": "Post your first AI short film",
+    "description": "You’ve made your first AI short film. Post it with three short lines, keep the file for the end of the course, and ask one question about your story.",
+    "lede": "Post your film with three short lines, keep the file, and ask whether you care what happens next.",
+    "length": "1:59"
+  },
+  "2.0": {
+    "slug": "write-a-story-with-ai",
+    "title": "Write a story for your AI short film",
+    "searchTitle": "How to write a story for an AI short film",
+    "description": "What makes a short film a story instead of a mood reel? Go from a one-sentence logline to a one-page script, written with an AI assistant. Free lessons.",
+    "lede": "Somebody wants something, something’s in the way, and they make a choice. Turn your film goal into a page of script.",
+    "length": "2:33"
+  },
+  "2.1": {
+    "slug": "how-to-write-a-logline",
+    "title": "How to write a logline for a short film",
+    "searchTitle": "How to write a logline for a short film",
+    "description": "Write a logline for your short film in one sentence: protagonist, goal, inciting incident, conflict and hook. With a template and a prompt that checks it.",
+    "lede": "Say who your film is about, what they want and what’s in the way, in one sentence. It’s the cheapest test you’ll ever run.",
+    "length": "5:29"
+  },
+  "2.2": {
+    "slug": "short-film-structure",
+    "title": "Short film structure: five beats in a minute",
+    "searchTitle": "Short film structure: five beats in a minute",
+    "description": "Structure a one-minute short film in five beats: set-up, inciting incident, conflict, turn and final image. With two tests and a worked example.",
+    "lede": "A one-minute film isn’t a small feature. Lay yours out in five lines, then test every beat and every join.",
+    "length": "4:42"
+  },
+  "2.3": {
+    "slug": "write-a-script-with-ai",
+    "title": "Write a script with an AI assistant in five steps",
+    "searchTitle": "Write a short film script with AI in five steps",
+    "description": "Write a short film script with an AI assistant in five steps that keep the film yours, then judge the draft with five questions. With prompts to copy.",
+    "lede": "One line gets you a polished script that isn’t your film. These five steps keep the ideas, and every decision, with you.",
+    "length": "7:34"
+  },
+  "2.4": {
+    "slug": "one-page-script",
+    "title": "Write a one-page short film script with AI",
+    "searchTitle": "One-page short film script example, with AI",
+    "description": "One conversation with an AI assistant takes a science-fiction short from a logline to a one-page script that reads in 58 seconds. The page is here to read.",
+    "lede": "All five steps on a real film. We bring the ideas. The assistant asks the questions, offers the options and does the typing.",
+    "length": "6:42"
+  },
+  "2.5": {
+    "slug": "post-your-script",
+    "title": "Post your logline and one-page script",
+    "searchTitle": "Post your logline and one-page script",
+    "description": "Post your logline and one-page script with three short lines, save the page as version one, and keep the chat it came from. A free AI filmmaking lesson.",
+    "lede": "You have a logline, five beats and a script that reads in under a minute. Before you design a single shot, post it and keep it.",
+    "length": "2:05"
+  },
+  "3.0": {
+    "slug": "ai-shot-design",
+    "title": "AI shot design: describe the shot in your head",
+    "searchTitle": "AI shot design: describe the shot in your head",
+    "description": "How do you describe the shot in your head so an AI model shoots it? The words for framing, movement and light, tried out in stills before you pay for video.",
+    "lede": "A model can’t see what you see. It only has what you type, and it makes up what you leave out.",
+    "length": "2:30"
+  },
+  "3.1": {
+    "slug": "shot-types-and-camera-angles",
+    "title": "Shot types and camera angles for AI prompts",
+    "searchTitle": "Shot types and camera angles for AI prompts",
+    "description": "Shot types and camera angles to use in AI prompts: wide to extreme close-up, high and low angles, over the shoulder and POV, and what each one says.",
+    "lede": "Describe any shot with three decisions: how far away the camera is, how high it is, and whose eyes it’s looking through.",
+    "length": "7:22"
+  },
+  "3.2": {
+    "slug": "camera-movement-prompts",
+    "title": "Camera movement prompts for AI video",
+    "searchTitle": "Camera movement prompts for AI video",
+    "description": "Camera movement prompts for AI video: static, pan, tilt, push in, pull out, tracking and crane. What each move says, the words we used and what came back.",
+    "lede": "Learn the names of the camera’s moves and what each one says, then give every shot one move, or none.",
+    "length": "4:36"
+  },
+  "3.3": {
+    "slug": "lighting-prompts",
+    "title": "Lighting prompts for AI images and video",
+    "searchTitle": "Lighting prompts for AI images and video",
+    "description": "Lighting prompts for AI images and video: high-key and low-key, hard and soft light, where it comes from, and one look line that holds a film together.",
+    "lede": "Light tells the audience how to feel before anything happens. Make three decisions about it, then write them as one line for the whole film.",
+    "length": "4:45"
+  },
+  "3.4": {
+    "slug": "five-part-shot-prompt",
+    "title": "The five-part AI shot prompt, and three rules",
+    "searchTitle": "AI shot prompt template: five parts, three rules",
+    "description": "Write AI shot prompts in five parts: camera, subject, action, setting and look. A template to copy, and three rules for what to put in and leave out.",
+    "lede": "What you say, a model takes literally. What you leave out, it makes up. This prompt leaves less out.",
+    "length": "6:13"
+  },
+  "3.5": {
+    "slug": "character-sheet",
+    "title": "Consistent AI characters with a character sheet",
+    "searchTitle": "AI character sheet tutorial, with the prompt",
+    "description": "Build an AI character sheet in four steps, so your character looks the same in every shot. A free video lesson with the prompt and a full transcript.",
+    "lede": "Build a character sheet in four steps, so your character looks the same in every shot.",
+    "length": "7:36"
+  },
+  "3.6": {
+    "slug": "look-book",
+    "title": "Make a look book for your AI film",
+    "searchTitle": "How to make a look book for your AI film",
+    "description": "Make a look book for your AI film: one page with your look, your character sheet and three shots, checked side by side. With the prompt we used.",
+    "lede": "Put your look, your character sheet and three shots on one page, and check them side by side.",
+    "length": "3:09"
+  },
+  "4.0": {
+    "slug": "edit-ai-video-in-davinci-resolve",
+    "title": "Edit AI video in DaVinci Resolve",
+    "searchTitle": "How to edit AI video in DaVinci Resolve",
+    "description": "Edit AI video in DaVinci Resolve: put pictures and sound on a timeline by hand in the free version, or direct an AI assistant in Resolve Studio.",
+    "lede": "Put pictures and sound on a timeline, by hand and by directing an AI assistant, then re-cut your first film.",
+    "length": "2:29"
+  },
+  "4.1": {
+    "slug": "davinci-resolve-edit-page",
+    "title": "DaVinci Resolve edit page for beginners",
+    "searchTitle": "DaVinci Resolve edit page for beginners",
+    "description": "Learn the DaVinci Resolve edit page by re-cutting a short film: markers, insert and overwrite, split and delete, and a cutaway on V2. With the keys.",
+    "lede": "Re-cut your first film by hand, in the free version. Insert a shot, take the same time back, and lay a cutaway over the top.",
+    "length": "6:17"
+  }
+}

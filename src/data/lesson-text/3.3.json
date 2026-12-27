@@ -1,0 +1,124 @@
+{
+  "steps": {
+    "title": "Four things to decide",
+    "items": [
+      {
+        "title": "How bright",
+        "text": "High-key is bright all over, with almost no shadow, so it feels safe. Low-key is mostly dark, and one light picks out the subject."
+      },
+      {
+        "title": "How hard",
+        "text": "Hard light comes from a small source, and the shadow’s edge is sharp. Soft light comes from a big source, and shadows fade out gently."
+      },
+      {
+        "title": "Where from",
+        "text": "From the front, a face is clear. From the side, half of it is in shadow. From behind, it’s a silhouette. From below, it’s a monster."
+      },
+      {
+        "title": "One look line",
+        "text": "Add the colour, write it all as one sentence, and put that sentence at the end of every prompt."
+      }
+    ]
+  },
+  "prompts": [
+    {
+      "title": "Ask for three lighting looks",
+      "intro": "Choose one, say why, and change what’s wrong with it. Then ask for your look line.",
+      "parts": [
+        "Now the light, for the whole film. It’s [your genre] and it should feel [three words for how it should feel]. Give me three lighting looks for the film, as different from each other as you can make them. For each one, say in standard film lighting terms how bright it is (high-key or low-key), how hard or soft the light is, where it comes from and what colour it is, and say in one sentence what it makes the audience feel. Don’t pick one."
+      ]
+    },
+    {
+      "title": "Our look line",
+      "intro": "For a clay comedy that should feel funny, warm and safe.",
+      "parts": [
+        "Lighting: high-key and bright with low contrast, soft even warm daylight streaming in through the classroom windows with plenty of soft fill and no hard shadows."
+      ]
+    }
+  ],
+  "notes": {
+    "title": "What happened when we tried it",
+    "items": [
+      "We relit one picture of the same dinosaur on the same desk. He went from a pet, to a suspect, to a monster.",
+      "Three shots in three different lights look like three films. With one look line, they look like one.",
+      "We made clips from three of the stills, with not one word about light. Five seconds later, each one still had its light.",
+      "Lighting him from below took three takes. The first two moved the decorations on the wall, so check an edit against the original."
+    ]
+  },
+  "chapters": [
+    {
+      "seconds": 0,
+      "title": "Pet, suspect, monster: only the light",
+      "text": [
+        "This is Pickles, on a school desk. Here’s the same picture again. And again. The dinosaur didn’t change. The desk didn’t change. We changed the light, and he went from a pet, to a suspect, to a monster. Light tells the audience how to feel before anything happens. This lesson gives you the words for it."
+      ]
+    },
+    {
+      "seconds": 28,
+      "title": "You’ve written light before",
+      "text": [
+        "You’ve written light before. In your first film, the fourth part of every prompt was the light and look: cold blue dawn light. That’s what made three shots look like one film. So what goes into a sentence like that? Three decisions. How bright. How hard. And where the light comes from."
+      ]
+    },
+    {
+      "seconds": 50,
+      "title": "How bright: high-key and low-key",
+      "text": [
+        "First, how bright. High-key means bright all over, with almost no shadow. Nothing can hide, so it feels safe. Comedies live here, and so does our film. Low-key is the opposite. Most of the frame is dark, and one light picks out the subject. Anything could be in that room. Thrillers live here."
+      ]
+    },
+    {
+      "seconds": 75,
+      "title": "How hard: hard and soft light",
+      "text": [
+        "Second, how hard. Look at the edge of the shadow. Hard light comes from a small source, like the bare sun. The shadow’s edge is sharp, and the picture feels harsh. Soft light comes from a big source, like a cloudy sky or a window. Shadows fade out gently, and the picture feels kind. Our film is soft."
+      ]
+    },
+    {
+      "seconds": 100,
+      "title": "Where from: front, side, behind, below",
+      "text": [
+        "Third, where the light comes from. From the front, his face is clear. From the side, half of him is in shadow, and now he has a secret. From behind, he’s a silhouette: a shape with no face. And from below, where light almost never comes from, he’s a monster.",
+        "Look at what’s on the desk. We wrote a torch into the prompt, pointing up at his face. A light you can see in the shot is called a practical. It gives the light a reason."
+      ]
+    },
+    {
+      "seconds": 136,
+      "title": "Does the light hold in motion?",
+      "text": [
+        "Those are stills. Does the light hold when the shot moves? We made clips from three of them, with the same prompt and not one word about light. Five seconds later, each one still had its light. The first frame carries the look into the clip."
+      ]
+    },
+    {
+      "seconds": 154,
+      "title": "One film, one look: the look line",
+      "text": [
+        "Now the rule that matters most: one film, one look. Here are three shots of our film in three different lights. Each one is fine. Together, they look like three films. Here are the same three shots with one sentence about light at the end of every prompt.",
+        "That sentence is the look line. It says how bright, how hard, where from, and one more thing: the colour. Ours is warm. The pirates’ was cold blue."
+      ]
+    },
+    {
+      "seconds": 193,
+      "title": "Ask your assistant for three looks",
+      "text": [
+        "To write ours, we went back to the same chat. We told it how the film should feel: funny, warm and safe. And we asked for three lighting looks, in film terms. It offered a bright cartoon classroom, a golden afternoon, and a pastel storybook.",
+        "We took the first, and changed one thing: daylight from the windows, not fluorescent panels. Then we asked for one line to put at the end of every prompt. That line made the one film."
+      ]
+    },
+    {
+      "seconds": 231,
+      "title": "Now write your look line",
+      "text": [
+        "Now yours. Write three words for how your film should feel. Give them to your assistant, and ask for three looks: how bright, how hard, where from, and what colour. Choose one, and change what’s wrong with it. Ask for your look line. Put it at the end of your three prompts, and make the three stills again. The lighting words are in the resources, with our request."
+      ]
+    },
+    {
+      "seconds": 258,
+      "title": "Templates, and when you’re done",
+      "text": [
+        "Every prompt in this lesson is in your resources, as a template. Copy it, fill in the blanks for your film, and check it against ours.",
+        "You’re done when you have one look line, and three stills that look like one film. Next, the whole prompt, in five parts."
+      ]
+    }
+  ]
+}

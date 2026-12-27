@@ -3,6 +3,7 @@ import { Link } from 'react-router'
 import { lessonName, type CourseView, type ViewLesson } from '@/data/courseView'
 import { loadingProps, responsiveImage } from '@/lib/images'
 import { useCourseProgress } from '@/lib/useCourseProgress'
+import { lessonPage } from '@/data/lessonPages'
 import { PlayIcon } from './CourseLinks'
 
 export function CourseProgress({ view }: { view: CourseView }) {
@@ -50,6 +51,7 @@ export default function LessonPlayer({view, lesson, onToggle, complete}:PlayerPr
   const previous = playable[index-1]
   const next = playable[index+1]
   const { module, links } = lesson
+  const page = lessonPage(lesson)
   return <div className="course-player" id={'lesson-'+lesson.code} tabIndex={-1}>
     <Screen key={lesson.code} view={view} lesson={lesson} />
     <div className="player-copy">
@@ -59,6 +61,7 @@ export default function LessonPlayer({view, lesson, onToggle, complete}:PlayerPr
       <div className="player-resources">
         <a className="text-link" href={links.youtube}>Watch on YouTube <span aria-hidden="true">↗</span></a>
         {links.files && <a className="text-link" href={links.files}>Lesson files <span aria-hidden="true">↗</span></a>}
+        {page && <Link className="text-link" to={page.path}>Notes and transcript <span aria-hidden="true">→</span></Link>}
       </div>
       <div className="player-steps">
         <button className="btn-primary film-interactive" aria-pressed={complete} onClick={onToggle}>

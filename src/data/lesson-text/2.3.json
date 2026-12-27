@@ -1,0 +1,166 @@
+{
+  "steps": {
+    "title": "The five steps",
+    "items": [
+      {
+        "title": "Brief",
+        "text": "Send your logline, your five beats and your limits. Before it writes anything, ask what it thinks the film is about."
+      },
+      {
+        "title": "Interview",
+        "text": "Have it ask you one question at a time, about the things it would otherwise have to guess."
+      },
+      {
+        "title": "Options",
+        "text": "When you’re stuck, ask for ten, and tell it not to pick. Then say what you liked, and why."
+      },
+      {
+        "title": "One beat at a time",
+        "text": "One beat is small enough to correct. A whole script is a lot to correct at once."
+      },
+      {
+        "title": "A fresh reader",
+        "text": "Open a new chat, with no memory of how the draft was made, and give it the five questions."
+      }
+    ]
+  },
+  "prompts": [
+    {
+      "title": "The brief",
+      "intro": "Send this first, in a new chat. If it has understood the film wrong, correct it before you go on.",
+      "parts": [
+        "I’m writing a one-minute short film, and I want you to be my writing partner. The ideas are mine. Here’s what I have so far.",
+        "LOGLINE: [your logline]",
+        "MY FIVE BEATS: [your five beats]",
+        "LIMITS: 60 seconds and 12 shots at most. Each shot is one action that fits in five seconds. Only write what a camera can see or a microphone can hear. No words on screen, because video models get them wrong.",
+        "Don’t write any script yet. In two sentences, tell me what you think this film is about, so I can check you’ve understood it."
+      ]
+    },
+    {
+      "title": "The interview",
+      "intro": "In the same chat. Answer in your own words. Messy is fine.",
+      "parts": [
+        "Now interview me. Ask me one question at a time about the things you’d otherwise have to guess, and wait for my answer before the next one. Don’t suggest answers. Stop after eight questions."
+      ]
+    }
+  ],
+  "notes": {
+    "title": "Five questions for any draft",
+    "items": [
+      "Is it mine? Does it keep my beats, with nothing added that I didn’t ask for?",
+      "Is it seen? Can a camera shoot every line, with no thoughts or feelings that only the writer knows?",
+      "One action? Does each shot do one thing that fits in five seconds?",
+      "Does it fit? Sixty seconds and 12 shots.",
+      "Is it fresh? Is there one moment you wouldn’t find in another film like this?"
+    ]
+  },
+  "chapters": [
+    {
+      "seconds": 0,
+      "title": "One line in, a polished script out",
+      "text": [
+        "We gave an AI assistant our film’s one-sentence logline, and asked for a script. In under half a minute, this came back. A title. Nine scenes, timed to the second. A last line with a sting. It looks finished. It isn’t our film, and parts of it can’t be shot. That’s what one line gets you. In this lesson, you’ll learn five questions for judging any draft, and five steps for working with an assistant that keep the film yours."
+      ]
+    },
+    {
+      "seconds": 33,
+      "title": "Polish can’t tell you if it’s good",
+      "text": [
+        "Let’s be fair to this draft. It’s well made. The format is right. The seconds add up to exactly one minute. The voice never slips. That’s polish, and polish is what these tools do best. Ask for ten more scripts, and all ten will look this finished. So polish can’t tell you whether a draft is good. These tools write the likeliest next word.",
+        "That’s why the sentences are smooth. It’s also why you’ve seen the countdown and the flashing red warning before."
+      ]
+    },
+    {
+      "seconds": 65,
+      "title": "Who made the decisions?",
+      "text": [
+        "Now look at who made the decisions. We gave it a rented android, a contract and a dust storm. It decided everything else. The title. The names. The planet. The plot. Its android is called Unit Seven, and it climbs the rig and rips out a cable. In our film, the rig falls, and the android catches the scientist who says good morning to it.",
+        "Give it one sentence, and it has to guess the rest. You’ll get a competent film. It won’t be yours."
+      ]
+    },
+    {
+      "seconds": 98,
+      "title": "Two draft lines, tested on video",
+      "text": [
+        "And a line that reads well still has to be shot. Scene eight says the android builds a windbreak from a cable and the rig’s steel plating. That’s one sentence, and minutes of work, in a five-second shot. We gave it to a video model for sixty credits. It pulls on a cable. Nothing gets built. Scene three needs exact words on a screen.",
+        "A price tag, the word replaceable, and a countdown. Here’s that one, for another sixty. The tags are misspelled. The countdown goes up before it goes down. Then the scientists are gone."
+      ]
+    },
+    {
+      "seconds": 136,
+      "title": "Five questions for any draft",
+      "text": [
+        "So here are five questions for any draft, yours or the assistant’s. One. Is it mine? Does it keep my beats, with nothing added that I didn’t ask for? Two. Is it seen? Can a camera shoot every line, with no thoughts or feelings that only the writer knows? Three. One action. Does each shot do one thing that fits in five seconds?",
+        "Four. Does it fit? Sixty seconds and twelve shots. Five. Is it fresh? Is there one moment you wouldn’t find in another film like this?"
+      ]
+    },
+    {
+      "seconds": 172,
+      "title": "A fresh chat as your reader",
+      "text": [
+        "You don’t have to answer those alone. Open a fresh chat, with no memory of how the draft was made, and make it your reader. We gave it our five beats, this draft and those five questions. We told it to quote the exact words, and not to rewrite anything. Mine? No. The rig never falls, and nobody slides. Seen? No. A camera can’t shoot a non-answer.",
+        "One action? No. Shot seven is four actions. Fits? No. The last five seconds have to hold a conversation, a reveal and a title card. Fresh? Yes."
+      ]
+    },
+    {
+      "seconds": 212,
+      "title": "Four noes, and one idea worth stealing",
+      "text": [
+        "Four noes and a yes. Look at the yes. A stencil on the android’s chest says who owns it. By the end, the storm has scoured it away, and nobody says a word. We hadn’t thought of that. It’s worth stealing. So you don’t keep this draft, and you don’t throw all of it away. You take the one thing that’s better than what you had."
+      ]
+    },
+    {
+      "seconds": 237,
+      "title": "Step 1: a full brief",
+      "text": [
+        "So how do you get a draft worth reading? You change what you type. Same request, and this time, a brief. Our logline. Our five beats. And our limits. Sixty seconds. Twelve shots. One action each. Only what a camera can see. This time, the rig falls, she slides, and it catches her. One message, and the beats are ours. But read shot two.",
+        "Its eye lenses refocus with a small click. Our android has no eyes. We never said so, so it guessed. And in the last shot, it says good morning back. Ours never does. A brief gets you your beats. Everything you left out, it still has to guess."
+      ]
+    },
+    {
+      "seconds": 281,
+      "title": "Step 2: let it interview you",
+      "text": [
+        "So let it ask. Tell it not to write anything yet. Then tell it to interview you. One question at a time, about the things it would otherwise have to guess. Don’t suggest answers. Here’s question three. What does the android look like? A smooth black faceplate, we said. No eyes, no mouth, no lights. Eight questions later, it knew our film.",
+        "There’s no blank page in this. You answer questions about a film only you can describe."
+      ]
+    },
+    {
+      "seconds": 312,
+      "title": "Step 3: ask for options, and steer",
+      "text": [
+        "When you’re stuck, ask for options. Don’t ask for the answer. Ask for ten, and tell it not to pick. We asked for the android’s last line. All ten opened with good morning, and that’s her line, not its line. But number four was close, and so was number nine. So we told it why. Four talks about money with a straight face.",
+        "In nine, it’s chosen to pay. Ten more. I cannot afford this. I have done it anyway. The loss is considerable. I would do it again. Say what you liked, and why. The reasons are what steer it. In the end, we kept the line we came in with. Now we know why it works."
+      ]
+    },
+    {
+      "seconds": 354,
+      "title": "Step 4: one beat at a time",
+      "text": [
+        "Then draft one beat at a time. Write beat one only, use my words, and stop. It came back as a long paragraph, describing everyone again. So we said, this has to fit on one page, and we know what they look like. Next try, two shots, two short lines. One beat is small enough to correct. A whole script is a lot to correct at once."
+      ]
+    },
+    {
+      "seconds": 381,
+      "title": "The five steps",
+      "text": [
+        "Brief. Interview. Options. One beat at a time. Then a fresh reader, with the five questions. Those are the five steps. The ideas are yours. The assistant draws them out and writes them down, and every decision stays with you."
+      ]
+    },
+    {
+      "seconds": 398,
+      "title": "Try steps 1 and 2 on your film",
+      "text": [
+        "Now try the first two. Open your assistant. Paste in your logline, your five beats and your limits, and tell it not to write anything yet. Ask it what it thinks your film is about. Then have it interview you. Answer in your own words. Messy is fine. All five requests are in this lesson’s resources."
+      ]
+    },
+    {
+      "seconds": 421,
+      "title": "Templates, and when you’re done",
+      "text": [
+        "Every prompt in this lesson is in your resources, as a template. Copy it, fill in the blanks for your film, and check it against ours.",
+        "You’re done when your assistant has told you what your film is about, it’s asked you eight questions, and your answers are saved in your script folder. Next, we’ll use all five steps to write the script of our science fiction film, in one conversation, from start to finish."
+      ]
+    }
+  ]
+}

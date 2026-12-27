@@ -193,6 +193,33 @@
 .course-outcomes li { position:relative; padding-left:1.7rem; color:#e0ece9; line-height:1.5; font-size:clamp(1rem,1.2vw,1.16rem); }
 .course-outcomes li::before { content:''; position:absolute; left:.15rem; top:.5em; width:.5rem; height:.5rem; border-radius:50%; background:var(--hx-gold); }
 
+/* A lesson's own page: the video first, then what to copy and the transcript. */
+.lesson-watch { display:grid; grid-template-columns:minmax(0,57fr) minmax(0,39fr); gap:4%; align-items:center; padding-bottom:clamp(34px,3.5vw,58px); }
+.lesson-page .lesson-screen:focus { outline:none; }
+.lesson-page .player-copy h1 { font-family:Inter,sans-serif; font-weight:500; font-size:clamp(1.95rem,2.9vw,3.1rem); line-height:1.08; letter-spacing:-.044em; margin:.4em 0 .5em; text-wrap:balance; }
+.lesson-facts { padding-top:1.1rem; border-top:1px solid var(--line); }
+.lesson-notes { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(2rem,4vw,4rem); padding-block:clamp(36px,3.6vw,60px); border-block:1px solid var(--line); }
+.lesson-notes:has(.lesson-prompts) { grid-template-rows:auto 1fr; }
+.lesson-prompts { grid-area:1 / 2 / span 2; display:grid; gap:clamp(2rem,3vw,3rem); align-content:start; }
+.lesson-notes h2, .lesson-transcript h2 { font-size:clamp(1.55rem,2.1vw,2.2rem); margin-bottom:.7em; }
+.lesson-page :is(.lesson-notes,.lesson-transcript) :is(p,li) { color:#d2e2e0; line-height:1.62; font-size:clamp(1rem,1.14vw,1.12rem); }
+.lesson-steps { counter-reset:step; display:grid; gap:1.35rem; }
+.lesson-steps li { counter-increment:step; display:grid; grid-template-columns:2.6rem minmax(0,1fr); }
+.lesson-steps li::before { content:counter(step); grid-row:span 2; color:var(--hx-gold); font:500 1.45rem/1.2 var(--hx-mono); }
+.lesson-steps strong { color:var(--hx-paper); font-weight:500; font-size:1.13em; }
+.lesson-notes ul { display:grid; gap:.8rem; padding-left:1.1rem; list-style:disc; }
+.lesson-notes li::marker { color:var(--hx-cyan); }
+.lesson-prompt { margin-top:1rem; padding:1.1rem 1.25rem; border:1px solid #2b464c; border-radius:10px; background:#071b21; }
+.lesson-page .lesson-prompt p { font:400 .92rem/1.6 var(--hx-mono); white-space:pre-line; overflow-wrap:break-word; }
+.lesson-prompt p + p { margin-top:.85em; }
+.lesson-transcript { max-width:70ch; padding-top:clamp(36px,3.6vw,60px); scroll-margin-top:1rem; }
+.lesson-transcript h3 { font-size:clamp(1.12rem,1.35vw,1.32rem); margin:1.9rem 0 .5rem; color:var(--hx-paper); }
+.lesson-transcript h3 a { display:inline-block; min-width:3.1em; padding-block:.5em; color:var(--hx-cyan); font:500 .95em var(--hx-mono); text-decoration:underline; text-underline-offset:.22em; }
+.lesson-transcript h3 ~ p + p { margin-top:.85em; }
+.lesson-near { display:flex; flex-wrap:wrap; gap:.4rem 2rem; margin-top:clamp(36px,3.6vw,60px); padding-top:1.4rem; border-top:1px solid var(--line); }
+.curriculum .lesson-read { grid-column:2 / -1; justify-self:start; display:inline-flex; gap:.4em; align-items:center; min-height:44px; margin-top:-.75rem; color:var(--hx-cyan); font-size:.9rem; font-weight:500; }
+.curriculum .lesson-read:hover { text-decoration:underline; text-underline-offset:.22em; }
+
 @media (max-width:1150px) {
 
   .course-workspace { grid-template-columns:minmax(0,58fr) minmax(0,39fr); gap:3%; }
@@ -227,7 +254,10 @@
   .shot-practice .hx-toggle button { flex:1; padding-inline:.35rem; }
 }
 @media (max-width:840px) {
-  .course-player,.course-workspace { grid-template-columns:100%; gap:1.5rem; }
+  .course-player,.course-workspace,.lesson-watch,.lesson-notes { grid-template-columns:100%; gap:1.5rem; }
+  .lesson-notes { gap:2.4rem; }
+  .lesson-notes:has(.lesson-prompts) { grid-template-rows:auto; }
+  .lesson-prompts { grid-area:auto; }
   .course-workspace { gap:2.5rem; }
   .course-mast { gap:.3rem .86rem; padding:1rem 0 1.2rem; }
   .course-mast h1 { font-size:1.3rem; gap:.86rem; }
@@ -302,7 +332,7 @@
   .curriculum .module-plan summary { padding:.74rem; }
 }
 @media (max-width:395px) {
-  .lesson-screen:has(iframe) { min-height:200px; }
+  .lesson-screen:has(iframe) { aspect-ratio:auto; height:200px; }
 }
 @media (scripting: none) {
   .film-page .film-interactive, .film-page .lesson-screen button, .film-page .course-progress { display:none; }

@@ -1,0 +1,84 @@
+{
+  "steps": {
+    "title": "The five lessons",
+    "items": [
+      {
+        "title": "Writing a logline",
+        "text": "One sentence that says who it’s about, what they want, and what’s in the way.",
+        "lesson": "2.1"
+      },
+      {
+        "title": "Structure for a one-minute film",
+        "text": "Turn that sentence into five beats.",
+        "lesson": "2.2"
+      },
+      {
+        "title": "Writing with AI",
+        "text": "Five steps for writing with an assistant.",
+        "lesson": "2.3"
+      },
+      {
+        "title": "Writing the example film",
+        "text": "All five steps on Liability, in one real conversation.",
+        "lesson": "2.4"
+      },
+      {
+        "title": "Your script",
+        "text": "Post your logline and your page, and keep the chat they came from.",
+        "lesson": "2.5"
+      }
+    ]
+  },
+  "notes": {
+    "title": "What it costs",
+    "items": [
+      "No credits. Writing happens in the chat, and a line only costs credits when it’s shot.",
+      "We tested two lines from a draft, at 60 credits each. Neither came out.",
+      "The page tells you what the shoot will cost. At 60 credits a shot, a one-minute film is 12 shots: 720 credits, before any retakes."
+    ]
+  },
+  "chapters": [
+    {
+      "seconds": 0,
+      "title": "Liability: four shots, no story yet",
+      "text": [
+        "Four shots from Liability. They look expensive, and they were. But what is this film about? You can’t say yet. Liability is the example film for most of this module. We write it first, then you write yours."
+      ]
+    },
+    {
+      "seconds": 35,
+      "title": "A story, or a mood reel?",
+      "text": [
+        "Module 2 asks one question: what makes a short film a story, instead of a mood reel? Somebody wants something. Something’s in the way. And they make a choice. This is the loop’s first stage: story. It comes before any shot, because a sentence costs nothing, and if it’s wrong, you change a word."
+      ]
+    },
+    {
+      "seconds": 57,
+      "title": "The five lessons",
+      "text": [
+        "There are five lessons. In the first, you write a logline: one sentence that says who it’s about, what they want, and what’s in the way. In the second, you turn it into five beats, for a one-minute film. In the third, you learn five steps for writing with an assistant. In the fourth, we use all five on Liability, in one real conversation. And in the fifth, you post your page."
+      ]
+    },
+    {
+      "seconds": 84,
+      "title": "What the AI does, and what you do",
+      "text": [
+        "Here’s how the work splits. Your assistant interviews you, offers options, and does the typing. A fresh chat reads the draft against five questions. You bring the ideas, pick from the options, and decide what each note means. The ideas are yours. The assistant draws them out."
+      ]
+    },
+    {
+      "seconds": 105,
+      "title": "What it costs: no credits",
+      "text": [
+        "What it costs: no credits. Writing happens in the chat. A line only costs credits when it’s shot. We tested two lines from a draft, at 60 credits each, and neither came out. And the page tells you what the shoot will cost. At 60 credits a shot, a one-minute film is 12 shots: 720 credits, before any retakes."
+      ]
+    },
+    {
+      "seconds": 130,
+      "title": "What you post, and why you keep the chat",
+      "text": [
+        "At the end, you post your logline and your page, with three short lines. Then keep the chat it came from. When a shot won’t come out the way you wrote it, you’ll rewrite the line there. That’s Module 2. Next: writing a logline."
+      ]
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 import { BOOKS } from '@/data/books'
-import { COURSES } from '@/data/courses'
+import { COURSES, lessonReleaseTime } from '@/data/courses'
+import { LESSON_PAGES, lessonPageAt } from '@/data/lessonPages'
 import { SERVICES } from '@/data/services'
 import { DEMOS } from '@/data/demos'
 import { TOOL_DESK } from '@/data/tool-desk'
@@ -11,7 +12,7 @@ const SITE = 'Micheal Lanham'
 const fit = (...sentences: string[]) => sentences.reduce((text, sentence) => !text ? sentence : `${text} ${sentence}`.length <= 160 ? `${text} ${sentence}` : text, '')
 // Social cards, built by scripts/build-social.mjs: books and demos have their own; every other page shares the site's.
 const CARDS: Record<string, { image: string; alt: string }> = SOCIAL
-export const PAGE_PATHS = ['/', '/research/', '/books/', '/courses/', '/films/', '/work/', '/demos/', ...BOOKS.map(book => `/books/${book.slug}/`), ...COURSES.map(course => `/courses/${course.slug}/`), TOOL_DESK.path, ...SERVICES.map(service => `/work/${service.slug}/`), ...DEMOS.map(demo => `/demos/${demo.slug}/`)]
+export const PAGE_PATHS = ['/', '/research/', '/books/', '/courses/', '/films/', '/work/', '/demos/', ...BOOKS.map(book => `/books/${book.slug}/`), ...COURSES.map(course => `/courses/${course.slug}/`), TOOL_DESK.path, ...LESSON_PAGES.map(page => page.path), ...SERVICES.map(service => `/work/${service.slug}/`), ...DEMOS.map(demo => `/demos/${demo.slug}/`)]
 
 export function getMetadata(path: string) {
   const normalized = path.endsWith('/') ? path : `${path}/`
@@ -25,14 +26,15 @@ export function getMetadata(path: string) {
   else if (normalized === '/demos/') { title = 'Interactive AI demos'; description = 'Learn by doing with The Selection Engine, The Instinct Engine, The Difference Engine, and three neural-network teaching games.' }
   else if (normalized.startsWith('/books/')) { const book = BOOKS.find(item => normalized === `/books/${item.slug}/`); if (book) { title = book.title.length > 48 ? book.title.split(' — ')[0] : book.title; description = fit(`${book.title} by Micheal Lanham.`, book.audience) } }
   else if (normalized === TOOL_DESK.path) { title = 'Tool Desk — Learn AI Filmmaking'; description = 'Current tools and prices for the free Learn AI Filmmaking video course: Runway plans and model rates, DaVinci Resolve, and what a short film costs.' }
+  else if (lessonPageAt(normalized)) { const page = lessonPageAt(normalized)!; title = page.searchTitle; description = page.description }
   else if (normalized.startsWith('/courses/')) { const course = COURSES.find(item => normalized === `/courses/${item.slug}/`); if (course) { title = `${course.title} video course`; description = fit('A free video course on YouTube by Micheal Lanham.', course.tagline, `${course.size[0].toUpperCase()}${course.size.slice(1)}.`) } }
   else if (normalized.startsWith('/work/')) { const service = SERVICES.find(item => normalized === `/work/${item.slug}/`); if (service) { title = service.title; description = service.summary } }
   else if (normalized.startsWith('/demos/')) { const demo = DEMOS.find(item => normalized === `/demos/${item.slug}/`); if (demo) { title = demo.title; description = fit(demo.description, demo.outcome, 'An interactive demo by Micheal Lanham.') } }
   const noindex = !PAGE_PATHS.includes(normalized)
   if (noindex) { title = 'Page not found'; description = 'Explore books, interactive AI demos, and ways to work with Micheal Lanham.' }
   // A page that asks not to be indexed has no canonical address to point to.
-  // The Tool Desk shares its course's card; every other page without its own shares the site's.
-  const card = CARDS[normalized] ?? (normalized === TOOL_DESK.path ? CARDS[TOOL_DESK.coursePath] : undefined) ?? CARDS['/']
+  // The Tool Desk and the lesson pages share their course's card; every other page without its own shares the site's.
+  const card = CARDS[normalized] ?? (normalized.startsWith(TOOL_DESK.coursePath) ? CARDS[TOOL_DESK.coursePath] : undefined) ?? CARDS['/']
   const type = BOOKS.some(book => normalized === `/books/${book.slug}/`) ? 'book' : 'website'
   return { title: normalized === '/' ? title : `${title} — Micheal Lanham`, description, canonical: noindex ? undefined : ORIGIN + normalized, noindex, image: ORIGIN + card.image, imageAlt: card.alt, type }
 }
@@ -61,6 +63,7 @@ export function getStructuredData(path: string) {
   const course = COURSES.find(item => normalized === `/courses/${item.slug}/`)
   const service = SERVICES.find(item => normalized === `/work/${item.slug}/`)
   const demo = DEMOS.find(item => normalized === `/demos/${item.slug}/`)
+  const page = lessonPageAt(normalized)
   if (normalized === '/') {
     graph.push({ '@type': 'WebSite', '@id': `${ORIGIN}/#website`, name: SITE, url: `${ORIGIN}/`, publisher: { '@id': PERSON_ID } })
     graph.push({ '@type': 'ProfilePage', name: getMetadata('/').title, url: `${ORIGIN}/`, mainEntity: PERSON })
@@ -75,6 +78,10 @@ export function getStructuredData(path: string) {
     graph.push(breadcrumbs(normalized, service.title))
   } else if (demo) {
     graph.push(breadcrumbs(normalized, demo.title))
+  } else if (page) {
+    const parent = COURSES.find(item => TOOL_DESK.coursePath === `/courses/${item.slug}/`)!
+    graph.push({ '@type': 'VideoObject', name: page.title, description: page.description, thumbnailUrl: [`https://i.ytimg.com/vi/${page.videoId}/maxresdefault.jpg`], uploadDate: new Date(lessonReleaseTime(page.lesson)).toISOString(), duration: `PT${page.length.replace(':', 'M')}S`, embedUrl: `https://www.youtube.com/embed/${page.videoId}`, url: getMetadata(path).canonical, inLanguage: 'en', isAccessibleForFree: true, isPartOf: { '@type': 'Course', name: parent.title, url: ORIGIN + TOOL_DESK.coursePath }, publisher: { '@id': PERSON_ID, '@type': 'Person', name: SITE } })
+    graph.push(trail([{ name: 'Home', path: '/' }, { name: SECTIONS.courses, path: '/courses/' }, { name: parent.title, path: TOOL_DESK.coursePath }, { name: page.title, path: normalized }]))
   } else if (normalized === TOOL_DESK.path) {
     const parent = COURSES.find(item => TOOL_DESK.coursePath === `/courses/${item.slug}/`)!
     graph.push(trail([{ name: 'Home', path: '/' }, { name: SECTIONS.courses, path: '/courses/' }, { name: parent.title, path: TOOL_DESK.coursePath }, { name: 'Tool Desk', path: normalized }]))

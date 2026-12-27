@@ -1,0 +1,104 @@
+{
+  "steps": {
+    "title": "The four steps",
+    "items": [
+      {
+        "title": "Write one line",
+        "text": "Someone notices something, and it changes things. If your line needs the words “and then”, it’s too long for three shots."
+      },
+      {
+        "title": "Split it into three shots",
+        "text": "Shot one shows the place, shot two shows the person, and shot three shows what changes. Each one gets five seconds and one action."
+      },
+      {
+        "title": "Let your assistant draft the prompts",
+        "text": "Paste in the request from the lesson files, with your line at the top."
+      },
+      {
+        "title": "Read the draft as the director",
+        "text": "Ask of every prompt: what does this shot have to show, and will it be big enough to see?"
+      }
+    ]
+  },
+  "prompts": [
+    {
+      "title": "The shot prompt template",
+      "intro": "Fill in the parts in square brackets, and keep the light and look words the same in all three shots.",
+      "parts": [
+        "[Shot size] of [who or what, doing one thing]. [Camera move]. [Light and look]. No text."
+      ]
+    },
+    {
+      "title": "Our three prompts",
+      "intro": "For No Quarter: the place, the person and what changes.",
+      "parts": [
+        "Wide shot of a single patched grey sail emerging from thick fog on a flat calm sea at dawn. Slow push in. Cold blue dawn light, haze, real ocean water, 35mm film look, fine grain. No text.",
+        "Medium shot of a young Black woman with cropped hair and a torn cream linen shirt, standing at the rail of a wooden ship, raising a brass spyglass to her eye. Slow push in. Cold blue dawn light, fog behind her, 35mm film look, fine grain. No text.",
+        "Low angle shot of a black flag with a white skull and crossed bones unfurling and snapping in the wind at the top of a ship’s mast. Static camera. Cold blue dawn light, fog, 35mm film look, fine grain. No text."
+      ]
+    }
+  ],
+  "notes": {
+    "title": "What happened when we tried it",
+    "items": [
+      "The assistant’s draft followed the template, but the sail in our line was gone from shot one.",
+      "We generated its third shot exactly as written. It’s a good-looking ship, and you can’t tell what it’s flying.",
+      "With the flag alone, seen from below, you can see the skull. It cost the same 60 credits."
+    ]
+  },
+  "chapters": [
+    {
+      "seconds": 0,
+      "title": "Three shots from one line of text",
+      "text": [
+        "A sail, a woman with a spyglass, and a black flag. You already know what’s about to happen, and nobody said a word. That film started as one line of text. It took three prompts and one hundred and eighty credits. In this lesson, you’ll write your one line and turn it into three prompts. In the next one, you’ll generate them."
+      ]
+    },
+    {
+      "seconds": 38,
+      "title": "Write one line: someone notices",
+      "text": [
+        "Start with your film goal from the last lesson. That sentence describes a whole film. Today you only need one moment from it, so write one line in this shape. Someone notices something, and it changes things. Here’s ours. A lookout sees a sail in the fog, and it’s flying the black flag. One person, one thing noticed, one change. If your line needs the words and then, it’s too long for three shots. Cut it back to the moment."
+      ]
+    },
+    {
+      "seconds": 70,
+      "title": "Split the line into three shots",
+      "text": [
+        "Now split that line into three shots. Shot one shows the place. Shot two shows the person. Shot three shows what changes. For us, that’s the sail, the lookout, and the flag. Each shot gets five seconds and one action. A five-second clip can do one thing well. Ask for two, and you’ll often get neither. And save the change for shot three, so the audience finds out last."
+      ]
+    },
+    {
+      "seconds": 98,
+      "title": "The four-part prompt template",
+      "text": [
+        "Here’s the template. It has four parts. The size of the shot. Who or what, doing one thing. How the camera moves. And the light and look.",
+        "Here’s shot one. Wide shot. That’s the size. A single patched grey sail, emerging from thick fog. That’s the subject and its one action. Slow push in. That’s the camera. Cold blue dawn light, thirty-five millimeter film look. That’s the light and look. Finish with no text, so the model doesn’t try to write on your picture. Now the part that makes three shots look like one film.",
+        "Keep the light and look the same in all three. Module three covers what each of these choices does. Today, you only need to fill in the blanks."
+      ]
+    },
+    {
+      "seconds": 144,
+      "title": "Let your assistant draft the prompts",
+      "text": [
+        "You don’t have to write these alone. Open your assistant and paste in the request from this lesson’s resources, with your line at the top. Here’s what came back for ours, unedited. It followed the template, and it kept the look the same in all three shots."
+      ]
+    },
+    {
+      "seconds": 159,
+      "title": "Read the draft as the director",
+      "text": [
+        "Now read it as the director. Shot one is an empty crow’s nest. Our line says a sail in the fog, and the sail is gone. Shot three is the bigger problem. We generated it exactly as written. It’s a good-looking ship, and you can’t tell what it’s flying. The flags are tiny, right at the top of the frame, and the whole film depends on that flag.",
+        "So we put the sail in shot one, and we made shot three the flag alone, seen from below. It cost the same sixty credits, and now you can see the skull. Ask this of every prompt. What does this shot have to show, and will it be big enough to see? The assistant writes the draft. You decide what the shot has to show."
+      ]
+    },
+    {
+      "seconds": 210,
+      "title": "Now write yours",
+      "text": [
+        "Every prompt in this lesson is in your resources, as a template. Copy it, fill in the blanks for your film, and check it against ours.",
+        "Now do yours. Write your one line. Split it into the place, the person, and the change. Have your assistant draft three prompts, then edit them yourself. Check three things. One action per shot. The same light and look in all three. And the thing that matters is big enough to see. Save each prompt as a text file in your film’s takes folder. Next, you’ll generate them, and you’ll see exactly what they cost."
+      ]
+    }
+  ]
+}

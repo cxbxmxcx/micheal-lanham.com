@@ -1,0 +1,59 @@
+{
+  "steps": {
+    "title": "What to do with your film",
+    "items": [
+      {
+        "title": "Post it",
+        "text": "Attach your film and add three short lines: what it cost, what surprised you, and the one thing you’d change."
+      },
+      {
+        "title": "Keep it",
+        "text": "Name it “first film”, leave it in your master folder, and never export over it. At the end of the course, you’ll play it next to your finished film."
+      },
+      {
+        "title": "Watch it once more",
+        "text": "Do you care what happens next? If not, you have a mood, not a story. Turning it into a story is the next module."
+      }
+    ]
+  },
+  "notes": {
+    "title": "Our three lines, for No Quarter",
+    "items": [
+      "What it cost: 185 credits.",
+      "What surprised us: the music ignored the hit we asked for.",
+      "What we’d change: the sail, because the camera runs into it."
+    ]
+  },
+  "chapters": [
+    {
+      "seconds": 0,
+      "title": "You made a film",
+      "text": [
+        "You made a film. It has a beginning and an end. It has music. And you can send it to someone. Not long ago, it was one line of an idea. Before you go any further, do two things with it. Post it, and keep it."
+      ]
+    },
+    {
+      "seconds": 27,
+      "title": "Post it, with three lines",
+      "text": [
+        "First, post it. Open the community, start a new post, and attach your film. Then add three short lines. What it cost. What surprised you. And the one thing you’d change. Here are ours. One hundred and eighty-five credits. The music ignored the hit we asked for. And we’d reshoot the sail, because the camera runs into it. Post yours even if you don’t love it. A film only counts once someone else has seen it."
+      ]
+    },
+    {
+      "seconds": 57,
+      "title": "Keep it, and never export over it",
+      "text": [
+        "Second, keep it. Name the file first film, leave it in your master folder, and never export over it. At the end of the course, you’ll play it next to your finished film. It’s the clearest way to see what you’ve learned."
+      ]
+    },
+    {
+      "seconds": 74,
+      "title": "Do you care what happens next?",
+      "text": [
+        "Now watch yours one more time, and ask one question. Do you care what happens next?",
+        "Ours has a ship, a lookout and a pirate flag, and it looks expensive. But we don’t know who she is, or what she wants. That’s a mood, not a story. Turning it into a story is the next module.",
+        "You’re done when your film is posted with its three lines, and the file is safe in your master folder. This module asked whether you can make a film today. You just did. Next, you’ll write a logline, one sentence that says what your film is about."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "steps": {
+    "title": "The six films",
+    "items": [
+      {
+        "title": "No Quarter",
+        "text": "A survival drama at sea. Fifteen seconds, from five takes of picture for 300 credits and 27 more for the sound. It’s the film the course finishes from end to end."
+      },
+      {
+        "title": "Liability",
+        "text": "Science fiction with a deadpan android narrator. It’s the story film, written from a logline to a one-page script."
+      },
+      {
+        "title": "Show and Tell",
+        "text": "A clay comedy about a pet dinosaur that grows every time it eats. It’s the design film: a look book and a character sheet."
+      },
+      {
+        "title": "Burnout",
+        "text": "A getaway driver, rain and neon. The whole 90-second chase is on paper before a single credit is spent."
+      },
+      {
+        "title": "Point Last Seen",
+        "text": "A night search in a birch forest, and a voice that keeps calling. It’s the sound film, and the complete one: 60 seconds, cut and mixed."
+      },
+      {
+        "title": "Seventh in Line",
+        "text": "A shy royal beekeeper with an army at the gates. It’s the effects film: one swarm, prompted and then composited."
+      }
+    ]
+  },
+  "notes": {
+    "title": "What to watch for in your own film",
+    "items": [
+      "Water is the hardest thing you can ask a video model for.",
+      "A lead with no face can’t drift, and never needs lip-sync.",
+      "Models drift toward glossy CG unless your prompts defend the style.",
+      "A creature can be mostly sound, and sound is the cheapest scare there is.",
+      "An effects film needs one great moment."
+    ]
+  },
+  "chapters": [
+    {
+      "seconds": 0,
+      "title": "Five films, with their own sound",
+      "text": [
+        "[The sea; the score] [Engine and rain] [The dust storm roars] [A hum swells to a roar] [Rain; the score swells] A sail, a jump, a storm, a swarm, and one lamp too many: five of this course’s six example films, with their own sound."
+      ]
+    },
+    {
+      "seconds": 24,
+      "title": "Why all six are hard to shoot",
+      "text": [
+        "In the welcome, they got one line each: a pirate drama, a night-time horror, a deadpan android, a clay comedy, a car chase, and a fantasy epic. All six would cost a fortune to shoot for real. That’s deliberate: hard films are where the models fail, and where there’s the most to teach."
+      ]
+    },
+    {
+      "seconds": 46,
+      "title": "No Quarter: the film we finish",
+      "text": [
+        "First, No Quarter: a survival drama at sea, with pirates, in a photoreal 35 mm look. A patched sail in the dawn fog, a lookout and her spyglass, and the black flag. For real, that’s a tall ship, a crew, and open water. And water is the hardest thing you can ask a video model for. Here’s the whole film. [The sea; the film’s score] [A ship’s bell; the score swells] AMA: Black flag! All hands!",
+        "Fifteen seconds. Five takes of picture, 300 credits, and 27 more for its sound. Module 1 makes its first cut in your first hour: three shots, cut to music. Module 4 re-cuts it in Resolve, and adds the sea, a shout and a bell. Module 10 grades it. Module 11 releases it. It’s the film the course finishes end to end, and your first film starts exactly this size."
+      ]
+    },
+    {
+      "seconds": 105,
+      "title": "Liability: the story film",
+      "text": [
+        "Second, Liability: a science-fiction drama with a deadpan android narrator. Bone-white armour, a featureless black faceplate, a moon under a ringed gas giant. For real: an alien desert, a collapsing drilling rig, and this dust storm. [The dust storm roars] Liability is the story film. Module 2 writes it with an AI partner, from logline to one-page script. Module 4 practises cuts on its clips, Module 6 turns its stills into motion, and Module 7’s Kuleshov lesson cuts the blank faceplate three ways.",
+        "It’s never finished as one film; it doesn’t need to be. Watch the faceplate: a lead with no face can’t drift, and never needs lip-sync."
+      ]
+    },
+    {
+      "seconds": 154,
+      "title": "Show and Tell: the design film",
+      "text": [
+        "Third, Show and Tell: a clay comedy. A boy brings his pet dinosaur to show-and-tell, and it grows every time it eats. For real, that’s years of stop-motion: a class of puppets, and one dinosaur at 5 sizes. Ours grows in one take.",
+        "That take cost 100 credits. The same shot on two other models broke the character: hamster cheeks on one, dog ears on the other. Show and Tell is the design film: Module 3 builds its look book and character sheet, and lesson 6.4 prices the dinosaur, model against model. Watch the clay: models drift toward glossy CG unless your prompts defend the style."
+      ]
+    },
+    {
+      "seconds": 197,
+      "title": "Burnout: from plan to cut",
+      "text": [
+        "Fourth, Burnout: action. A getaway driver, the partner who double-crosses her, and a battered orange hatchback, in rain and neon. For real: closed streets, stunt drivers, crashes, and a car jumping between buildings. Here’s that jump, from the rough cut. [The engine; the jump lands]",
+        "Burnout goes from plan to cut. Module 5 boards the whole 90-second chase before a single credit is spent. Module 6 shoots its 46 rows, every take and credit logged. Module 7 cuts it: eight lessons of craft, then this rough cut, built by an assistant in Resolve making the cuts we name. Watch for the boards: that jump existed on paper first."
+      ]
+    },
+    {
+      "seconds": 244,
+      "title": "Point Last Seen: the sound film",
+      "text": [
+        "Fifth, Point Last Seen: horror. A night search for a missing hiker, in heavy rain, in a birch forest. And a voice that keeps calling after the radio says he’s been found. For real: night rain, a helicopter, a search line, and a creature. Here’s the end of the search, with its finished mix. [Rain; the line of lamps] [A breath; the line, muffled] [A radio squelch, on the lamp] [A swell; the drone rises] One headlamp too many.",
+        "Point Last Seen is the sound film, and the course’s complete one: a 60-second film, cut and mixed. Module 2 scales its structure, lesson 5.3 boards one scene of it, lesson 6.2 directs its takes. Then Module 8 builds everything you just heard: the rain, the radio, the voice, the music. Watch what stays unseen: the creature is mostly sound, and sound is the cheapest scare there is."
+      ]
+    },
+    {
+      "seconds": 301,
+      "title": "Seventh in Line: the effects film",
+      "text": [
+        "Sixth, Seventh in Line: a fantasy epic comedy. The old king dies, and at the funeral feast his heirs go down one by one, until the only one left is the seventh in line: a shy royal beekeeper, with an army at the gates. For real: a castle, an army of thousands, and a swarm. Here’s what she does about it. [A hum swells to a roar] She opens the hives.",
+        "Lesson 6.3 holds 7 faces through one toast, nobody swapping. Module 9 builds the swarm twice: prompted, with the 10 pillars of a believable effect written into the words, and composited in Fusion, layer by layer, its sound placed in the mix. Seventh in Line is never finished whole. That’s the lesson: an effects film needs one great moment."
+      ]
+    },
+    {
+      "seconds": 352,
+      "title": "The Traveler, and your film",
+      "text": [
+        "One more, outside the six: The Traveler. The course’s author made it in 2024, with that year’s tools. In 2026, we remade it with everything this course teaches, and the remake is the course’s trailer. The last two lessons play them side by side and ask, of every difference: did a decision make it, or did the tool? Here’s how it opens.",
+        "Don’t pick it up. Look at him. Thinks it’s his lucky day. Nobody ever listens. And that’s all we’ll show: the rest waits for the last module, beside your own premiere. Seven films on the shelf, and one empty slot. Your film is the next one. Next: lesson 0.3. Set up your AI studio."
+      ]
+    }
+  ]
+}

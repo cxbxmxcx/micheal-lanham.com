@@ -1,0 +1,123 @@
+{
+  "steps": {
+    "title": "The moves, and what they say",
+    "items": [
+      {
+        "title": "Static",
+        "text": "The camera doesn’t move at all. A still frame lets the audience look, and it’s the one you’ll use most."
+      },
+      {
+        "title": "Pan and tilt",
+        "text": "The camera turns while it stays in one place. Pan sideways to look along something, like a row of faces. Tilt up or down to measure something tall."
+      },
+      {
+        "title": "Push in and pull out",
+        "text": "The camera travels. A push in says: this matters. A pull out says: look where we are."
+      },
+      {
+        "title": "Tracking",
+        "text": "The camera travels alongside someone who’s moving, and we go with them."
+      },
+      {
+        "title": "Crane",
+        "text": "The camera lifts into the air. Films often use it to close a scene."
+      }
+    ]
+  },
+  "prompts": [
+    {
+      "title": "The sentences we used",
+      "intro": "One move for each five-second shot, added to the prompt for our clay comedy.",
+      "parts": [
+        "Pan: Slow pan right. The camera stays in one place and turns to the right along the row of desks, passing more clay children, each one gasping with wide eyes at something off screen.",
+        "Tilt: The camera tilts up slowly from the frozen kids at their desks, rising up Pickles’ huge body to end on his head and the patch of sky showing through the hole in the roof.",
+        "Push in: Slow push in. The camera moves steadily forward toward the small green dinosaur peeking out of the red shoebox, until his face fills most of the frame.",
+        "Pull out: Slow pull out. The camera moves steadily backward, away from the boy and the red shoebox, revealing more and more of the classroom around him: rows of small wooden desks with clay children watching him.",
+        "Tracking: Tracking shot. The camera travels sideways to the right at the dinosaur’s walking pace, keeping him in the same place in the frame as he walks across the playground; the fence, trees and hills slide past behind him."
+      ]
+    },
+    {
+      "title": "Ask which move your shot needs",
+      "intro": "In the chat where you designed the shot.",
+      "parts": [
+        "That prompt gave me the shot I wanted. Now the camera. It’s a [length]-second shot, and it starts on that picture. Should the camera move? Give me three options, and make one of them no move at all. For each one, name the move in standard film terms and say in one sentence what it tells the audience. Don’t pick one."
+      ]
+    }
+  ],
+  "notes": {
+    "title": "What happened when we tried it",
+    "items": [
+      "By the end of the pan, the camera had run out of our picture, so the model invented new children.",
+      "On the first crane shot, the camera barely rose. For the retake, we said how high, “above the treetops”, and told everyone in the shot to stay where they are.",
+      "We ran two prompts with no camera words, and the camera stayed still both times. We write “static camera” anyway.",
+      "Every clip is five seconds in Kling 3.0 Pro, at 60 credits."
+    ]
+  },
+  "chapters": [
+    {
+      "seconds": 0,
+      "title": "The same shot, with a tilt up",
+      "text": [
+        "This is the shot we designed in the last lesson. Here’s the same shot, with one sentence about the camera. The picture didn’t change. The camera moved, and now we feel how tall he is. That sentence had a name in it: tilt up. This lesson gives you the names of the camera’s moves, and what each one says."
+      ]
+    },
+    {
+      "seconds": 26,
+      "title": "Static: the move you’ll use most",
+      "text": [
+        "You’ve already used two of them. In your first film, the prompt had a place for the camera move, and ours said slow push in, or static camera.",
+        "Start with static. The camera doesn’t move at all, and it’s the one you’ll use most. A still frame lets the audience look. Every moving shot in the last lesson was static. Do you have to write it? We tested that twice, with no camera words in the prompt. Both times, the camera stayed still. We write it anyway. It’s two words, and it says we chose it."
+      ]
+    },
+    {
+      "seconds": 65,
+      "title": "Pan and tilt, and the end of the pan",
+      "text": [
+        "Two moves turn the camera while it stays in one place. A pan turns it sideways. Use it to look along something, like a row of faces. A tilt turns it up or down. Use it to measure something tall.",
+        "Now watch the end of the pan. It ran out of our picture, so the model invented new children. When the camera leaves the frame you designed, the model fills in the rest."
+      ]
+    },
+    {
+      "seconds": 93,
+      "title": "Push in, pull out and tracking",
+      "text": [
+        "Three moves carry the camera itself. A push in travels toward the subject. It says: this matters. A pull out travels away. It says: look where we are.",
+        "These two shots start on the same picture. Push in, and the shot is about the dinosaur. Pull out, and it’s about a room full of people watching. The move decides what the shot means.",
+        "A push in or a pull out is also a trip between two framings. The push in starts as a medium shot and ends as a close-up.",
+        "The third is a tracking shot. The camera travels alongside someone who’s moving, and we go with them."
+      ]
+    },
+    {
+      "seconds": 140,
+      "title": "Crane shot: a failed take, a retake",
+      "text": [
+        "The biggest move lifts the camera into the air. It’s a crane shot, and films often use it to close a scene. Here’s our first try.",
+        "The camera barely rose, and the dinosaur turned his head instead. For the retake, we changed two things, and only two. We said how high: higher and higher, above the treetops. And we told everyone in the shot to stay where they are. That time, it went there. A retake costs another sixty credits.",
+        "And one rule for all of them: one move per shot. Five seconds has room for one."
+      ]
+    },
+    {
+      "seconds": 185,
+      "title": "Ask your assistant for three options",
+      "text": [
+        "For our own shot, we went back to the chat from last lesson. It still had the whole conversation. We asked: should the camera move? Give me three options, and make one of them no move at all.",
+        "It offered a static shot, a slow push in, and a tilt up. We took the tilt, because it finishes what the shot started: a kid looking up. Then we asked for one sentence to add to the prompt. That’s the shot this lesson opened on."
+      ]
+    },
+    {
+      "seconds": 223,
+      "title": "Now choose your moves",
+      "text": [
+        "Now your three shots from the last lesson. For each one, choose one move, or keep the camera static, and write down what the move says. If you’re stuck, go back to your chat and ask for three options, with no move as one of them. Then write the move into the prompt. You don’t need to generate anything yet. Every move in this lesson, and the request we typed, are in the resources."
+      ]
+    },
+    {
+      "seconds": 250,
+      "title": "Templates, and when you’re done",
+      "text": [
+        "Every prompt in this lesson is in your resources, as a template. Copy it, fill in the blanks for your film, and check it against ours.",
+        "You’re done when each of your three shots has one move, or the words static camera, and a reason. Next, lighting."
+      ]
+    }
+  ]
+}

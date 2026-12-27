@@ -1,0 +1,119 @@
+{
+  "steps": {
+    "title": "The cut by hand, in the free version",
+    "items": [
+      {
+        "title": "Bring everything in",
+        "text": "Open a new project and go to the Edit page. Drag your three takes and your music into the Media Pool, then drag the shots onto the timeline, in order."
+      },
+      {
+        "title": "Trim each shot",
+        "text": "Press T for Trim mode, and drag the end of a shot back to where it stops working. The shots after it move up to close the gap."
+      },
+      {
+        "title": "Line up the hit",
+        "text": "Put the music on the audio track and shorten it, so it runs two seconds past your last shot. Still in Trim mode, drag its waveform sideways until a big spike sits under the first frame of that shot."
+      },
+      {
+        "title": "Check the cuts",
+        "text": "Step through both cuts with the arrow keys, and look for black frames."
+      },
+      {
+        "title": "Export",
+        "text": "On the Deliver page, choose the H.264 Master preset, name the file and save it in your film’s master folder. Click Add to Render Queue, then Render All."
+      }
+    ]
+  },
+  "prompts": [
+    {
+      "title": "The music request",
+      "intro": "In Runway’s Audio tab, search for music. Paste this into the description, fill in the parts in square brackets and set the length. Music models don’t keep time, so expect to slide the track.",
+      "parts": [
+        "[Mood] cinematic instrumental for a short film [where it’s set]. [Instruments] for the first [seconds before the hit] seconds, [what builds underneath]. At exactly [seconds] seconds, one huge [instruments] hit. Then [how it ends] by [length] seconds. Instrumental, no vocals."
+      ]
+    }
+  ],
+  "notes": {
+    "title": "What happened when we tried it",
+    "items": [
+      "We asked for 15 seconds of music with one huge hit at eight. We got 24 seconds, with big hits at 11 and 16. It cost five credits.",
+      "We cut our first shot at three seconds. After that, the camera runs into the sail.",
+      "An assistant built the cut in Resolve Studio with no errors, and it was still wrong: one black frame at both cuts. Whoever makes the cut, you check it."
+    ]
+  },
+  "chapters": [
+    {
+      "seconds": 0,
+      "title": "Three shots, cut to music",
+      "text": [
+        "Those are the same three shots from the last two lessons. Now they have an order and a rhythm, and the flag lands on a hit in the music. In this lesson, you’ll get a piece of music, look hard at your three shots, decide where to cut, and export your first film."
+      ]
+    },
+    {
+      "seconds": 37,
+      "title": "Make the music in Runway",
+      "text": [
+        "Start with the music. In Runway, open the Audio tab and search for music. Describe the mood, ask for big hits, and set the length. Ours cost five credits. If you already have a track you have the rights to, use that instead. Here’s what we asked for. Fifteen seconds, with one huge hit at eight seconds. Here’s what came back. Twenty-four seconds, with big hits at eleven and sixteen.",
+        "Music models don’t keep time for you. That’s fine, because you only need to line up one hit with one cut."
+      ]
+    },
+    {
+      "seconds": 71,
+      "title": "Composition: where the eye goes",
+      "text": [
+        "Before you cut anything, look at what’s in each frame. Composition is where things sit in the picture, and it tells the viewer where to look.",
+        "Our sail sits in the middle of the frame, with nothing but fog and water on both sides. All that empty space makes it feel alone, and a long way from anywhere. The lookout stands left of center, facing right, with open water in front of her. That open space is called look room, and it makes you wonder what she’s looking at.",
+        "The flag is shot from below. A low angle makes it feel bigger than you, and the mast and the ropes all lead your eye up to it. You asked for those things in your prompts. Now check that you got them. In each of your shots, find the main subject, and ask where your eye goes first."
+      ]
+    },
+    {
+      "seconds": 127,
+      "title": "Editing: order, length and the cut",
+      "text": [
+        "Now the editing. Editing is deciding what the viewer sees, in what order, and for how long. In a film this short, three decisions do most of the work. First, the order. Each shot should raise a question that the next shot answers. A sail. Whose is it? A woman with a spyglass. What does she see? The flag answers both. Second, the length.",
+        "Cut when a shot has done its job, not when the clip runs out. Our sail has done its job in three seconds. After that, the camera runs into it. The lookout’s shot pushes in until we’re right on her eye, so she gets all five.",
+        "Third, the cut itself. Change the size of the shot at every cut, because two shots the same size in a row can look like a mistake.",
+        "And think about where the viewer is looking. At a cut, their eye is still where the last shot left it. Here, her eye is close to where the skull appears next, so the viewer barely has to look away.",
+        "Module three goes deeper on composition, module four puts you in the editor, and module seven goes deeper on editing. For now, write one line for each of your three shots. What question does it raise, and when has it done its job?"
+      ]
+    },
+    {
+      "seconds": 211,
+      "title": "An AI assistant builds it in Resolve",
+      "text": [
+        "Here’s how we built ours. Resolve Studio can connect to an AI assistant, so the assistant can work in the editor directly. We gave it one job, in plain language. Make a new project. Import the three takes and the music. Use the first three seconds of shot one, then all of shots two and three. Then put a big hit on the first frame of shot three.",
+        "It measured the track and found those two hits, a little over five seconds apart. That’s close to the length of our middle shot. So it started the music eight seconds in. The second hit lands on the flag, and the first lands at the end of the sail, just before the shot changes."
+      ]
+    },
+    {
+      "seconds": 253,
+      "title": "Check its work: two black frames",
+      "text": [
+        "Now check its work. The build ran with no errors, and it was still wrong. Each clip came out one frame short, so there was one black frame at both cuts. That’s a twenty-fourth of a second, and you’d see it as a flash. We rebuilt it, then checked every frame. Three hundred and sixty frames, and no gaps between the shots. Whoever makes the cut, you check it."
+      ]
+    },
+    {
+      "seconds": 279,
+      "title": "The same cut by hand, free version",
+      "text": [
+        "You can do all of this by hand in the free version. Open a new project and go to the Edit page. Drag your three takes and your music into the Media Pool. Drag the three shots onto the timeline, in order. Press T for Trim mode, and drag the end of any shot back to where it stops working. The shots after it move up to close the gap.",
+        "Drag the music onto the audio track, and shorten it so it runs two seconds past your last shot. Now find a big spike in the waveform. Still in Trim mode, drag the waveform of the music clip sideways, until that spike sits under the first frame of your last shot. Then step through both cuts with the arrow keys, and look for black frames."
+      ]
+    },
+    {
+      "seconds": 330,
+      "title": "Export with the H.264 Master preset",
+      "text": [
+        "Now export it. Open the Deliver page and choose the H.264 Master preset. Name the file, and save it in your film’s master folder. Click Add to Render Queue, then Render All."
+      ]
+    },
+    {
+      "seconds": 346,
+      "title": "Templates, then cut yours",
+      "text": [
+        "Every prompt in this lesson is in your resources, as a template. Copy it, fill in the blanks for your film, and check it against ours.",
+        "Now cut yours. You’re done when your film runs fifteen to twenty seconds, plays from start to finish with no black flashes, and is saved in your master folder. It doesn’t have to be good. It has to be finished. Next, you’ll post it."
+      ]
+    }
+  ]
+}

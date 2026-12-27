@@ -1,0 +1,143 @@
+{
+  "steps": {
+    "title": "The three decisions",
+    "items": [
+      {
+        "title": "How far",
+        "text": "Extreme wide, wide, medium, close-up, extreme close-up. Every step closer trades place for feeling. An insert is a close shot of one object the story needs us to notice."
+      },
+      {
+        "title": "How high",
+        "text": "At eye level, we meet the character as an equal. A high angle makes them look small, and from a low angle they tower over us. Use the bird’s-eye view and the Dutch angle rarely."
+      },
+      {
+        "title": "Whose eyes",
+        "text": "The camera can be a visitor in the room, stand behind someone’s shoulder, or show exactly what one character sees."
+      }
+    ]
+  },
+  "prompts": [
+    {
+      "title": "Ask for five ways to shoot one line",
+      "intro": "When you’re stuck, give the line to your AI assistant. You choose, and you say why.",
+      "parts": [
+        "I’m making [your film: length, style, genre]. The logline: [your logline].",
+        "Here’s one line from my script: “[one line of your script]”",
+        "[Two sentences on who and what is in the scene.]",
+        "Give me five different ways to shoot that line as one shot. For each one, name the framing, the camera angle and whose point of view it is, in standard film terms, and say in one sentence what it makes the audience feel. Make them as different from each other as you can. Don’t pick one."
+      ]
+    },
+    {
+      "title": "Then ask for the prompt",
+      "intro": "In the same chat.",
+      "parts": [
+        "Number [N], because [your reason]. But [what’s wrong with it]. Keep [what to keep], and [the change]. Then write it as one image prompt that starts with the shot words."
+      ]
+    }
+  ],
+  "notes": {
+    "title": "What happened when we tried it",
+    "items": [
+      "We typed a scene with no camera in it at all. The model chose a medium shot, at eye level. That’s one test, not a rule.",
+      "One clay dinosaur, always the same size, looks tiny from above and like a giant from below.",
+      "The over-the-shoulder shot took two tries. The first time, the dinosaur came back with a long neck."
+    ]
+  },
+  "chapters": [
+    {
+      "seconds": 0,
+      "title": "One script line, three shots",
+      "text": [
+        "Theo opens the shoebox. That’s one line of a script. Here it is as a shot. And again. And again. The line didn’t change. The camera did: how far away it is, how high it is, and whose eyes it’s looking through. Film crews have had words for those three decisions for a hundred years. This lesson gives you the words."
+      ]
+    },
+    {
+      "seconds": 28,
+      "title": "Why the words matter",
+      "text": [
+        "Here’s why the words matter. A model can’t see the shot in your head. It only has what you type. We typed this scene with no camera in it at all, and the model chose for us: a medium shot, at eye level. If you want a different shot, you have to ask for it by name. Our film for this module is a clay comedy called Show and Tell.",
+        "Theo brings his pet dinosaur, Pickles, to school, and Pickles grows every time he eats something. For every shot, we’ll make three decisions."
+      ]
+    },
+    {
+      "seconds": 58,
+      "title": "How far: extreme wide and wide shots",
+      "text": [
+        "The first is how far away. The wide shots are about place. In an extreme wide shot, the place is the subject, and people are specks, or missing. It tells the audience where we are. Films often open on one, so it’s also called an establishing shot. Come closer, and you have a wide shot: the whole room, and everyone in it from head to toe. Now we know who’s here, and where they’re standing.",
+        "Use a wide shot when the audience needs the layout, or when something big has to be seen whole."
+      ]
+    },
+    {
+      "seconds": 95,
+      "title": "The medium shot",
+      "text": [
+        "A medium shot frames one person from about the waist up. It’s the everyday shot of film: close enough to read a face, and wide enough to see what the hands are doing. Theo, the box and Pickles all fit. When people talk in films, they’re often in medium shots. It’s also what the model gave us when we didn’t ask."
+      ]
+    },
+    {
+      "seconds": 119,
+      "title": "Close-up, extreme close-up and insert",
+      "text": [
+        "The close-up is about feeling. A face fills the frame, and there’s nowhere else to look. Use it when what matters is what someone feels. Go closer still, and it’s an extreme close-up. One detail fills the screen: an eye, a hand, a key. And there’s a close shot that isn’t of a person at all. It’s called an insert: one object, shown because the story needs us to notice it.",
+        "Pickles grows every time he eats. So the first thing he eats gets a shot of its own."
+      ]
+    },
+    {
+      "seconds": 153,
+      "title": "Five steps: trading place for feeling",
+      "text": [
+        "That’s the first decision. Five steps, from the place to the detail: extreme wide, wide, medium, close-up, extreme close-up. Notice what changed on the way in. The wide shots told us where we are. The close shots told us how it feels. Every step closer trades place for feeling."
+      ]
+    },
+    {
+      "seconds": 177,
+      "title": "How high: eye level, high and low",
+      "text": [
+        "The second decision is how high the camera is. Most shots are at eye level. The camera sits at the height of the character’s eyes, and we meet them as equals. Now lift the camera and look down. That’s a high angle, and it makes the subject look small. Here’s Pickles on his first morning at school: tiny, and no trouble at all.",
+        "Put the camera low and look up, and it’s a low angle. Now he towers over us. But this is the same dinosaur, the same size, still standing on a school desk. He hasn’t grown. The camera made him a giant. That’s what an angle does. It tells the audience how big someone is before the story does."
+      ]
+    },
+    {
+      "seconds": 219,
+      "title": "Bird’s-eye view and Dutch angle",
+      "text": [
+        "Two more angles are for special occasions. Point the camera straight down from high above, and it’s a bird’s-eye view. It turns a scene into a map, so it’s good for patterns and for scale. And tip the whole camera sideways, so the floor slopes. That’s a Dutch angle, and it says something has gone wrong. Use these two rarely. They’re the loudest words you have."
+      ]
+    },
+    {
+      "seconds": 245,
+      "title": "Whose eyes: over the shoulder and POV",
+      "text": [
+        "The third decision is whose eyes we’re looking through. So far, nobody’s. The camera has been a visitor in the room. A two-shot keeps it that way: two characters share the frame, and we watch what’s between them. Move the camera behind someone’s shoulder, and that changes. In an over-the-shoulder shot, we stand with Ms. Pemberton. We see what she sees, and her shoulder reminds us whose side we’re on.",
+        "This one took two tries. The first time, Pickles came back with a long neck. Keeping a character the same is a later lesson.",
+        "Go one step further, and we’re inside someone’s head. A point-of-view shot shows exactly what one character sees. Here, we’re in the box. We’re Pickles, and this is his first look at the class."
+      ]
+    },
+    {
+      "seconds": 297,
+      "title": "Ask your assistant for five ways",
+      "text": [
+        "You don’t have to choose alone. Here’s a harder line from our script. Pickles eats the class globe. Pop: he’s the size of a bus, and his head goes through the roof. We gave that line to an assistant, and asked for five different ways to shoot it. For each one, the framing, the angle, whose point of view it is, and what it makes the audience feel. And don’t pick one.",
+        "It came back with five. The whole room, like a dollhouse. From the ceiling, looking down. Over the teacher’s shoulder. Outside the school, like a monster movie. And number two: looking up from a kid’s desk. We took number two, because it puts the audience in a kid’s seat, and this film is for kids. But its framing was a medium close-up, too tight to see the roof go.",
+        "So we said so. Keep the low angle and the kid’s point of view, and make it wider. Then write it as one prompt that starts with the shot words. Here’s what it wrote.",
+        "And here’s the picture. A wide shot. A low angle. A kid’s point of view. Three decisions, and every one of them was ours."
+      ]
+    },
+    {
+      "seconds": 372,
+      "title": "Now do it with your script",
+      "text": [
+        "Now do it with your script. Pick three lines that matter. For each one, make the three decisions: how far, how high, and whose eyes. Then write down why, in a few words. If you’re stuck, give the line to your assistant and ask for five ways, as we did. Put the shot words at the front of a prompt, and make one still for each line.",
+        "We made ours with GPT Image, on a ChatGPT plan. Your generation account has image models too. The request we typed, and a one-page sheet of every term in this lesson, are in the resources."
+      ]
+    },
+    {
+      "seconds": 410,
+      "title": "Templates, and when you’re done",
+      "text": [
+        "Every prompt in this lesson is in your resources, as a template. Copy it, fill in the blanks for your film, and check it against ours.",
+        "You’re done when three lines of your script each have a framing, an angle and a point of view, each with a reason, and you’ve made a still of each one. You now have the words for where the camera is. Next, we move it."
+      ]
+    }
+  ]
+}

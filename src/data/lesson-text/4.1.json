@@ -1,0 +1,142 @@
+{
+  "steps": {
+    "title": "The re-cut, in order",
+    "items": [
+      {
+        "title": "Mark what mustn’t move",
+        "text": "Click the music clip, put the playhead on the hit and press M. The marker goes on the music itself, so it stays with the hit."
+      },
+      {
+        "title": "Mark the piece you want",
+        "text": "Double-click a take you didn’t use. Play it with J, K and L, press I where the piece starts and O where it ends."
+      },
+      {
+        "title": "Lock the music, then insert",
+        "text": "Click the padlock on A1. Put the playhead on the cut where the piece goes, and press F9. Everything after it moves along to make room."
+      },
+      {
+        "title": "Take the same time back",
+        "text": "Put the playhead where the cut goes and press Ctrl+\\ to split the clip. Click the piece to lose and press Delete, which closes the gap."
+      },
+      {
+        "title": "Lay a cutaway on V2",
+        "text": "Drag a marked piece onto the track above. The top track is what you see, and the shot underneath keeps running."
+      },
+      {
+        "title": "Watch it, then render",
+        "text": "Step over every cut with the arrow keys. Render it from the Deliver page under a new name, so your first film stays as it was."
+      }
+    ]
+  },
+  "prompts": [
+    {
+      "title": "The keys",
+      "intro": "DaVinci Resolve 21. The Mac keys are in brackets where they’re different.",
+      "parts": [
+        "Shift+Z: fit the whole film on screen",
+        "M: marker, on the selected clip",
+        "J, K, L: play backward, stop, play forward",
+        "Left and right arrow: one frame back or forward",
+        "I, O: mark the in point, the out point",
+        "F9 (Fn+F9 on some Mac keyboards): insert, and push everything along",
+        "F10 (Fn+F10 on some Mac keyboards): overwrite, and nothing moves",
+        "Ctrl+\\ (Command+\\): split at the playhead",
+        "B, A: blade, back to the arrow",
+        "Backspace (Delete): delete and leave a gap",
+        "Delete (Fn+Delete): delete and close the gap",
+        "Ctrl+Z (Command+Z): undo"
+      ]
+    }
+  ],
+  "notes": {
+    "title": "Two things that catch people out",
+    "items": [
+      "An insert pushes every track along, and cuts any clip in its way on the other tracks. Lock the music first.",
+      "A marker on the timeline can slide when the film moves. A marker on the music clip stays with the music."
+    ]
+  },
+  "chapters": [
+    {
+      "seconds": 0,
+      "title": "No Quarter: watch what’s missing",
+      "text": [
+        "No Quarter is this lesson’s example film. It’s the first film we made, back in module one, next to yours. We re-cut it here, one tool at a time, and then you re-cut yours. Watch what’s missing.",
+        "[The first film plays: its music, no voices.] [A big hit in the music as the flag appears.]"
+      ]
+    },
+    {
+      "seconds": 32,
+      "title": "Four moves dragging can’t do",
+      "text": [
+        "She sees something, but we never see what she sees, up close. And she never reacts. Fixing that takes four moves that dragging and trimming can’t do. Take a piece from the middle of another take. Put it between two shots. Cut a shot in two. And lay one shot over another. All four happen on the edit page."
+      ]
+    },
+    {
+      "seconds": 58,
+      "title": "The edit page’s five parts",
+      "text": [
+        "Open your first film’s project, and go to the Edit page. It has five parts. Top left, the Media Pool: every clip you’ve imported. Next to it, the source viewer. It plays a clip before it’s in your film. On the right, the timeline viewer. It plays the film itself. Below them, the toolbar. And the timeline: video tracks above, audio below.",
+        "V one is the picture, and A one is the music. Press Shift and Z to fit the whole film on screen."
+      ]
+    },
+    {
+      "seconds": 92,
+      "title": "Mark the hit that mustn’t move",
+      "text": [
+        "Before you change anything, mark what mustn’t move. Our music has a big hit, and it lands on the flag, eight seconds in. Click the music clip, put the playhead on the hit, and press M. The marker goes on the music itself. With nothing selected, M marks the timeline instead, and a timeline marker can slide when the film moves. A marker on the music stays with the hit."
+      ]
+    },
+    {
+      "seconds": 118,
+      "title": "Mark a piece: J, K, L, I and O",
+      "text": [
+        "Now find the piece you want. Import the takes you didn’t use. This is the assistant’s draft from lesson one point one: the whole ship, coming out of the fog. Double-click it, and it opens in the source viewer. Play it with J, K and L. L plays forward, J plays backward, and K stops. When the ship looks right, press I to mark the in point.",
+        "Two seconds later, press O to mark the out. Only that piece goes into the film. It isn’t quite the ship in our first shot. A borrowed piece has to match, and module seven comes back to that."
+      ]
+    },
+    {
+      "seconds": 155,
+      "title": "Lock the music, insert with F9",
+      "text": [
+        "Now put it in. Move the playhead to the cut between the lookout and the flag. There are two ways in. Insert, F nine, pushes everything after the playhead along, to make room. Overwrite, F ten, covers whatever’s there, and nothing moves. We want a new shot between two others, so we insert. But an insert pushes every track along, and it would cut the music in two at the playhead.",
+        "So first, lock the music. Click the padlock on A one. Clips on a locked track can’t be moved or cut. Now press F nine.",
+        "The ship is in, and everything after it moved two seconds later. Look at the marker. The hit now lands on the ship, not the flag."
+      ]
+    },
+    {
+      "seconds": 202,
+      "title": "Split and delete: 2 seconds back",
+      "text": [
+        "So take two seconds back, from the lookout. Her first two seconds are her raising the spyglass. The rest pushes in to her eye, and we keep that. Put the playhead two seconds into her shot, and press Control and backslash. That splits the clip at the playhead. On a Mac, it’s Command. Or press B for the blade, and click where you want the cut.",
+        "Now click the first piece. There are two ways to delete it. Backspace takes it out and leaves a gap. Play over a gap and you get black, the black frames you checked for in lesson one point three. Undo with Control and Z. The Delete key takes it out and closes the gap. Everything after it moves up.",
+        "The flag is back under the marker, and the hit lands on it again. Add two seconds in one place, take two seconds out in another, and what was lined up still lines up."
+      ]
+    },
+    {
+      "seconds": 258,
+      "title": "A cutaway on V2",
+      "text": [
+        "Last, her reaction. Her second take, the one from lesson one point two that failed as a shot, has her lower the spyglass and turn. Mark a second and a half of it, from where she lowers it. This time, nothing should move, and we don’t want to lose any of the flag. So put her on the track above. Drag her from the source viewer onto V two, two seconds into the flag.",
+        "No V two? Drop her in the empty space above V one, and Resolve makes one.",
+        "Where two tracks overlap, you see the top one. So the film cuts to her, and when her clip ends, it cuts back to the flag. The flag ran underneath the whole time. Take her away, and it’s still whole. That’s a cutaway."
+      ]
+    },
+    {
+      "seconds": 305,
+      "title": "Watch it, render version two",
+      "text": [
+        "Now watch it from the start, and step over every cut with the arrow keys, as you did before. Then render it from the Deliver page, under a new name, so your first film stays as it was. Here’s version two.",
+        "[Version two plays: the same music, no voices.] [The hit lands on the flag again.]"
+      ]
+    },
+    {
+      "seconds": 336,
+      "title": "The key card, then re-cut yours",
+      "text": [
+        "Every key in this lesson is on one card in your resources, with the Mac keys beside them.",
+        "Now re-cut yours. Mark the frame that mustn’t move. Lock your music, and insert one piece from a take you didn’t use. Take the same time back with a split and a delete. And lay one cutaway on V two. You’re done when it plays with no black frames, what was on your marker is still on it, and it’s saved under a new name.",
+        "Keep it. It’s version two, and you’ll post it at the end of this module. Next, your assistant makes these same edits, and you check them."
+      ]
+    }
+  ]
+}

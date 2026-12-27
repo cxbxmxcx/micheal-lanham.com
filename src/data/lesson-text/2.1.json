@@ -1,0 +1,133 @@
+{
+  "steps": {
+    "title": "The five parts of a logline",
+    "items": [
+      {
+        "title": "Protagonist",
+        "text": "Who the story follows, with one detail about who they are."
+      },
+      {
+        "title": "Goal",
+        "text": "What they have to do before the story ends. In a film this short, it has to be something the viewer can see happen."
+      },
+      {
+        "title": "Inciting incident",
+        "text": "The event that starts the story. Before it, every day is the same. After it, nobody can go back."
+      },
+      {
+        "title": "Conflict",
+        "text": "What stands in the way: a person, a force or a situation."
+      },
+      {
+        "title": "Hook",
+        "text": "The odd detail that makes someone say, tell me more."
+      }
+    ]
+  },
+  "prompts": [
+    {
+      "title": "The logline template",
+      "intro": "Fill in the shape, then find the one odd detail that makes it yours.",
+      "parts": [
+        "When [something happens], a [specific person] must [do something], but [something stands in the way]."
+      ]
+    },
+    {
+      "title": "The check",
+      "intro": "Give your line to an AI assistant with this, and fix whatever comes back missing yourself.",
+      "parts": [
+        "Here is my film’s logline:",
+        "[your logline]",
+        "Check it against these five parts: protagonist, goal, inciting incident, conflict, hook. For each part, quote the exact words that do that job. If no words do it, write MISSING. Don’t rewrite the logline, and don’t suggest a new one."
+      ]
+    }
+  ],
+  "notes": {
+    "title": "What happened when we tried it",
+    "items": [
+      "We checked the line behind our first film: “A lookout sees a sail in the fog, and it’s flying the black flag.” The goal and the conflict came back missing.",
+      "The full film’s logline has both: “When pirates burn her ship, a young sailor ends up adrift in a longboat with one of the pirates who did it, and neither can reach land alone.”",
+      "Three mistakes come up again and again: a theme instead of a story, a list of events, and a sentence so full of adjectives that there’s no room left for a person."
+    ]
+  },
+  "chapters": [
+    {
+      "seconds": 0,
+      "title": "Four shots, then one sentence",
+      "text": [
+        "Four shots from one of our example films. They look expensive, and they were. Now, tell me what this film is about. You can’t. That’s the problem we ended Module one on. So here’s one sentence. A rented security android, whose contract values the drilling rig above the scientists it guards, has one dust storm to decide what it’s actually for. Same four shots.",
+        "Now you know who to watch, and what could go wrong. That sentence is called a logline. In this lesson, you’ll learn its five parts, test one with an AI assistant, and write your own."
+      ]
+    },
+    {
+      "seconds": 39,
+      "title": "A logline: the cheapest test you’ll run",
+      "text": [
+        "A logline is one sentence that says who your film is about, what they want, and what’s in the way. Writers use it to sell a film. You’ll use it to make one. It’s the cheapest test you’ll ever run. Those four shots cost nearly seven hundred credits. That sentence costs nothing, and if it’s wrong, you change a word. It keeps working after that, too.",
+        "Every time you plan a shot, you can ask one question. Does this serve the sentence? If it doesn’t, you just saved the credits."
+      ]
+    },
+    {
+      "seconds": 71,
+      "title": "Parts 1 and 2: protagonist and goal",
+      "text": [
+        "A good logline has five parts, and we’ll find each one in our sentence. First, the protagonist. That’s who the story follows, with one detail about who they are. Not a robot. A rented security android. The word rented does a lot of work. Someone owns it, someone’s paying by the hour, and it can be sent back.",
+        "Second, the goal. That’s what they have to do before the story ends. Ours has to decide what it’s actually for. In a film this short, the goal has to be something the viewer can see happen. Here, we’ll see it choose."
+      ]
+    },
+    {
+      "seconds": 110,
+      "title": "Parts 3 and 4: incident and conflict",
+      "text": [
+        "Third, the inciting incident. That’s the event that starts the story. Before it, every day is the same. After it, nobody can go back. Here, it’s one dust storm. And the word one matters. It tells you there’s only one chance. Fourth, the conflict. That’s what stands in the way. It can be a person, a force, or a situation. Ours isn’t a villain.",
+        "It’s a line in a contract, which values the drilling rig above the scientists it guards. When the storm hits, it can’t save both."
+      ]
+    },
+    {
+      "seconds": 145,
+      "title": "Part 5: the hook",
+      "text": [
+        "Fifth, the hook. That’s the odd detail that makes someone say, tell me more. Plenty of films have a robot in a storm. This one has a bodyguard with a price list. Hooks are short. A getaway driver who can’t stop the car. A missing hiker, calling from the woods, minutes after the radio says he’s been found. That’s the part people repeat to their friends."
+      ]
+    },
+    {
+      "seconds": 170,
+      "title": "An AI check: goal and conflict missing",
+      "text": [
+        "Now let’s test the line we wrote in Module one. A lookout sees a sail in the fog, and it’s flying the black flag. We gave it to an AI assistant with one instruction. For each of the five parts, quote the words that do the job, or write missing. Don’t rewrite it.",
+        "Here’s what came back. Protagonist, a lookout. Present, but thin. Inciting incident, sees a sail in the fog. Hook, it’s flying the black flag. Goal, missing. Conflict, missing. Then it said this. It reads as a strong opening image rather than a story.",
+        "That’s our film, exactly. The two missing parts are the ones that turn a picture into a story. Somebody wants something, and something’s in the way."
+      ]
+    },
+    {
+      "seconds": 221,
+      "title": "The full film’s logline",
+      "text": [
+        "Here’s the logline for the full film. When pirates burn her ship, a young sailor ends up adrift in a longboat with one of the pirates who did it, and neither can reach land alone. Now she has a goal. Reach land. She has a conflict, the man beside her. And the hook is that she needs him."
+      ]
+    },
+    {
+      "seconds": 243,
+      "title": "Three common logline mistakes",
+      "text": [
+        "Three mistakes come up again and again. The first is a theme instead of a story. A film about loneliness doesn’t tell me what anyone does. The second is a list of events. This happens, then that happens, and nobody wants anything. The third is the one AI makes easy. A sentence so full of adjectives that there’s no room left for a person."
+      ]
+    },
+    {
+      "seconds": 266,
+      "title": "Now write yours, then check it",
+      "text": [
+        "Now write yours. Start from the film goal you wrote when you set up your studio. Then fill in this shape. When something happens, a specific person must do something, but something stands in the way. Then find the one odd detail that makes it yours. It’ll be clumsy the first time, and that’s fine. Give it to your assistant with the same instruction, and fix whatever comes back missing.",
+        "Do the fixing yourself. It’s your film. The instruction is in this lesson’s resources."
+      ]
+    },
+    {
+      "seconds": 299,
+      "title": "Templates, and when you’re done",
+      "text": [
+        "Every prompt in this lesson is in your resources, as a template. Copy it, fill in the blanks for your film, and check it against ours.",
+        "You’re done when your logline is one sentence, all five parts are there, and you can say it in one breath. Save it in your script folder. Next, you’ll turn that sentence into a plan for a one-minute film."
+      ]
+    }
+  ]
+}

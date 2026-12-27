@@ -1,0 +1,68 @@
+{
+  "steps": {
+    "title": "What to do with your page",
+    "items": [
+      {
+        "title": "Post it",
+        "text": "Paste in your logline, attach your page and add three short lines: how long it reads out loud, the question your assistant asked that you hadn’t thought about, and the one thing you want a reader to tell you."
+      },
+      {
+        "title": "Read someone else’s",
+        "text": "Then answer their question."
+      },
+      {
+        "title": "Keep it",
+        "text": "Save the page as version one, and keep the chat it came from. When you have to rewrite a line, it already knows your film."
+      },
+      {
+        "title": "Picture one line",
+        "text": "The page says what happens, not what we see. Describing the shot in your head is the next module."
+      }
+    ]
+  },
+  "notes": {
+    "title": "Our three lines, for Liability",
+    "items": [
+      "How long it reads: 58 seconds.",
+      "The question we hadn’t thought about: what’s in the sample case?",
+      "What we want a reader to tell us: does the last line land?"
+    ]
+  },
+  "chapters": [
+    {
+      "seconds": 0,
+      "title": "From a mood to a page",
+      "text": [
+        "At the end of the last module, you had a mood. Now you have a page: a logline, five beats, and a script that reads in under a minute. Before you design a single shot, do two things with it. Post it, and keep it."
+      ]
+    },
+    {
+      "seconds": 21,
+      "title": "Post it, with three lines",
+      "text": [
+        "First, post it. Start a new post, paste in your logline, and attach your page. Then add three short lines. How long it reads out loud. The question your assistant asked that you hadn’t thought about. And the one thing you want a reader to tell you. Here are ours. Fifty-eight seconds. What’s in the sample case? And, does the last line land? Then read someone else’s page, and answer their question."
+      ]
+    },
+    {
+      "seconds": 51,
+      "title": "Keep it: version one, and the chat",
+      "text": [
+        "Second, keep it. Save the page in your script folder as version one, and keep the chat it came from. Your script will change. When a shot won’t come out the way you wrote it, you’ll rewrite the line. Go back to that chat when you do. It already knows your film."
+      ]
+    },
+    {
+      "seconds": 71,
+      "title": "One line, three possible shots",
+      "text": [
+        "Now read one line of your page, and picture the shot. Here’s one of ours. A wall of dust comes over the ridge. From far away? From the ground, looking up? From high above, with the rig tiny underneath? All three are that sentence. The page says what happens, not what we see. Describing the shot in your head, so a model shoots it, is the next module."
+      ]
+    },
+    {
+      "seconds": 99,
+      "title": "Done: what’s on your page",
+      "text": [
+        "You’re done when your logline and your page are posted with their three lines, and version one is saved. This module asked what makes a film a story instead of a mood. Somebody wants something, something’s in the way, and they make a choice. That’s what’s on your page. Next, film language: the words that tell a model where to put the camera."
+      ]
+    }
+  ]
+}

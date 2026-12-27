@@ -1,0 +1,93 @@
+{
+  "steps": {
+    "title": "The five steps",
+    "items": [
+      {
+        "title": "Subscribe",
+        "text": "Choose Runway’s Standard plan and switch it to monthly: $15 for 625 credits. They don’t roll over, so plan to use them this month."
+      },
+      {
+        "title": "Set up the shot",
+        "text": "Open Tool, then Video, and check the model first. Select Gen-4.5, leave the first frame empty, and set 16:9 and five seconds."
+      },
+      {
+        "title": "Judge every take",
+        "text": "Watch it twice. Does it show what the shot has to show? Did it do one action? Is anything broken?"
+      },
+      {
+        "title": "Retake once, if you need to",
+        "text": "Change one thing, and write down what you changed. Don’t pay to fix what the editor can fix: trimming is free."
+      },
+      {
+        "title": "Log the real cost",
+        "text": "Check your balance, type the charge into your cost sheet, and save the take beside its prompt."
+      }
+    ]
+  },
+  "notes": {
+    "title": "What happened when we tried it",
+    "items": [
+      "Runway opened on Seedance 2.5, which charged us 45 credits a second. Gen-4.5 charges 12.",
+      "We ran one shot again and changed only the camera. It came back as a yacht from this century, because the prompt never said how old the boat was.",
+      "We asked for four actions in one shot. It did all of them, but the moment we needed was gone in two seconds.",
+      "Six takes came to 360 credits, which is what the cost sheet said."
+    ]
+  },
+  "chapters": [
+    {
+      "seconds": 0,
+      "title": "Same prompt, new camera: a yacht",
+      "text": [
+        "We ran this shot a second time and changed one thing, the camera. It came back as a yacht from this century. That cost sixty credits, and it’s completely normal. In this lesson, you’ll generate your three shots, judge every take, and write down what each one really cost."
+      ]
+    },
+    {
+      "seconds": 22,
+      "title": "Subscribe: Runway’s Standard plan",
+      "text": [
+        "First, credits. This is the step where you subscribe. Go to Runway’s plans, choose Standard, and switch it to monthly. That’s fifteen dollars for six hundred and twenty-five credits. Your three shots cost one hundred and eighty, or three hundred and sixty if you retake each one. So you have room. Remember, those credits don’t roll over, so plan to use them this month.",
+        "This step is done when you can see your new credits in your account."
+      ]
+    },
+    {
+      "seconds": 51,
+      "title": "Set up the shot with Gen-4.5",
+      "text": [
+        "Now set up the shot. Open Tool, then choose Video. Check the model before anything else. Ours opened on Seedance two point five. That’s a strong model, but it charged us forty-five credits a second. Gen four point five charges twelve. So click the model name, search for Gen four point five, and select it. Leave the first frame empty, because we’re working from text.",
+        "Set the shape to sixteen by nine and the length to five seconds. Paste in your first prompt. Write down your credit balance, then press Generate."
+      ]
+    },
+    {
+      "seconds": 88,
+      "title": "Judge every take: three questions",
+      "text": [
+        "When the take comes back, watch it twice, and ask three questions. Does it show what the shot has to show? Did it do one action? Is anything broken?",
+        "Here’s our first take. It shows the sail, and it does one thing. But the camera keeps pushing until the sail fills the frame. That doesn’t need a retake. We’ll use the first three seconds, and trimming is free. Don’t pay to fix what the editor can fix. You have budget for one retake per shot, so change one thing and write down what you changed.",
+        "Here’s our retake, the yacht again. The prompt never said how old the boat was, so take one guessed right, and take two guessed wrong. We kept take one.",
+        "And here’s the same flag prompt, run twice, with nothing changed. The skull is bigger in take two, but look at it mid-flap. Its head stretches out of shape. We kept take one again."
+      ]
+    },
+    {
+      "seconds": 150,
+      "title": "Four actions in one shot: a test",
+      "text": [
+        "Last, a test. We asked for four actions in one shot. She lowers the spyglass, turns, and runs. It did all of it, which surprised me. But the moment we needed is gone in two seconds, and the shot ends on her back. It works as a clip, and it fails as this shot."
+      ]
+    },
+    {
+      "seconds": 170,
+      "title": "Log the real cost of every take",
+      "text": [
+        "After every take, do two things. Check your balance, and type the real charge in the Actual column of your cost sheet. Then download the take, and name it with its shot and take number, right beside its prompt.",
+        "Here’s ours. Three shots, sixty credits each, and each one charged exactly sixty. With our three extra takes, that’s six takes and three hundred and sixty credits, which is what the sheet said a full round of retakes would cost."
+      ]
+    },
+    {
+      "seconds": 202,
+      "title": "Now generate yours",
+      "text": [
+        "Now generate yours. Do one shot at a time, and judge each one before you start the next. You’re done when you have one keeper for each shot, every prompt saved beside its take, and the real charges in your sheet. Your keepers don’t have to be perfect. They have to show the idea. Next, you’ll cut them to music."
+      ]
+    }
+  ]
+}

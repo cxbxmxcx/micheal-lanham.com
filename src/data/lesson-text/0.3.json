@@ -1,0 +1,105 @@
+{
+  "steps": {
+    "title": "The four things to set up",
+    "items": [
+      {
+        "title": "An AI assistant",
+        "text": "Claude and ChatGPT both work, and both have a free plan. Test it: ask for three ideas for a one-minute film."
+      },
+      {
+        "title": "A Runway account",
+        "text": "The free plan gives you 125 credits, once. Wait until lesson 1.2 to subscribe, because the Standard plan’s monthly credits don’t roll over."
+      },
+      {
+        "title": "DaVinci Resolve",
+        "text": "Check the system requirements, install the free version and create an empty project."
+      },
+      {
+        "title": "The cost sheet",
+        "text": "One row for each shot: the model, the seconds, the credits per second and the takes you plan. It adds 25% for retakes. After each generation, type in what you were really charged."
+      }
+    ]
+  },
+  "prompts": [
+    {
+      "title": "Your film goal",
+      "intro": "One sentence. What kind of film is it, who’s it about, and what do they want? Here’s one of ours.",
+      "parts": [
+        "A rented security android has one dust storm to decide what it’s actually for."
+      ]
+    }
+  ],
+  "notes": {
+    "title": "What it costs",
+    "items": [
+      "Three five-second shots at 12 credits a second come to 180 credits. With the reserve, that’s 225, or about $5.40 on the Standard plan.",
+      "For one of our films, we budgeted 180 credits for two shots and the bill came to 270. The price we’d read wasn’t the price we paid.",
+      "These are November 2026 prices. The Tool Desk page has the current ones.",
+      "One rule before you generate anything: don’t use a real person’s face or voice without their written permission."
+    ]
+  },
+  "chapters": [
+    {
+      "seconds": 0,
+      "title": "Budgeted 180 credits, billed 270",
+      "text": [
+        "For one of our example films, I budgeted one hundred and eighty credits for the first two shots. The bill came to two hundred and seventy. Same shots, half as much again, because the price I’d read wasn’t the price I paid. So before you generate anything, you’re going to set up four things. An AI assistant, a generation account, an editor, and a cost sheet.",
+        "Then you’ll write one sentence about your film. None of this costs anything today."
+      ]
+    },
+    {
+      "seconds": 32,
+      "title": "Step 1: an AI assistant",
+      "text": [
+        "Start with the AI assistant. It’s the tool you’ll talk to most. It helps you write your script, turns your shot ideas into prompts, and checks your math.",
+        "Claude and ChatGPT both work, and both have a free plan, so use whichever you already know. Make an account, then give it a test. Ask it for three ideas for a one-minute film. When you get three ideas back, this step is done. You can pay for more later if you hit the limits. Later in the course, we connect an assistant to the editor, and we’ll cover what that needs when we get there."
+      ]
+    },
+    {
+      "seconds": 70,
+      "title": "Step 2: a Runway account and its plans",
+      "text": [
+        "Next, a generation account. That’s where your images and video get made. This course uses Runway, because one account gives you many models, so you can change models without changing accounts. These are November 2026 prices, and the current ones are on the Tool Desk page. The free plan gives you one hundred and twenty-five credits, once. That’s enough to try the tools, but not enough for a film.",
+        "The Standard plan is fifteen dollars a month for six hundred and twenty-five credits. That’s the one to start on. Two warnings. Those monthly credits don’t roll over, so don’t subscribe until you’re ready to shoot. And the page may show the yearly price first. Switch it to monthly, so you aren’t committing to a year.",
+        "Here’s what your first film needs. Three shots, five seconds each, at twelve credits a second. That’s one hundred and eighty credits. Retake every shot once, and it’s three hundred and sixty. Make a free account today. You’ll subscribe when you reach lesson one point two."
+      ]
+    },
+    {
+      "seconds": 134,
+      "title": "Step 3: install DaVinci Resolve",
+      "text": [
+        "Third, the editor. DaVinci Resolve is free to download from Blackmagic Design, and the free version edits up to Ultra HD at sixty frames a second. That’s more than this course needs. There’s also a paid version, Resolve Studio, which lists at two hundred and ninety-five dollars, once. We’ll demonstrate what its AI tools can do, and you can decide then. You don’t need it to start.",
+        "Check the system requirements on Blackmagic’s site before you download. Then install it, open it, and create an empty project. When you can see the empty timeline, this step is done."
+      ]
+    },
+    {
+      "seconds": 171,
+      "title": "Step 4: the cost sheet",
+      "text": [
+        "Now the cost sheet. It’s in this lesson’s resources. There’s one row for each shot: its name, the model, the length in seconds, the credits per second, and how many takes you plan. The sheet works out the credits and the dollars, then adds twenty-five percent as a reserve for retakes. Here’s your first film. Three shots, sixty credits each. One hundred and eighty planned, plus forty-five in reserve.",
+        "That’s two hundred and twenty-five credits, about five dollars and forty cents on the Standard plan. After each generation, type in what you were actually charged. That’s the column that would have caught my mistake."
+      ]
+    },
+    {
+      "seconds": 209,
+      "title": "One folder for your film",
+      "text": [
+        "Then make one folder for your film, with a subfolder for each stage: script, references, boards, takes, edit, sound and master. Save every prompt beside the take it made. Those records show the work you did, and that matters for copyright."
+      ]
+    },
+    {
+      "seconds": 227,
+      "title": "One rule: real faces and voices",
+      "text": [
+        "One rule before you generate anything. Don’t use a real person’s face or voice without their written permission. Invent your people. And when you release your film, say that it was made with AI. We’ll cover the details in module eleven."
+      ]
+    },
+    {
+      "seconds": 245,
+      "title": "Write your film goal",
+      "text": [
+        "Last step: your film goal. Write one sentence. What kind of film is it, who’s it about, and what do they want? Here’s one of ours. A rented security android has one dust storm to decide what it’s actually for. Yours doesn’t have to be good yet. You’ll rewrite it in module two. Post it in the community. Next, you’ll make your first film."
+      ]
+    }
+  ]
+}

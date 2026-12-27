@@ -1,0 +1,80 @@
+{
+  "steps": {
+    "title": "The four lessons",
+    "items": [
+      {
+        "title": "Idea to three shots",
+        "text": "Turn one line of idea into three shot prompts, from a template.",
+        "lesson": "1.1"
+      },
+      {
+        "title": "Generate three shots",
+        "text": "Generate them, judge every take, and write down what each one really cost.",
+        "lesson": "1.2"
+      },
+      {
+        "title": "Cut it to music",
+        "text": "Cut them to music in DaVinci Resolve, by hand in the free version or with an assistant in Resolve Studio.",
+        "lesson": "1.3"
+      },
+      {
+        "title": "Post your first film",
+        "text": "Post it, then keep it. In the last lesson of the course, you’ll play it beside your finished film.",
+        "lesson": "1.4"
+      }
+    ]
+  },
+  "notes": {
+    "title": "What it costs",
+    "items": [
+      "About an hour, and a $15 monthly plan with 625 credits.",
+      "Our film used 185 credits, with the music. A retake for each shot makes it 365.",
+      "The free version of DaVinci Resolve is enough.",
+      "It doesn’t have to be good. It has to be finished."
+    ]
+  },
+  "chapters": [
+    {
+      "seconds": 0,
+      "title": "No Quarter, a finished 15-second film",
+      "text": [
+        "That’s a finished film. Three shots, cut to music, 15 seconds long. It’s called No Quarter, and it’s this module’s example film. We make it first, then you make yours."
+      ]
+    },
+    {
+      "seconds": 32,
+      "title": "Can I make a film today?",
+      "text": [
+        "Module 1 asks one question: can I make a film today? Before the craft modules, you go once around the loop, fast. An idea. The shots. The cut. And a film you can post. It’ll be rough, and that’s the point. Each of these stages gets its own module later."
+      ]
+    },
+    {
+      "seconds": 52,
+      "title": "The four lessons",
+      "text": [
+        "There are four lessons. In the first, you turn one line of idea into three shot prompts, from a template. In the second, you generate the three shots, judge every take, and write down what each one really cost. In the third, you cut them to music in DaVinci Resolve. We show an assistant building the timeline in Resolve Studio, and the same steps by hand in the free version. And in the fourth, you post your first film."
+      ]
+    },
+    {
+      "seconds": 82,
+      "title": "What the AI does, and what you do",
+      "text": [
+        "Here’s how the work splits. Your assistant drafts the prompts with you. A video model makes the shots. In Resolve Studio, the assistant can build the cut. In the free version, you build it by hand. Either way, you choose the idea, judge every take, and decide where each cut goes. The AI does the work. The choices are yours."
+      ]
+    },
+    {
+      "seconds": 105,
+      "title": "What it costs",
+      "text": [
+        "What it costs: about an hour, and a $15 monthly plan, with 625 credits. Our film used 185, with the music. A retake for each shot makes it 365. You’ll need the studio you set up in the last lesson. The free version of Resolve is enough."
+      ]
+    },
+    {
+      "seconds": 126,
+      "title": "What you post, and why you keep it",
+      "text": [
+        "At the end, you post a film of 15 to 20 seconds. It doesn’t have to be good. It has to be finished. Then keep it. In the last lesson of the course, you’ll play it beside your finished film. That’s Module 1. Next: idea to three shots."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "steps": {
+    "title": "The six lessons",
+    "items": [
+      {
+        "title": "Film language for prompts",
+        "text": "The first of the camera’s words: how far, how high and whose eyes.",
+        "lesson": "3.1"
+      },
+      {
+        "title": "Moving the camera",
+        "text": "The names of the camera’s moves, and what each one says.",
+        "lesson": "3.2"
+      },
+      {
+        "title": "Lighting",
+        "text": "How bright, how hard and where from, in one look line for the whole film.",
+        "lesson": "3.3"
+      },
+      {
+        "title": "The five-part shot prompt",
+        "text": "Camera, subject, action, setting and look, in one prompt.",
+        "lesson": "3.4"
+      },
+      {
+        "title": "Character sheet",
+        "text": "One picture that keeps your character the same in every shot.",
+        "lesson": "3.5"
+      },
+      {
+        "title": "Your look book",
+        "text": "Your look, your character sheet and three shots, on one page.",
+        "lesson": "3.6"
+      }
+    ]
+  },
+  "notes": {
+    "title": "What it costs",
+    "items": [
+      "No video. Every picture you make in this module is a still.",
+      "Our stills came from an image model on a ChatGPT plan, so they cost no Runway credits. In your generation account, stills cost credits too.",
+      "We spent 1,200 credits on 20 short clips, to show you the shots in motion. You’ll pay for motion in Module 6."
+    ]
+  },
+  "chapters": [
+    {
+      "seconds": 0,
+      "title": "One line, three ways to shoot it",
+      "text": [
+        "One line of a script: Theo opens the shoebox. Three ways to shoot it. The line didn’t change. The camera did. Show and Tell is this module’s example film. We design its shots first, then you design yours."
+      ]
+    },
+    {
+      "seconds": 28,
+      "title": "How do I describe the shot in my head?",
+      "text": [
+        "Module 3 asks one question: how do I describe the shot in my head, so the model shoots it? A model can’t see what you see. It only has what you type, and it makes up what you leave out. So this module gives you the words. On the loop, it’s the shoot, planned in words and stills, before you pay for a single take."
+      ]
+    },
+    {
+      "seconds": 53,
+      "title": "The six lessons",
+      "text": [
+        "There are six lessons. The first three give you the camera’s words: how far and how high, how it moves, and how it’s lit. The fourth puts them into one prompt, in five parts. The fifth builds a character sheet, so your character looks the same in every shot. And the sixth puts it all on one page: your look book."
+      ]
+    },
+    {
+      "seconds": 77,
+      "title": "What the AI does, and what you do",
+      "text": [
+        "Here’s how the work splits. Your assistant turns your decisions into a prompt, and an image model makes the stills. The chat can also tell you what a model would have to make up. You make the decisions: how far, how high, whose eyes. And you check every picture against your character, detail by detail. The model draws what you say. So you decide what to say."
+      ]
+    },
+    {
+      "seconds": 102,
+      "title": "What it costs: stills, not video",
+      "text": [
+        "What it costs: no video. Every picture you make in this module is a still. Ours came from an image model on a ChatGPT plan, so they cost no Runway credits. In your generation account, stills cost credits too. We spent 1,200 credits on 20 short clips, to show you the shots in motion. You’ll pay for motion in Module 6."
+      ]
+    },
+    {
+      "seconds": 128,
+      "title": "What you post, and why you keep it",
+      "text": [
+        "At the end, you post your look book: your look, your character sheet, and three shots, with three short lines. Then keep it. From here on, every shot has to match it. That’s Module 3. Next: film language for prompts."
+      ]
+    }
+  ]
+}

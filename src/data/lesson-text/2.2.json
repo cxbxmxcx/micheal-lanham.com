@@ -1,0 +1,119 @@
+{
+  "steps": {
+    "title": "The five beats",
+    "items": [
+      {
+        "title": "Set-up",
+        "text": "Who are we watching, and what’s normal for them? About ten seconds."
+      },
+      {
+        "title": "Inciting incident",
+        "text": "Something breaks the routine. Ten seconds."
+      },
+      {
+        "title": "Conflict",
+        "text": "The longest beat. Things get worse, and every attempt to fix them costs something. About twenty seconds."
+      },
+      {
+        "title": "Turn",
+        "text": "Someone makes a choice, or we learn something that changes what we’ve been watching. Ten seconds."
+      },
+      {
+        "title": "Final image",
+        "text": "Show what’s different now. Ten more."
+      }
+    ]
+  },
+  "prompts": [
+    {
+      "title": "Liability in five beats",
+      "intro": "Our science-fiction film, one line for each beat.",
+      "parts": [
+        "Set-up: Every morning, Dr. Okafor says good morning to the android. It has never worked out why.",
+        "Inciting incident: A dust storm comes over the ridge, and she goes back for a sample case.",
+        "Conflict: The ground gives way. The rig starts to fall, and she’s sliding toward the canyon. Its contract says save the rig.",
+        "Turn: It lets the rig go, and catches her.",
+        "Final image: In the crawler, covered in dust, she says good morning. The company will bill it for the rig. It’s decided it can afford that."
+      ]
+    }
+  ],
+  "notes": {
+    "title": "Test your beats",
+    "items": [
+      "Every beat has to change something. If its start and its end are the same, you have a nice shot, and you can cut it.",
+      "Read your beats out loud with a word between each one. If that word can be “but” or “so”, the story is moving. If only “and then” fits, it isn’t.",
+      "Make your first and last image a pair, so the viewer can see what changed.",
+      "At five seconds a shot, 60 seconds is 12 shots. At 60 credits a shot, that’s 720 credits before any retakes."
+    ]
+  },
+  "chapters": [
+    {
+      "seconds": 0,
+      "title": "Fifteen beats don’t fit one minute",
+      "text": [
+        "The best-known beat sheet for feature films has fifteen beats. Squeeze those into one minute, and you get four seconds each. That’s one shot per beat, and nothing has time to happen. A one-minute film isn’t a small feature. It needs its own shape. In this lesson, you’ll learn that shape, put two tests on it, and lay out your own film in five lines."
+      ]
+    },
+    {
+      "seconds": 28,
+      "title": "Five beats in about sixty seconds",
+      "text": [
+        "Here’s the shape. Five beats, in about sixty seconds. A beat is one event in the story. First, the set-up. Who are we watching, and what’s normal for them? That’s about ten seconds. Second, the inciting incident, the same one from your logline. Something breaks the routine. Ten seconds. Third, the conflict. This is the longest beat. Things get worse, and every attempt to fix them costs something.",
+        "About twenty seconds. Fourth, the turn. Someone makes a choice, or we learn something that changes what we’ve been watching. Ten seconds. Fifth, the final image. Show what’s different now. Ten more."
+      ]
+    },
+    {
+      "seconds": 68,
+      "title": "Science fiction: Liability in 5 beats",
+      "text": [
+        "Here’s our science fiction film in those five beats. Set-up. Every morning, Doctor Okafor says good morning to the android. It’s never worked out why. Inciting incident. A dust storm comes over the ridge, and she goes back for a sample case. Conflict. The ground gives way. The rig starts to fall, and she’s sliding toward the canyon. Its contract says save the rig.",
+        "Turn. It lets the rig go, and catches her. Final image. In the crawler, covered in dust, she says good morning. The company will bill it for the rig. It’s decided it can afford that."
+      ]
+    },
+    {
+      "seconds": 108,
+      "title": "Horror: Point Last Seen in 5 beats",
+      "text": [
+        "The same five beats work for a completely different film. Here’s our horror film. Set-up. A search line moves through the woods at night. Inciting incident. A volunteer hears the missing man calling for help. Conflict. The radio says the man’s already safe at base, and the voice calls again, closer. Turn. He runs back to the line and counts the headlamps.",
+        "There were ten. Now there are eleven. Final image. The eleventh headlamp turns toward him."
+      ]
+    },
+    {
+      "seconds": 138,
+      "title": "Test 1: every beat changes something",
+      "text": [
+        "Now two tests. The first is for each beat on its own. A beat has to change something. Write what’s true at the start of it, and what’s true at the end. In our conflict, the rig is standing, and then it’s falling. In our turn, the android is protecting the rig, and then it’s protecting her. If the start and the end are the same, you don’t have a beat. You have a nice shot, and you can cut it."
+      ]
+    },
+    {
+      "seconds": 167,
+      "title": "Test 2: join the beats with but or so",
+      "text": [
+        "The second test is for the joins. Read your beats out loud, with a word between each one. If that word can be but or so, the story is moving. If the only word that fits is and then, it isn’t. She goes back for the case, so she’s on the ridge when it gives way. The contract says save the rig, but the android goes back for her.",
+        "The writers of South Park use the same test, and it works at any length."
+      ]
+    },
+    {
+      "seconds": 198,
+      "title": "Make the first and last image a pair",
+      "text": [
+        "One more thing. Your first image and your last image should be a pair. Put them side by side, and the viewer can see what changed. Ours are the same two characters and the same two words. Good morning. The words haven’t changed. What they mean has."
+      ]
+    },
+    {
+      "seconds": 217,
+      "title": "Write your five beats",
+      "text": [
+        "Now do yours. Take your logline, and write five lines, one for each beat. Give each line its seconds, and make them add up to between forty-five and sixty. For each one, write what changes. Then read it out loud with but and so. There’s a beat sheet in this lesson’s resources."
+      ]
+    },
+    {
+      "seconds": 238,
+      "title": "Beats into shots, and what they cost",
+      "text": [
+        "Now turn your beats into shots. At five seconds a shot, sixty seconds is twelve shots, so each beat gets between one and four. At sixty credits a shot, that’s seven hundred and twenty credits before any retakes. Put your number in your cost sheet. If it’s more than you have, cut a shot now. A shot costs nothing to cut on paper.",
+        "You’re done when you have five beats, every beat changes something, the seconds add up, and your last image answers your first. Next, you’ll bring in an AI assistant to turn those beats into a script with you, and keep the film yours."
+      ]
+    }
+  ]
+}
