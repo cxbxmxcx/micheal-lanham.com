@@ -20,10 +20,9 @@ function Entry({lesson,path,current,complete}: {lesson: ViewLesson; path:string;
         {complete && <span className="lesson-tick"><span aria-hidden="true"> ✓</span><span className="sr-only"> completed</span></span>}
       </Link> : <span className="lesson-name">{title}</span>}
     <span className="lesson-date">{date}</span>
-    {(links.youtube || links.files || links.drive) && <span className="lesson-links">
+    {(links.youtube || links.files) && <span className="lesson-links">
       {links.youtube && <a className="lesson-link" href={links.youtube} aria-label={'Watch '+name+' on YouTube'}>Watch <span aria-hidden="true">↗</span></a>}
-      {links.files ? <a className="lesson-link" href={links.files} aria-label={'Files for '+name+' on GitHub'}>Files <span aria-hidden="true">↗</span></a>
-        : links.drive && <a className="lesson-link" href={links.drive} target="_blank" rel="noopener noreferrer" aria-label={'Download '+name+' files from Google Drive'}>Download <span aria-hidden="true">↗</span></a>}
+      {links.files && <a className="lesson-link" href={links.files} aria-label={'Files for '+name+' on GitHub'}>Files <span aria-hidden="true">↗</span></a>}
     </span>}
   </li>
 }

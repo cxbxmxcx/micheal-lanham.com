@@ -10,23 +10,12 @@ export interface CourseLesson {
   date: string
 }
 
-/** A released lesson's links: its files and, when it exists, the lesson on
- * YouTube. A folder on GitHub (`files`) has no video in it, so it can open before
- * release day. A Google Drive folder (`drive`) holds the video too, so only Learn
- * AI Filmmaking has them: the agents course doesn't offer its videos for download. */
+/** A lesson's folder on GitHub (captions, templates and other files) and the lesson
+ * on YouTube. The courses don't offer their videos for download, so never add a link
+ * to a folder that holds one. */
 export interface LessonLinks {
   files?: string
-  drive?: string
   youtube?: string
-}
-
-// Each course's links file maps lesson code → { "files": …, "youtube": … }, or
-// { "drive": …, "youtube": … } for a public Drive folder, or just that folder's URL.
-// It is filled in as lessons are released; a lesson without an entry shows no links.
-export function lessonLinks(course: Course, lesson: CourseLesson): LessonLinks {
-  const entry = course.links[lesson.code]
-  if (!entry) return {}
-  return typeof entry === 'string' ? { drive: entry } : entry
 }
 
 const MONTHS: Record<string, [year: number, month: number]> = { Dec: [2026, 11], Jan: [2027, 0], Feb: [2027, 1], Mar: [2027, 2], Apr: [2027, 3] }
@@ -40,6 +29,13 @@ export function lessonReleaseTime(lesson: CourseLesson): number {
  * prerendered HTML and the hydrated page always agree. The site rebuilds
  * daily just after release time (deploy.yml's schedule). */
 export const isReleased = (lesson: CourseLesson) => lessonReleaseTime(lesson) <= Date.parse(__BUILD_TIME__)
+/** What a visitor can open now: both links from release day, and before it only the
+ * files of a course that opens them early. A lesson without an entry has no links. */
+export function lessonLinks(course: Course, lesson: CourseLesson): LessonLinks {
+  const entry = course.links[lesson.code]
+  if (!entry) return {}
+  return isReleased(lesson) ? entry : course.filesEarly ? { files: entry.files } : {}
+}
 /** A link that exists from a set time: null until a build made at or after it,
  * the rule isReleased uses. Outside a Vite build there is no build time, so the clock decides. */
 function liveFrom(time: string, url: string): string | null {
@@ -77,6 +73,8 @@ export interface Course {
   trailerUrl: string | null
   /** Prompt templates and files for every lesson, plus the captions. */
   resourcesUrl: string
+  /** Lesson files can be opened before the lesson's release day. */
+  filesEarly?: boolean
   /** The earlier article series and its seven single-prompt films. */
   articlesUrl?: string
   articlesRepoUrl?: string
@@ -86,7 +84,8 @@ export interface Course {
   bookSlug: string
   bookNote: string
   modules: CourseModule[]
-  links: Record<string, string | LessonLinks>
+  /** Lesson code → its links, from the course's own JSON file. */
+  links: Record<string, LessonLinks>
 }
 
 const MODULES: CourseModule[] = [
@@ -274,6 +273,7 @@ export const COURSES: Course[] = [
     playlistUrl: liveFrom('2027-01-01T16:00:00Z', 'https://www.youtube.com/playlist?list=PLAkneQiW2kE8'),
     trailerUrl: null,
     resourcesUrl: 'https://github.com/cxbxmxcx/ai-agents-explained-course',
+    filesEarly: true,
     poster: '/courses/course-poster-agents.jpg',
     bookSlug: 'ai-agents-in-action-second-edition',
     bookNote: 'New to agents, or not a programmer? AI Agents Explained for Students covers the ideas without code. In about two and a half hours of short lessons, you build, test and improve an agent of your own.',

@@ -8,8 +8,8 @@ export const filmView = courseView(filmCourse, {
   art: moduleArt,
   about: lesson => filmExercises[lesson.code] ?? lesson.module.outcome,
   shelf: { id: 'films', label: 'Film chapters' },
-  downloads: 'Videos, captions and templates download here, from the lesson’s public Google Drive folder.',
-  beforeRelease: 'Watch and download links appear on release day.',
+  downloads: 'Each lesson’s captions, prompt templates and other files are on GitHub.',
+  beforeRelease: 'The links appear here on release day.',
 })
 export const { path: coursePath, lessons: filmLessons, moduleId, lessonPath } = filmView
 export const orientation = filmView.playable.find(lesson => lesson.code === '0.2')

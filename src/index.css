@@ -322,7 +322,7 @@
   .lesson-date, .lesson-code { font: 500 .75rem/1.7 'JetBrains Mono', monospace; white-space: nowrap; }
   .lesson-date { color: var(--muted); }
   .lesson-code { color: var(--teal); }
-  /* A released lesson's links: watch it on YouTube, download its files from Drive. */
+  /* A lesson's links: watch it on YouTube, open its files on GitHub. */
   .lesson-links { grid-column: 4; display: flex; gap: 14px; white-space: nowrap; }
   .lesson-link { font-size: .8125rem; font-weight: 600; color: var(--teal); text-decoration: underline; text-decoration-color: var(--brass); text-underline-offset: 3px; }
   .lesson-link:hover { color: var(--accent); }

@@ -1,8 +1,29 @@
+import { readFileSync } from 'node:fs'
 import { test, expect } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 
 const path = '/courses/learn-ai-filmmaking/'
 const player = '.course-player'
+const repo = 'https://github.com/cxbxmxcx/learn-ai-filmmaking-course/tree/main/lessons/'
+
+test('every lesson has its files on GitHub and its video on YouTube, and none is offered as a download', async ({page}) => {
+  // Checked in the data too: a link that waits for its release day isn’t on the page yet.
+  const links = Object.entries(JSON.parse(readFileSync('src/data/course-downloads.json', 'utf8')) as Record<string, Record<string, string>>)
+  expect(links).toHaveLength(83)
+  for (const [code, link] of links) {
+    expect(Object.keys(link), code).toEqual(['files', 'youtube'])
+    const [module, lesson] = code.split('.').map(part => part.padStart(2, '0'))
+    expect(link.files.startsWith(repo + 'm' + module + '-' + lesson + '-'), code).toBe(true)
+  }
+  await page.goto(path)
+  await expect(page.locator(player)).toBeVisible()
+  await expect(page.locator('main a[href*="drive.google.com"]')).toHaveCount(0)
+  await expect(page.locator('main').getByRole('link', {name:/download/i})).toHaveCount(0)
+  // Files open with the video, on the lesson’s release day.
+  const rows = await page.locator('.lesson-list li').evaluateAll(items => items.map(item => [!!item.querySelector('a[href*="youtube.com"]'), !!item.querySelector('a[href*="github.com"]')]))
+  expect(rows).toHaveLength(83)
+  for (const [video, files] of rows) expect(files).toBe(video)
+})
 
 test('the homepage, overview and classroom all lead to a playable lesson', async ({page}) => {
   const external: string[] = []
@@ -17,7 +38,7 @@ test('the homepage, overview and classroom all lead to a playable lesson', async
   const screen = page.locator(player)
   await expect(screen).toContainText('Welcome to the course')
   await expect(screen.getByRole('link',{name:'Watch on YouTube'})).toHaveAttribute('href', /NZxpsC5U5y0/)
-  await expect(screen.getByRole('link',{name:'Lesson files'})).toHaveAttribute('href', /1rxfKDIh/)
+  await expect(screen.getByRole('link',{name:'Lesson files'})).toHaveAttribute('href', repo+'m00-01-welcome-to-the-course')
   expect(external).toEqual([])
   await page.route('https://www.youtube-nocookie.com/**', route=>route.fulfill({contentType:'text/html',body:'Player test'}))
   await screen.getByRole('button',{name:/Play lesson 0\.1/}).click()
@@ -25,7 +46,7 @@ test('the homepage, overview and classroom all lead to a playable lesson', async
   await screen.getByRole('link',{name:'Next lesson'}).click()
   await expect(screen.locator('iframe')).toHaveCount(0)
   await expect(screen).toContainText('What each film will teach you')
-  await expect(screen.getByRole('link',{name:'Lesson files'})).toHaveAttribute('href', /1ZMWjeBa/)
+  await expect(screen.getByRole('link',{name:'Lesson files'})).toHaveAttribute('href', repo+'m00-02-what-each-film-will-teach-you')
   await page.goBack()
   await expect(screen).toContainText('Welcome to the course')
 })
@@ -34,11 +55,11 @@ test('the latest shortcut uses the last released video and the right folder', as
   await page.goto(path)
   const last = page.locator('.lesson-list a[href*="youtube.com"]').last()
   const youtube = await last.getAttribute('href')
-  const download = await last.locator('..').locator('a[href*="drive.google.com"]').getAttribute('href')
+  const files = await last.locator('..').locator('a[href*="github.com"]').getAttribute('href')
   await page.goto('/courses/')
   await page.getByRole('link', {name:/Latest lesson/}).click()
   await expect(page.locator(player).getByRole('link',{name:'Watch on YouTube'})).toHaveAttribute('href',youtube!)
-  await expect(page.locator(player).getByRole('link',{name:'Lesson files'})).toHaveAttribute('href',download!)
+  await expect(page.locator(player).getByRole('link',{name:'Lesson files'})).toHaveAttribute('href',files!)
   await expect(page.locator(player).getByRole('link',{name:'Next lesson'})).toHaveCount(0)
 })
 

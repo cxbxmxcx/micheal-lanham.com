@@ -58,8 +58,7 @@ export default function LessonPlayer({view, lesson, onToggle, complete}:PlayerPr
       <p>{view.about(lesson)}</p>
       <div className="player-resources">
         <a className="text-link" href={links.youtube}>Watch on YouTube <span aria-hidden="true">↗</span></a>
-        {links.files ? <a className="text-link" href={links.files}>Lesson files <span aria-hidden="true">↗</span></a>
-          : links.drive && <a className="text-link" href={links.drive} target="_blank" rel="noopener noreferrer">Lesson files <span aria-hidden="true">↗</span></a>}
+        {links.files && <a className="text-link" href={links.files}>Lesson files <span aria-hidden="true">↗</span></a>}
       </div>
       <div className="player-steps">
         <button className="btn-primary film-interactive" aria-pressed={complete} onClick={onToggle}>

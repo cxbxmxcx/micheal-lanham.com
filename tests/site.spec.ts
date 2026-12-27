@@ -379,7 +379,7 @@ test('narrow and reduced-motion pages keep content readable', async ({ page }) =
   }
 })
 
-test('the course page shows its one-sheet, honest film showcase and gated lesson downloads', async ({ page }) => {
+test('the course page shows its one-sheet, honest film showcase and gated lesson links', async ({ page }) => {
   await page.goto('/courses/learn-ai-filmmaking/')
   // The one-sheet links to the trailer once it exists, and to the channel until then.
   const poster = page.locator('.onesheet-link')
@@ -399,13 +399,13 @@ test('the course page shows its one-sheet, honest film showcase and gated lesson
   await expect(films.filter({ has: page.getByText('From the film', { exact: true }) })).toHaveCount(1)
   // Module 0 is the first two days: lessons 0.1 and 0.2 go out together on 6 December.
   await expect(page.locator('.module-plan summary').first()).toContainText('6–7 Dec 2026')
-  // Lesson links only ever point at Drive (downloads) or YouTube (watch);
-  // before a lesson's release, or without a folder URL, it has none.
-  await expect(page.getByText('download here, from the lesson’s public Google Drive folder')).toBeVisible()
+  // Lesson links only ever point at the lesson's files on GitHub or at YouTube
+  // (watch); before its release a lesson has none.
+  await expect(page.getByText('Each lesson’s captions, prompt templates and other files are on GitHub.')).toBeVisible()
   for (const module of await page.locator('.module-plan details').all()) await module.locator('summary').click()
   for (const link of await page.locator('.lesson-link').all()) {
     const [href, text] = [await link.getAttribute('href'), await link.textContent()]
-    if (text!.includes('Download')) expect(href).toContain('https://drive.google.com/')
+    if (text!.includes('Files')) expect(href).toMatch(/^https:\/\/github\.com\/cxbxmxcx\/learn-ai-filmmaking-course\/tree\/main\/lessons\/m\d\d-\d\d-/)
     else expect(href).toMatch(/^https:\/\/(www\.)?(youtube\.com|youtu\.be)\//)
   }
 })

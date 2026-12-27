@@ -28,11 +28,8 @@ type Options = Pick<CourseView, 'art' | 'about' | 'shelf' | 'downloads' | 'befor
 
 export function courseView(course: Course, options: Options): CourseView {
   const path = '/courses/' + course.slug + '/'
-  // Reuse the same build-time check as the guide, even for a shared lesson link.
-  const lessons = course.modules.flatMap(module => module.lessons.map(lesson => {
-    const { files, ...onRelease } = lessonLinks(course, lesson)
-    return { ...lesson, module, links: { files, ...(isReleased(lesson) && onRelease) } }
-  }))
+  // The guide uses the same links, so a shared lesson link opens nothing early.
+  const lessons = course.modules.flatMap(module => module.lessons.map(lesson => ({ ...lesson, module, links: lessonLinks(course, lesson) })))
   const playable = lessons.filter(lesson => lesson.links.youtube)
   return {
     course, path, lessons, playable, latest: playable.at(-1), upcoming: lessons.find(lesson => !isReleased(lesson)),

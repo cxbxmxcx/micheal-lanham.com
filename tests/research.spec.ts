@@ -44,14 +44,14 @@ test('the guide checks the schedule, respects unreleased links and understands f
   await ask('Which lessons are live?')
   await expect(dialog.locator('a').first()).toHaveAttribute('href', latest!)
   await ask('Where can I download the files?')
-  await expect(dialog.locator('a').first()).toHaveAttribute('href', /drive.google.com/)
+  await expect(dialog.locator('a').first()).toHaveAttribute('href', /learn-ai-filmmaking-course\/tree\/main\/lessons\//)
   await ask('Can I watch 0.2?')
   await expect(dialog.locator('a').first()).toHaveAttribute('href', /0J998K3Mku8/)
   await ask('and the files?')
-  await expect(dialog.locator('a').first()).toHaveAttribute('href', /1ZMWjeBa/)
+  await expect(dialog.locator('a').first()).toHaveAttribute('href', /lessons\/m00-02-what-each-film-will-teach-you$/)
   await ask('Show lesson 11.4')
   const released = await page.locator('a[aria-label="Watch lesson 11.4 on YouTube"]').count()
-  if (!released) await expect(dialog.locator('a[href*="drive.google.com"],a[href*="youtube.com"]')).toHaveCount(0)
+  if (!released) await expect(dialog.locator('a[href*="github.com"],a[href*="youtube.com"]')).toHaveCount(0)
 })
 
 test('mobile visitors can change the concept before the rotation controls', async ({page}) => {
