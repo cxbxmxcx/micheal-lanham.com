@@ -10,11 +10,11 @@ export interface CourseLesson {
   date: string
 }
 
-/** A lesson's folder on GitHub (captions, templates and other files) and the lesson
- * on YouTube. The courses don't offer their videos for download, so never add a link
- * to a folder that holds one. */
+/** A lesson's folder on GitHub (captions, templates and other files), its folder on
+ * Google Drive (the video to download, with its captions) and the lesson on YouTube. */
 export interface LessonLinks {
   files?: string
+  drive?: string
   youtube?: string
 }
 
@@ -29,7 +29,7 @@ export function lessonReleaseTime(lesson: CourseLesson): number {
  * prerendered HTML and the hydrated page always agree. The site rebuilds
  * daily just after release time (deploy.yml's schedule). */
 export const isReleased = (lesson: CourseLesson) => lessonReleaseTime(lesson) <= Date.parse(__BUILD_TIME__)
-/** What a visitor can open now: both links from release day, and before it only the
+/** What a visitor can open now: every link from release day, and before it only the
  * files of a course that opens them early. A lesson without an entry has no links. */
 export function lessonLinks(course: Course, lesson: CourseLesson): LessonLinks {
   const entry = course.links[lesson.code]

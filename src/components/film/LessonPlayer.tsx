@@ -61,6 +61,7 @@ export default function LessonPlayer({view, lesson, onToggle, complete}:PlayerPr
       <div className="player-resources">
         <a className="text-link" href={links.youtube}>Watch on YouTube <span aria-hidden="true">↗</span></a>
         {links.files && <a className="text-link" href={links.files}>Lesson files <span aria-hidden="true">↗</span></a>}
+        {links.drive && <a className="text-link" href={links.drive} target="_blank" rel="noopener noreferrer">Download the video <span aria-hidden="true">↗</span></a>}
         {page && <Link className="text-link" to={page.path}>Notes and transcript <span aria-hidden="true">→</span></Link>}
       </div>
       <div className="player-steps">

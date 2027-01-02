@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test'
 
 const path = '/courses/ai-agents-explained-for-students/'
 const repo = 'https://github.com/cxbxmxcx/ai-agents-explained-course/tree/main/lessons/'
+const drive = /^https:\/\/drive\.google\.com\/drive\/folders\/[\w-]{33}$/
 
 test('the home page and the course list both lead to the agents course', async ({ page }) => {
   for (const url of ['/', '/courses/']) {
@@ -20,7 +21,7 @@ test('the home page and the course list both lead to the agents course', async (
   expect(await courses.evaluateAll(links => links.map(link => link.getAttribute('href')))).toEqual(['/courses/learn-ai-filmmaking/', path])
 })
 
-test('every lesson opens its files, and only released ones open a video', async ({ page }) => {
+test('every lesson opens its files, and only released ones open a video or its download', async ({ page }) => {
   await page.goto(path)
   await expect(page.locator('.module-plan details')).toHaveCount(6)
   const rows = page.locator('.lesson-list li')
@@ -35,7 +36,7 @@ test('every lesson opens its files, and only released ones open a video', async 
   for (const folder of folders) expect(folder.startsWith(repo), folder).toBe(true)
   expect(new Set(folders).size).toBe(35)
   for (const item of list) {
-    expect(item.links.map(link => link.href).join(' '), item.code).not.toContain('drive.google.com')
+    expect(item.links.some(link => link.text.startsWith('Download') && drive.test(link.href)), item.code).toBe(item.released)
     expect(item.links.some(link => /youtu/.test(link.href)), item.code).toBe(item.released)
   }
   // Released lessons come first: nothing is out ahead of the one before it.
@@ -52,17 +53,19 @@ test('video links are added in course order, without a gap', () => {
   expect(added.lastIndexOf(true)).toBeLessThan(added.includes(false) ? added.indexOf(false) : 35)
 })
 
-test('the videos play here and on YouTube, and none is offered as a download', async ({ page }) => {
+test('every video has a folder of its own to download it from, and the player links to it', async ({ page }) => {
   // Checked in the data too: a link that waits for its release day isn’t on the page yet.
   const links = JSON.parse(readFileSync('src/data/agents-course-links.json', 'utf8')) as Record<string, Record<string, string>>
   for (const [code, link] of Object.entries(links)) {
-    expect(Object.keys(link).filter(key => key !== 'youtube'), code).toEqual(['files'])
+    expect(Object.keys(link).filter(key => key !== 'youtube'), code).toEqual(['files', 'drive'])
     expect(link.files.startsWith(repo), code).toBe(true)
+    expect(link.drive, code).toMatch(drive)
   }
-  await page.goto(path)
-  await expect(page.locator('.course-player')).toBeVisible()
-  await expect(page.locator('main a[href*="drive.google.com"]')).toHaveCount(0)
-  await expect(page.locator('main').getByRole('link', { name: /download/i })).toHaveCount(0)
+  expect(new Set(Object.values(links).map(link => link.drive)).size).toBe(35)
+  await page.goto(path + '#lesson-0.2')
+  const download = page.locator('.course-player').getByRole('link', { name: 'Download the video' })
+  if (await page.locator('.lesson-list a.lesson-name').count()) await expect(download).toHaveAttribute('href', links['0.2'].drive)
+  else await expect(download).toHaveCount(0)
 })
 
 test('the page opens on the start date, then on the player once a lesson is out', async ({ page }) => {

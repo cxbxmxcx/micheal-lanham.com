@@ -135,7 +135,7 @@
 .curriculum .module-body { padding-inline:1.22rem; padding-bottom:.4rem; }
 .curriculum .module-body > p { font-size:1rem; color:var(--muted); margin-bottom:.65rem; }
 .curriculum .module-body > p:first-child { color:var(--hx-paper); font-weight:500; }
-.curriculum .lesson-list li { grid-template-columns:2.5rem minmax(0,1fr) 4em 10.3rem; align-items:center; border-top:1px solid #345159; padding:.36rem 0; min-height:54px; gap:0 .6rem; }
+.curriculum .lesson-list li { grid-template-columns:2.5rem minmax(0,1fr) 4em 13.8rem; align-items:center; border-top:1px solid #345159; padding:.36rem 0; min-height:54px; gap:0 .6rem; }
 .curriculum .lesson-name { line-height:1.42; color:var(--muted); overflow-wrap:anywhere; }
 .curriculum .lesson-list a.lesson-name { display:flex; align-items:center; color:var(--hx-paper); min-height:44px; }
 .curriculum .lesson-list a.lesson-name:hover { color:var(--hx-cyan); text-decoration:underline; text-underline-offset:.22em; }
@@ -329,6 +329,7 @@
   .player-resources .text-link, .player-steps .text-link { font-size:.87rem; }
   .player-navigation { gap:0 .7rem; font-size:.82rem; }
   .curriculum .lesson-list li { grid-template-columns:1.8rem minmax(0,1fr) auto; gap:.3rem; }
+  .curriculum .lesson-links { gap:1rem; }
   .curriculum .module-plan summary { padding:.74rem; }
 }
 @media (max-width:395px) {

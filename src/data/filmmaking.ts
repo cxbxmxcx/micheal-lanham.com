@@ -8,7 +8,7 @@ export const filmView = courseView(filmCourse, {
   art: moduleArt,
   about: lesson => filmExercises[lesson.code] ?? lesson.module.outcome,
   shelf: { id: 'films', label: 'Film chapters' },
-  downloads: 'Each lesson’s captions, prompt templates and other files are on GitHub.',
+  downloads: 'Each lesson’s captions, prompt templates and other files are on GitHub. You can download its video from Google Drive.',
   beforeRelease: 'The links appear here on release day.',
 })
 export const { path: coursePath, lessons: filmLessons, moduleId, lessonPath } = filmView

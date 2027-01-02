@@ -62,7 +62,7 @@ export const agentsView = courseView(agentsCourse, {
   art: still,
   about: lesson => about[lesson.code],
   shelf: { id: 'build', label: 'What you’ll build' },
-  downloads: 'When a lesson says “in the resources”, it means these files. They’re all on GitHub now, with the captions.',
+  downloads: 'When a lesson says “in the resources”, it means its files on GitHub. They’re all there now, with the captions. You can download each video from Google Drive.',
   beforeRelease: 'Each video arrives on its release day.',
 })
 export const agentsModules = agentsCourse.modules.map(module => ({ module, art: still(module), question: still(module).question }))

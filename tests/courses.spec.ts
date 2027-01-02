@@ -6,23 +6,23 @@ const path = '/courses/learn-ai-filmmaking/'
 const player = '.course-player'
 const repo = 'https://github.com/cxbxmxcx/learn-ai-filmmaking-course/tree/main/lessons/'
 
-test('every lesson has its files on GitHub and its video on YouTube, and none is offered as a download', async ({page}) => {
+test('every lesson has its files on GitHub, its video on YouTube and a folder to download it from', async ({page}) => {
   // Checked in the data too: a link that waits for its release day isn’t on the page yet.
   const links = Object.entries(JSON.parse(readFileSync('src/data/course-downloads.json', 'utf8')) as Record<string, Record<string, string>>)
   expect(links).toHaveLength(83)
   for (const [code, link] of links) {
-    expect(Object.keys(link), code).toEqual(['files', 'youtube'])
+    expect(Object.keys(link), code).toEqual(['files', 'drive', 'youtube'])
+    expect(link.drive, code).toMatch(/^https:\/\/drive\.google\.com\/drive\/folders\/[\w-]{33}$/)
     const [module, lesson] = code.split('.').map(part => part.padStart(2, '0'))
     expect(link.files.startsWith(repo + 'm' + module + '-' + lesson + '-'), code).toBe(true)
   }
-  await page.goto(path)
-  await expect(page.locator(player)).toBeVisible()
-  await expect(page.locator('main a[href*="drive.google.com"]')).toHaveCount(0)
-  await expect(page.locator('main').getByRole('link', {name:/download/i})).toHaveCount(0)
-  // Files open with the video, on the lesson’s release day.
-  const rows = await page.locator('.lesson-list li').evaluateAll(items => items.map(item => [!!item.querySelector('a[href*="youtube.com"]'), !!item.querySelector('a[href*="github.com"]')]))
+  expect(new Set(links.map(([, link]) => link.drive)).size).toBe(83)
+  await page.goto(path + '#lesson-0.2')
+  await expect(page.locator(player).getByRole('link', {name:'Download the video'})).toHaveAttribute('href', links[1][1].drive)
+  // The files and the download open with the video, on the lesson’s release day.
+  const rows = await page.locator('.lesson-list li').evaluateAll(items => items.map(item => ['youtube.com', 'github.com', 'drive.google.com'].map(site => !!item.querySelector('a[href*="' + site + '"]'))))
   expect(rows).toHaveLength(83)
-  for (const [video, files] of rows) expect(files).toBe(video)
+  for (const [video, files, download] of rows) expect([files, download]).toEqual([video, video])
 })
 
 test('the homepage, overview and classroom all lead to a playable lesson', async ({page}) => {

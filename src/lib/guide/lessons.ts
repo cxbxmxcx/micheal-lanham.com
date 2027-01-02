@@ -30,22 +30,23 @@ export function filmAnswer(question: string) {
 // On a course’s own page, a lesson number means that course.
 export function lessonAnswer(kind: 'files' | 'latest', number?: string, page = '') {
   const { course, path, schedule, available, syllabus, syllabusText } = plans.find(item => page.startsWith(item.path)) ?? plans[0]
-  if (kind === 'files' && !number && course.filesEarly) return { text: 'Every lesson’s files are on GitHub: messages to copy, practice material, quizzes as text and the captions.', links: [{ title: 'Lesson files on GitHub', path: course.resourcesUrl }, syllabus] }
+  if (kind === 'files' && !number && course.filesEarly) return { text: 'Every lesson’s files are on GitHub: messages to copy, practice material, quizzes as text and the captions. To download a video that’s out, use the Download link beside its lesson.', links: [{ title: 'Lesson files on GitHub', path: course.resourcesUrl }, syllabus] }
   const lesson = number ? schedule.find(item => item.code === number) : available.at(-1)
   if (!lesson) return { text: number ? 'I can’t find lesson ' + number + ' in the course. Check the lesson number in the syllabus.' : 'The first lesson is scheduled for ' + schedule[0].date + '.', links: [syllabus] }
   const name = lesson.code + ' · ' + lesson.title
   const common = { lesson: lesson.code, links: [syllabus] }
-  // The same links as on the course page: a lesson’s video waits for its release day.
-  const { files: folder, youtube } = lessonLinks(course, lesson)
+  // The same links as on the course page: a lesson’s video waits for its release day, to watch or to download.
+  const { files: folder, drive, youtube } = lessonLinks(course, lesson)
   const files = folder ? [{ title: 'Files for ' + lesson.code, path: folder }] : []
   if (!isReleased(lesson)) return folder ? { ...common, text: name + ' is scheduled for ' + lesson.date + '. Its files are open now.', links: [...files, syllabus] }
     : { ...common, text: name + ' is scheduled for ' + lesson.date + '. Check back after the release for the video and files.' }
   const video = youtube ? [{ title: 'Watch lesson ' + lesson.code, path: youtube }] : []
+  const download = drive ? [{ title: 'Download lesson ' + lesson.code, path: drive }] : []
   const player = youtube ? [{ title: 'Open lesson ' + lesson.code + ' here', path: path + '#lesson-' + lesson.code }] : []
   const prefix = number ? '' : syllabusText + ' The latest is '
   const extra = kind === 'files'
     ? files.length ? ' The lesson folder holds the supporting files.' : ' The course has no files for this lesson yet.'
     : youtube ? '' : ' The course has no video link for this lesson yet.'
   return { lesson: lesson.code, text: prefix + name + ' (' + lesson.date + ').' + extra,
-    links: [...(kind === 'files' ? [...files, ...video] : [...video, ...files]), ...player, syllabus] }
+    links: [...(kind === 'files' ? [...files, ...download, ...video] : [...video, ...files]), ...player, syllabus] }
 }
